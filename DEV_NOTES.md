@@ -202,3 +202,7 @@
 - harness ใหม่ (ต้องรัน http.server ในตัว): `clk.py` (นาฬิกาเลื่อน), `cloudc.py` (จำลอง Supabase ทดสอบเซฟทับ — ใช้ `pg.wait_for_timeout` ไม่ใช่ `time.sleep`), `devgate.py`, `crawl.py` (สุ่มกดปุ่มทั้งเกม)
 - ยังไม่ได้ทำ: ให้เซิร์ฟเวอร์ตรวจเพดานคะแนนอันดับ (ต้องแก้ SQL `submit_score`) · lf.py ยังแจ้ง "same event" ของมินิเกม 3 แบบ (ไม่ใช่บั๊กเกม)
 - แผนงาน: CBT 14–27 ธ.ค. 2026, OBT 8 ม.ค. 2027 (ข้อเสนอ) · ไม่เพิ่มโหมดก่อน OBT · โหมดใหม่ "ศึกประตูมิติ" (แนว lane-push ส่งวีรชนด้วยพลังศรัทธา) ทำหลัง OBT · ต้นแบบคลิปอยู่ที่ /home/claude/clip/proto.html (ไม่อยู่ใน repo)
+
+## v3.87
+- เสียงพากย์ตอนเลือกตัว (VO_PICK + art/vo/pick_<id>.mp3) ของวีรชนใหม่ 12 ตัว · ElevenLabs v4 192 CU · เสียง: fern Lily, morgan Roger, ken Callum, rashid Liam, thor Charlie, sylvan George, ember Will, gaia Matilda, rock Harry, nerea Jessica, wesp Chris, kurenai Sarah
+- ไฟล์ที่ตัวถอดเสียงสงสัยว่าเพี้ยน (ยังไม่ทำใหม่ รอเจ้าของเกมฟัง): ken (ฟัน→ฝัน), thor (หิน→เห็น), rock (ข้า/คู่หู), nerea (ข้า→ค่า), kurenai (ถอดไม่ออก)
