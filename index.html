@@ -1314,7 +1314,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.88</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.89</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1367,7 +1367,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 <script>
 'use strict';
 
-/* ---------- ⏰ เวลาที่เชื่อถือได้: ยึดเวลาเซิร์ฟเวอร์ + performance.now กันเลื่อนนาฬิกา/เปลี่ยนโซนเวลา (v3.88) ---------- */
+/* ---------- ⏰ เวลาที่เชื่อถือได้: ยึดเวลาเซิร์ฟเวอร์ + performance.now กันเลื่อนนาฬิกา/เปลี่ยนโซนเวลา (v3.89) ---------- */
 const CLK=(function(){
   const dn=Date.now.bind(Date), pn=()=>performance.now(), TOL=15*60000, K='dq_clk_off', KR='dq_clk_rl';
   const web=typeof location!=='undefined' && /^https?:$/.test(location.protocol) && typeof fetch==='function';
@@ -1447,7 +1447,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.88 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.89 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1527,7 +1527,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.88 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.89 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -1732,7 +1732,7 @@ const BANDS = [
 ];
 
 /* ---------- เสียง: เพลงและเอฟเฟกต์สังเคราะห์ด้วย WebAudio (ไม่ต้องใช้ไฟล์เสียง) ---------- */
-const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, revIn, musRev, sfxRev, track=null, want=null, step=0, nextT=0, timer=null, last={};
+const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, mOut, vdk, revIn, musRev, sfxRev, track=null, want=null, step=0, nextT=0, timer=null, last={};
   const set={mus:0.5,sfx:0.7}; try{ Object.assign(set, JSON.parse(localStorage.getItem('dq_snd')||'{}')); }catch(e){}
   const hz = m => 440*Math.pow(2,(m-69)/12);
   function mkImpulse(sec,decay){ const n=Math.floor(ctx.sampleRate*sec), b=ctx.createBuffer(2,n,ctx.sampleRate);
@@ -1744,15 +1744,17 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, revIn, musRev, sfxRev
     // reverb (ห้องโถงใหญ่) แชร์ระหว่างเพลงและเอฟเฟกต์
     const cv=ctx.createConvolver(); cv.buffer=mkImpulse(1.4,3.5); revIn=ctx.createGain(); revIn.gain.value=1; const rOut=ctx.createGain(); rOut.gain.value=0.55; revIn.connect(cv); cv.connect(rOut); rOut.connect(master);
     musG=ctx.createGain(); sfxG=ctx.createGain(); musG.gain.value=set.mus*0.55; sfxG.gain.value=set.sfx; musG.connect(master); sfxG.connect(master);
-    duck=ctx.createGain(); duck.connect(musG);                       // ช่องที่ "ปั๊ม" ตามจังหวะกลองเบส (sidechain)
+    vdk=ctx.createGain(); vdk.connect(musG);                           // หรี่เพลงชั่วคราวตอนมีเสียงพากย์/เสียงรางวัล
+    mOut=ctx.createGain(); mOut.connect(vdk);                         // บัสของเพลงที่เล่นอยู่ (เฟดเข้า-ออกตอนเปลี่ยนเพลง + ระดับความดังต่อเพลง)
+    duck=ctx.createGain(); duck.connect(mOut);                       // ช่องที่ "ปั๊ม" ตามจังหวะกลองเบส (sidechain)
     musRev=ctx.createGain(); musRev.gain.value=0.22; musG.connect(musRev); musRev.connect(revIn);
     sfxRev=ctx.createGain(); sfxRev.gain.value=0.28; sfxG.connect(sfxRev); sfxRev.connect(revIn); }
   /* เรนเดอร์ออฟไลน์ (ใช้ทดสอบ/ฟังตัวอย่าง): เพลง key ยาว sec วินาที หรือรายการเอฟเฟกต์ [[ชื่อ,เวลา],...] */
-  function renderOff(key, sec, fxList){ const sv={ctx,master,musG,sfxG,duck,revIn,musRev,sfxRev,nbuf,DB};
-    const oc=new OfflineAudioContext(2,Math.ceil(44100*sec),44100); ctx=oc; nbuf=null; DB=null; build(oc.destination); musG.gain.value=0.55*0.5; sfxG.gain.value=0.7;
+  function renderOff(key, sec, fxList){ const sv={ctx,master,musG,sfxG,duck,mOut,vdk,revIn,musRev,sfxRev,nbuf,DB};
+    const oc=new OfflineAudioContext(2,Math.ceil(44100*sec),44100); ctx=oc; nbuf=null; DB=null; build(oc.destination); musG.gain.value=0.55*0.5; sfxG.gain.value=0.7; if (key) mOut.gain.value=LEV(key);
     if (key){ const S=songOf(key); let t=0.05,i=0; while (t<sec-0.3){ playStep(S,i,t); t+=60/S.th.bpm/2; i++; } }
-    (fxList||[]).forEach(([n,t])=>SFX[n](t,sfxG));
-    const p=oc.startRendering(); ({ctx,master,musG,sfxG,duck,revIn,musRev,sfxRev,nbuf,DB}=sv); return p; }
+    (fxList||[]).forEach(([n,t,v])=>{ const g=oc.createGain(); g.gain.value=(SFXV[n]||1)*(v||1); g.connect(sfxG); SFX[n](t,g); });
+    const p=oc.startRendering(); ({ctx,master,musG,sfxG,duck,mOut,vdk,revIn,musRev,sfxRev,nbuf,DB}=sv); return p; }
   /* ---------- เครื่องกำเนิดเสียงพื้นฐาน ---------- */
   function env(g,t,v,a,d,sus){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v),t+(a||0.008)); if (sus){ g.gain.setValueAtTime(v,t+Math.max(a||0.008,d-sus)); } g.gain.exponentialRampToValueAtTime(0.0001,t+d); }
   function tone(f,t,d,type,v,dest,slide,att,pan){ const o=ctx.createOscillator(), g=ctx.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t);
@@ -1802,7 +1804,7 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, revIn, musRev, sfxRev
       crash:B(1.6,(t,w,hp)=>hp*Math.exp(-t*2.6)*0.32),
     }; }
   function dplay(k,t,v,p,rate){ if (!DB) DB=mkDrums(); const s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=DB[k]; if (rate) s.playbackRate.value=rate; g.gain.value=v; s.connect(g);
-    let out=g; if (p && ctx.createStereoPanner){ const pp=ctx.createStereoPanner(); pp.pan.value=p; g.connect(pp); out=pp; } g.gain.value=v*0.75; out.connect(musG); s.start(t); }
+    let out=g; if (p && ctx.createStereoPanner){ const pp=ctx.createStereoPanner(); pp.pan.value=p; g.connect(pp); out=pp; } g.gain.value=v*0.75; out.connect(mOut); s.start(t); }
   const DR = {
     kick:(t,v=1)=>{ dplay('kick',t,0.8*v); duck.gain.cancelScheduledValues(t); duck.gain.setValueAtTime(0.45,t); duck.gain.linearRampToValueAtTime(1,t+0.2); },
     snare:(t,v=1)=>dplay('snare',t,0.75*v),
@@ -1860,7 +1862,7 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, revIn, musRev, sfxRev
     // arp
     if (T.arp){ const n=ch[(s*(T.bat?1:2))%3]+12+(s>=4&&T.bat?12:0); if (T.bat||s%2===0) INS[T.arp](n,t,sd*(T.bat?0.9:1.8),T.bat?0.03:0.035,duck,s%2?0.35:-0.35); }
     // ทำนอง
-    if (T.lead){ const n=S.mel[i%S.mel.length]; if (n){ let len=1; while (len<4 && !S.mel[(i+len)%S.mel.length]) len++; INS[T.lead](n,t,sd*len*0.95,T.bat?0.07:0.075,musG,0); } }
+    if (T.lead){ const n=S.mel[i%S.mel.length]; if (n){ let len=1; while (len<4 && !S.mel[(i+len)%S.mel.length]) len++; INS[T.lead](n,t,sd*len*0.95,T.bat?0.07:0.075,mOut,0); } }
     // กลอง
     const fill=bar===7&&s>=4, D=T.dr;
     if (loopStart && T.bat) DR.crash(t);
@@ -1871,7 +1873,16 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, revIn, musRev, sfxRev
     else if (D==='march'){ if (s===0||s===4) DR.kick(t,0.8); if (s===2||s===6) DR.snare(t,0.6); if (fill) DR.snare(t,0.5+0.1*(s-4)); }
     else if (D==='drive'){ if (s%2===0) DR.kick(t); if (s===2||s===6) DR.snare(t); DR.hat(t,s%2?0.9:0.5,s%2?0.3:-0.3); if (s%4===1) DR.ohat(t,0.6); if (fill) DR.snare(t,0.6); }
     else if (D==='boss'){ if (s%2===0||s===3||s===7) DR.kick(t,s%2?0.7:1); if (s===2||s===6){ DR.snare(t); DR.clap(t,0.6); } DR.hat(t,0.8,s%2?0.35:-0.35); if (fill){ DR.tom(t,52-(s-4)*3,0.9); } } }
-  function sched(){ if (!ctx) return; if (want!==track){ track=want; step=0; nextT=ctx.currentTime+0.12; } if (!track||set.mus<=0) return; const S=songOf(track);
+  /* ระดับความดังต่อเพลง (v3.89): เพลงเดิน/เมืองดังขึ้น เพลงสู้/บอสเบาลง ให้ต่างกันราว 2 เท่าแทน 3.5 เท่า */
+  const LEVZ={lava:0.5,desert:0.85,castle:0.8,abyss:0.85}, pos={};
+  const LEV=k=>{ const [kind,z]=String(k||'').split(':'); return kind==='boss'?0.7:(kind==='battle'||kind==='arena'||kind==='dragon')?0.72:kind==='adv'?(LEVZ[z]||1.35):kind==='gacha'?2:1.4; };
+  /* เปลี่ยนเพลง: เฟดเพลงเก่าออก เฟดเพลงใหม่เข้า และเล่นต่อจากห้องที่ค้างไว้ของเพลงนั้น (ไม่เริ่มใหม่ทุกครั้ง) */
+  function swap(){ const t=ctx.currentTime, old=mOut, od=duck; if (track) pos[track]=step;
+    try{ old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value,t); old.gain.linearRampToValueAtTime(0.0001,t+0.35); }catch(e){}
+    setTimeout(()=>{ try{ od.disconnect(); old.disconnect(); }catch(e){} },5000);
+    mOut=ctx.createGain(); mOut.gain.setValueAtTime(0.0001,t); mOut.gain.linearRampToValueAtTime(LEV(want),t+0.45); mOut.connect(vdk); duck=ctx.createGain(); duck.connect(mOut);
+    track=want; step=pos[track]||0; step-=step%8; nextT=t+0.1; }
+  function sched(){ if (!ctx) return; if (want!==track) swap(); if (!track||set.mus<=0) return; const S=songOf(track);
     if (nextT<ctx.currentTime) nextT=ctx.currentTime+0.05;
     while (nextT<ctx.currentTime+0.25){ playStep(S,step,nextT); nextT+=60/S.th.bpm/2; step++; } }
   /* ---------- เอฟเฟกต์เสียง ---------- */
@@ -1916,16 +1927,30 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, revIn, musRev, sfxRev
     open:(t,d)=>{ tone(523,t,0.08,'triangle',0.07,d); tone(784,t+0.06,0.14,'triangle',0.07,d); },
   };
   function DRX(t,d){ noise(t,1.3,0.12,d,7000,0.4,3000,'highpass'); noise(t,1.5,0.06,rv(),6000,0.5); }
-  function sfx(n){ if (!ctx||set.sfx<=0||!SFX[n]) return; const now=performance.now(); if (last[n]&&now-last[n]<55) return; last[n]=now; try{ SFX[n](ctx.currentTime+0.005,sfxG); }catch(e){} }
+  /* ความดังต่อเอฟเฟกต์ (v3.89): เสียงรางวัล/ฮีล/คอมโบ เดิมเบากว่าเสียงตีมาก จึงดันขึ้น · SFXDIP = หรี่เพลง [วินาที, ระดับ] ตอนเสียงสำคัญ */
+  const SFXV={legend:1.9,win:1.7,levelup:2.6,combo:4,heal:2.5,revive:2.8,reveal:2.6,magic:2.2,upgrade:2.8,lose:3,coin:3,kill:1.5,dodge:2.5,charge:2,open:2,start:2,error:2.5,click:1.5,pull:1.3,ult:1.5};
+  const SFXDIP={legend:[1.4,0.4],win:[1.4,0.4],lose:[1.1,0.4],levelup:[0.8,0.5],reveal:[0.7,0.55],revive:[1,0.55]};
+  function dip(sec,depth){ if (!ctx||!vdk||vdOn) return; const t=ctx.currentTime; try{ vdk.gain.cancelScheduledValues(t); vdk.gain.setTargetAtTime(depth,t,0.04); vdk.gain.setTargetAtTime(1,t+sec,0.2); }catch(e){} }
+  let vdOn=false, vdT=null;
+  function voice(on){ if (!ctx||!vdk) return; vdOn=!!on; clearTimeout(vdT); const t=ctx.currentTime; try{ vdk.gain.cancelScheduledValues(t); vdk.gain.setTargetAtTime(on?0.4:1,t,on?0.05:0.25); }catch(e){} if (on) vdT=setTimeout(()=>voice(false),9000); }
+  /* v = ตัวคูณความดังเฉพาะครั้ง (เช่น 0.55 สำหรับการตีปกติในโหมดทีม ที่เกิดถี่) */
+  function sfx(n,v){ if (!ctx||set.sfx<=0||!SFX[n]) return; const now=performance.now(), gap=v&&v<1?90:55; if (last[n]&&now-last[n]<gap) return; last[n]=now;
+    try{ const k=(SFXV[n]||1)*(v||1); let d=sfxG; if (k!==1){ const g=ctx.createGain(); g.gain.value=k; g.connect(sfxG); d=g; setTimeout(()=>{ try{ g.disconnect(); }catch(e){} },3500); }
+      SFX[n](ctx.currentTime+0.005,d); if (SFXDIP[n]) dip(SFXDIP[n][0],SFXDIP[n][1]); }catch(e){} }
   function blip(pitch, n){ if (!ctx||(set.voice===0)) return; const t0=ctx.currentTime+0.01, v=(set.voice==null?1:set.voice)*0.07;
     for (let i=0;i<n;i++){ const f=pitch*(0.85+Math.random()*0.35); tone(f,t0+i*0.075,0.06,'square',v,sfxG,f*1.12); } }
   function music(n){ want=n; }
   function vol(k,v){ set[k]=v; try{ localStorage.setItem('dq_snd',JSON.stringify(set)); }catch(e){} if (ctx){ musG.gain.value=set.mus*0.55; sfxG.gain.value=set.sfx; } }
   if (typeof document!=='undefined') document.addEventListener('pointerdown',()=>init(),{capture:true});
   if (typeof document!=='undefined') document.addEventListener('visibilitychange',()=>{ if (!ctx) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
-  return {sfx, music, vol, set, init, blip, _song:songOf, _render:renderOff, note:(m)=>{ if (!ctx||set.sfx<=0) return; try{ const t=ctx.currentTime+0.01; tone(hz(m),t,0.4,'triangle',0.13,sfxG); tone(hz(m+12),t,0.25,'sine',0.05,sfxG); }catch(e){} }};
+  return {sfx, music, vol, set, init, blip, dip, voice, _st:()=>({track,step,lev:mOut?mOut.gain.value:0,vd:vdk?vdk.gain.value:1,state:ctx?ctx.state:''}), _song:songOf, _render:renderOff, note:(m)=>{ if (!ctx||set.sfx<=0) return; try{ const t=ctx.currentTime+0.01; tone(hz(m),t,0.4,'triangle',0.13,sfxG); tone(hz(m+12),t,0.25,'sine',0.05,sfxG); }catch(e){} }};
 
 })();
+/* เสียงตีปกติของวีรชนในโหมดทีม (หอคอยร้อยชั้น/ประลอง/รัง/ล่ามังกร) เลือกตามอาชีพและธาตุ */
+function atkSnd(h){ const c=h&&h.cls, el=h&&h.el; if (c==='archer') return 'arrow'; if (c==='mage'||c==='support') return ({fire:'fire',water:'ice',dark:'dark'})[el]||'magic'; if (c==='tank') return 'hit'; return 'slash'; }
+/* หรี่เพลงระหว่างที่เสียงพากย์เล่น */
+let voCur=null;
+function voDuck(a){ try{ a.addEventListener('playing',()=>{ voCur=a; SND.voice(true); }); ['ended','pause','error'].forEach(ev=>a.addEventListener(ev,()=>{ if (voCur===a){ voCur=null; SND.voice(false); } })); }catch(e){} }
 /* 🔗 เอฟเฟกต์ติดคอมโบ (ใช้ทุกโหมด): ตัวหนังสือใหญ่ + วงแสง + จอสั่น */
 function comboBurst(host, n, sub){ try{ if (!host) return; const e=document.createElement('div'); const lv=Math.min(4,Math.max(1,(n|0)-1)); e.className='cbst lv'+lv;
   e.innerHTML=`<i class="cbr"></i><i class="cbr r2"></i><b><small>COMBO</small>${n>1?'x'+n:''}</b>${sub?`<em>${sub}</em>`:''}`; host.appendChild(e); setTimeout(()=>e.remove(),1100);
@@ -3754,7 +3779,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.88</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.89</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -4015,7 +4040,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.88'; let updSkip='', updT=0;
+  const GAME_VER='v3.89'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4105,7 +4130,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.88<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.89<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4562,7 +4587,7 @@ if (typeof document !== 'undefined') (function(){
     const key=S.floor+':'+S.ev.type.replace('offer','mEquip'); if (npcSaid===key) return; npcSaid=key;
     const n=Math.floor(Math.random()*v.lines.length), line=v.lines[n], b=document.createElement('div'); b.className='npcsay'; b.innerHTML=`<small>${v.name}</small>${line}`; box.appendChild(b); setTimeout(()=>b.remove(),3800);
     const vol=SND.set.voice==null?1:SND.set.voice; if (vol<=0 || auto) return;
-    try{ if (npcAudio) npcAudio.pause(); npcAudio=new Audio(`art/vo/npc_${v.vo}_${n+1}.mp3`); npcAudio.volume=Math.min(1,vol); const pr=npcAudio.play(); if (pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
+    try{ if (npcAudio) npcAudio.pause(); npcAudio=new Audio(`art/vo/npc_${v.vo}_${n+1}.mp3`); npcAudio.volume=Math.min(1,vol); voDuck(npcAudio); const pr=npcAudio.play(); if (pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
   }
 
 
@@ -5052,13 +5077,13 @@ if (typeof document !== 'undefined') (function(){
     tm.T.forEach((h,i)=>{ F.hitT[i]-=dt; F.ultT[i]-=dt; const u=document.getElementById('dhh'+i);
       if (F.hitT[i]<=0){ F.hitT[i]=1/(h.spd||1); if (h.sig){ F.sg[i]+=9; const g=document.getElementById('dhsg'+i); if (g) g.style.width=Math.min(100,F.sg[i])+'%';
           if (F.sg[i]>=100){ F.sg[i]=0; const sk=RSIG_SKILL[h.sig], k={warrior:8,mage:8,archer:6,assassin:10}[h.sig]; dhFx(`🏺 ${sk[0]}`,'dhph sig',50,56+i*7);
-            if (k){ const d2=h.dps*tm.relB*(tm.hasC?1:0.75)*k*(1+h.fx.dmg/100)*(1+h.fx.boss/100)*(1+h.fx.ult/100); F.dmg+=d2; h.dd+=d2; dhFx(`🏺💥 ${fmtN(d2)}`,'dhd ult sig',60,18); dhFx('','dhbeam el-'+h.el,40,40); }
+            if (k){ const d2=h.dps*tm.relB*(tm.hasC?1:0.75)*k*(1+h.fx.dmg/100)*(1+h.fx.boss/100)*(1+h.fx.ult/100); F.dmg+=d2; h.dd+=d2; dhFx(`🏺💥 ${fmtN(d2)}`,'dhd ult sig',60,18); SND.sfx('boom',0.7); dhFx('','dhbeam el-'+h.el,40,40); }
             if (h.sig==='tank') F.drT=5; if (h.sig==='support'){ const a=Math.min(F.mx-F.hp,F.mx*0.3*(1+h.fx.heal/100)); F.hp+=a; h.hl+=a; }
             if (u){ u.classList.remove('ult'); void u.offsetWidth; u.classList.add('ult'); } } }
-        const cr=h.fx.cr>0&&Math.random()*100<h.fx.cr; if (cr) h.cc=(h.cc||0)+1; const d=h.dps*tm.relB*(tm.hasC?1:0.75)*regen*(0.9+Math.random()*0.2)*(1+h.fx.dmg/100)*(1+h.fx.boss/100)*(cr?2:1); F.dmg+=d; h.dd+=d; h.mh=Math.max(h.mh||0,d); dhFx(fmtN(d),'dhd'+(h.em>1||cr?' weak':''),52+Math.random()*22,28+Math.random()*24);
+        const cr=h.fx.cr>0&&Math.random()*100<h.fx.cr; if (cr) h.cc=(h.cc||0)+1; const d=h.dps*tm.relB*(tm.hasC?1:0.75)*regen*(0.9+Math.random()*0.2)*(1+h.fx.dmg/100)*(1+h.fx.boss/100)*(cr?2:1); F.dmg+=d; h.dd+=d; h.mh=Math.max(h.mh||0,d); dhFx(fmtN(d),'dhd'+(h.em>1||cr?' weak':''),52+Math.random()*22,28+Math.random()*24); SND.sfx(cr?'crit':atkSnd(h),cr?0.7:0.5);
         if (h.fx.steal>0){ const a=Math.min(F.mx-F.hp,d*h.fx.steal/100*0.5); F.hp+=a; h.hl+=a; }
         if (u){ u.classList.remove('hit'); void u.offsetWidth; u.classList.add('hit'); } SND.sfx(({fire:'fire',water:'ice',wood:'slash',earth:'hit',light:'magic',dark:'dark'})[h.el]||'hit'); }
-      if (F.ultT[i]<=0){ F.ultT[i]=9/(1+h.fx.en/100); h.uc=(h.uc||0)+1; F.chain=F.t-(F.lastUlt==null?-99:F.lastUlt)<=1&&F.lastUid!==h.id?(F.chain||0)+1:1; F.lastUlt=F.t; F.lastUid=h.id; if (F.chain>=2){ h.cb=(h.cb||0)+1; F.maxChain=Math.max(F.maxChain||0,F.chain); if (!F.skip) comboBurst(document.getElementById('dhstage'), F.chain, ALLCHARS[h.id].c.name.split(' ')[0]+' · ท่าไม้ตายต่อเนื่อง'); } const d=(1+0.05*Math.min(3,F.chain-1))*h.dps*tm.relB*(tm.hasC?1:0.75)*regen*5*(1+h.fx.dmg/100)*(1+h.fx.boss/100)*(1+h.fx.ult/100); F.dmg+=d; h.dd+=d; h.mh=Math.max(h.mh||0,d); dhFx(`💥 ${fmtN(d)}`,'dhd ult',58,22+i*8); dhFx('','dhbeam el-'+h.el,40,40);
+      if (F.ultT[i]<=0){ F.ultT[i]=9/(1+h.fx.en/100); h.uc=(h.uc||0)+1; F.chain=F.t-(F.lastUlt==null?-99:F.lastUlt)<=1&&F.lastUid!==h.id?(F.chain||0)+1:1; F.lastUlt=F.t; F.lastUid=h.id; if (F.chain>=2){ h.cb=(h.cb||0)+1; F.maxChain=Math.max(F.maxChain||0,F.chain); if (!F.skip) comboBurst(document.getElementById('dhstage'), F.chain, ALLCHARS[h.id].c.name.split(' ')[0]+' · ท่าไม้ตายต่อเนื่อง'); } const d=(1+0.05*Math.min(3,F.chain-1))*h.dps*tm.relB*(tm.hasC?1:0.75)*regen*5*(1+h.fx.dmg/100)*(1+h.fx.boss/100)*(1+h.fx.ult/100); F.dmg+=d; h.dd+=d; h.mh=Math.max(h.mh||0,d); dhFx(`💥 ${fmtN(d)}`,'dhd ult',58,22+i*8); SND.sfx('ulthit',0.8); dhFx('','dhbeam el-'+h.el,40,40);
         { const st=document.getElementById('dhstage'), [tx,ty]=relXY(st,document.getElementById('dhdrag')), [hx,hy]=relXY(st,u,0.9); SND.sfx('charge'); ultFX(st, h.id, h.el, h.cls==='support'?'healAll':h.cls==='tank'?'shieldAll':'dmg', tx, ty, hx, hy, (CHAR_KIT[h.id]&&CHAR_KIT[h.id].ult&&CHAR_KIT[h.id].ult.name)||'ท่าไม้ตาย'); st&&st.classList.add('shake'); setTimeout(()=>st&&st.classList.remove('shake'),300); }
         if (u){ u.classList.remove('ult'); void u.offsetWidth; u.classList.add('ult'); } } });
     F.atkT-=dt; if (F.atkT<=0){ F.atkT=[3,2.6,2.2,1.4][F.phase]; let d=1500*[1,1.25,1.5,2.2][F.phase]*(tm.hasC?1:1.4)*(F.AK||1);
@@ -5176,7 +5201,7 @@ if (typeof document !== 'undefined') (function(){
   function voPlay(src, who, line){
     try{ document.querySelectorAll('.vosub').forEach(x=>x.remove()); if (line){ const b=document.createElement('div'); b.className='vosub'; b.innerHTML=`<small>${who||''}</small>${line}`; document.body.appendChild(b); setTimeout(()=>b.remove(),3600); } }catch(e){}
     const vol=SND.set.voice==null?1:SND.set.voice; if (vol<=0) return;
-    try{ if (npcAudio) npcAudio.pause(); if (voAudio) voAudio.pause(); voAudio=new Audio(src); voAudio.volume=Math.min(1,vol); const pr=voAudio.play(); if (pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
+    try{ if (npcAudio) npcAudio.pause(); if (voAudio) voAudio.pause(); voAudio=new Audio(src); voAudio.volume=Math.min(1,vol); voDuck(voAudio); const pr=voAudio.play(); if (pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
   }
   function voPick(id){ const a=ALLCHARS[id]; if (!a||!VO_PICK[id]) return; voPlay(`art/vo/pick_${id}${id==='rock'?'2':''}.mp3`, a.c.name, VO_PICK[id]); }   /* rock2 = ตัดช่องว่าง ศิลา (ชื่อใหม่กันแคช) */
   function voVillager(){ const n=Math.floor(Math.random()*VO_VIL.length); voPlay(`art/vo/villager_${n+1}.mp3`,'ชาวบ้าน',VO_VIL[n]); }
@@ -5260,7 +5285,7 @@ if (typeof document !== 'undefined') (function(){
   function htDmgE(F,h,e,mul,crit){ if (e.hp<=0) return 0; const fx=h.fx||FX0(); if (!crit && fx.cr>0 && Math.random()*100<fx.cr) crit=true;
     if (e.ehero && htDodge(F,e,false)) return 0;
     const d=h.atk*F.relB*htElMul(h.el,e.el)*mul*(crit?2:1)*(0.9+Math.random()*0.2)*(1-(e.res||0))*(F.esh>0?0.5:1)*(F.pvpD||1)*(1+fx.dmg/100)*(e.boss?1+fx.boss/100:1)*(h.ulting?(1+fx.ult/100)*(h.cbK||1):1)*(1-((e.fx&&e.fx.dr)||0)/100);
-    const real=Math.min(d,e.hp); h.dd=(h.dd||0)+real; h.mh=Math.max(h.mh||0,real); if (crit){ h.cc=(h.cc||0)+1; SND.sfx('crit'); } if (h.ulting) SND.sfx('ulthit'); if (e.hp>0&&e.hp-d<=0&&!(e.fx&&e.fx.rev>0&&!e.rv)) h.kl=(h.kl||0)+1; if (e.ehero) e.tk=(e.tk||0)+real; if (fx.steal>0) htHeal(h,real*fx.steal/100,h); e.hp-=d; if (e.ehero) htRevive(F,e,false); e.hit=0.15; if (e.ehero) e.en=Math.min(100,(e.en||0)+6); SND.sfx(crit?'crit':mul>=2?'heavy':({fire:'fire',water:'ice',wood:'slash',earth:'hit',light:'magic',dark:'dark'})[h.el]||'hit'); if (crit||mul>=2){ F.shk=Math.max(F.shk||0,0.18); htFx({k:'spark',x:htPos(e,false)[0],y:htPos(e,false)[1]-htPos(e,false)[3]*(e.boss?0.12:0.06),col:crit?'#ff7af0':'#ffe08a'}); }
+    const real=Math.min(d,e.hp); h.dd=(h.dd||0)+real; h.mh=Math.max(h.mh||0,real); if (crit){ h.cc=(h.cc||0)+1; SND.sfx('crit'); } if (h.ulting) SND.sfx('ulthit'); else if (!crit) SND.sfx(atkSnd(h),0.55); if (e.hp>0&&e.hp-d<=0&&!(e.fx&&e.fx.rev>0&&!e.rv)) h.kl=(h.kl||0)+1; if (e.ehero) e.tk=(e.tk||0)+real; if (fx.steal>0) htHeal(h,real*fx.steal/100,h); e.hp-=d; if (e.ehero) htRevive(F,e,false); e.hit=0.15; if (e.ehero) e.en=Math.min(100,(e.en||0)+6); SND.sfx(crit?'crit':mul>=2?'heavy':({fire:'fire',water:'ice',wood:'slash',earth:'hit',light:'magic',dark:'dark'})[h.el]||'hit'); if (crit||mul>=2){ F.shk=Math.max(F.shk||0,0.18); htFx({k:'spark',x:htPos(e,false)[0],y:htPos(e,false)[1]-htPos(e,false)[3]*(e.boss?0.12:0.06),col:crit?'#ff7af0':'#ffe08a'}); }
     const [x,y,,H]=htPos(e,false); htFx({k:'n',x:x+(Math.random()-0.5)*20,y:y-H*(e.boss?0.3:0.12),txt:fmtN(d),col:crit?'#ff7af0':htElMul(h.el,e.el)>1?'#ffe066':'#fff',big:crit||mul>=2}); return d; }
   function htDmgH(F,e,h,mul){ if (htDodge(F,h,true)) return; const ef=e.fx||FX0(), hf=h.fx||FX0();
     const d=e.atk*mul*htElMul(e.el,h.el)*(1-h.res)*(F.sh>0?0.5:1)*(0.9+Math.random()*0.2)*(F.pvpD||1)*(1-hf.dr/100)*(e.ehero?(1+ef.dmg/100)*(e.ulting?1+ef.ult/100:1):1);
@@ -6658,7 +6683,7 @@ if (typeof document !== 'undefined') (function(){
   async function userReq(path,opt){ if (!await fresh()) throw new Error('หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่');
     try{ return await req(path,opt,true); }catch(e){ if (e.status===401){ auth.expires_at=0; if (await fresh()) return await req(path,opt,true); } throw e; } }
   const pull=async()=>{ const r=await userReq(`/rest/v1/saves?select=data,updated_at&user_id=eq.${auth.user.id}`,{method:'GET'}); return r&&r[0]||null; };
-  /* กันเซฟทับกัน (v3.88): ก่อนส่งเซฟ เช็กว่าเซฟบนบัญชีถูกเครื่องอื่นเขียนหลังจากที่เครื่องนี้ซิงก์ครั้งล่าสุดหรือไม่ */
+  /* กันเซฟทับกัน (v3.89): ก่อนส่งเซฟ เช็กว่าเซฟบนบัญชีถูกเครื่องอื่นเขียนหลังจากที่เครื่องนี้ซิงก์ครั้งล่าสุดหรือไม่ */
   const K_TRY='dq_cloud_try'; let stale=false, chkAt=0;
   const tsOf=k=>Date.parse(get(k)||0)||0;
   const mineTs=ct=>{ const near=k=>{ const v=tsOf(k); return v>0&&Math.abs(ct-v)<=1000; }; return near(K_TS)||near(K_TRY); };
