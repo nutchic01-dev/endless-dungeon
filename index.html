@@ -58,6 +58,14 @@ img.art{height:1.3em;width:auto;vertical-align:middle;object-fit:contain;-webkit
 .actor.ko{filter:grayscale(1);opacity:.45}
 .actor .nm{font-size:12px;background:rgba(0,0,0,.5);border-radius:8px;padding:1px 8px;margin-top:3px;display:inline-block;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .actor .nm.spn{color:#ffd1dc;box-shadow:0 0 0 1px var(--sp) inset}
+/* ท่าทางมีชีวิต: หายใจ (เท้าติดพื้น) */
+@keyframes brth{0%,100%{transform:scale(1,1) rotate(0)}50%{transform:scale(.985,1.035) rotate(.6deg)}}
+.actor .em{transform-origin:50% 100%}
+.actor .em img.art{transform-origin:50% 100%;animation:brth 1.8s ease-in-out infinite}
+.actor.mon .em img.art{animation-duration:2.4s}
+.actor.npc .em img.art,.actor.prop .em img.art{animation:none}
+.actor.me .em,.actor.mate .em{animation:none}
+#u1 .em img.art{animation-delay:-.37s}#u2 .em img.art{animation-delay:-.74s}#u3 .em img.art{animation-delay:-1.11s}#u4 .em img.art{animation-delay:-1.48s}
 .mon{margin-bottom:9%}
 .bar{height:7px;background:rgba(0,0,0,.45);border-radius:6px;overflow:hidden;width:100px;margin:3px auto 0}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--hp),var(--hp2));transition:width .25s}
@@ -145,8 +153,8 @@ img.art{height:1.3em;width:auto;vertical-align:middle;object-fit:contain;-webkit
 .skpips{display:flex;gap:3px;margin-top:4px}.skpips i{width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.15)}.skpips i.on{background:#7fb2ff}
 .mst{font-size:15px;min-height:18px;letter-spacing:1px;margin-top:2px;text-shadow:0 1px 2px #000}
 .banner.combo span{color:#fff3b0;background:linear-gradient(90deg,rgba(255,120,0,0),rgba(255,120,0,.85),rgba(255,120,0,0));text-shadow:0 0 10px #ff9f1c,0 2px 0 #000;font-size:20px}
-.actor.lunge .em{animation:lunge .32s ease-out}
-@keyframes lunge{0%{transform:translateX(0)}45%{transform:translateX(26px) scale(1.06)}100%{transform:translateX(0)}}
+.actor.lunge .em{animation:lunge .4s ease-out}
+@keyframes lunge{0%{transform:none}22%{transform:translateX(-8px) scale(1.07,.9) rotate(-3deg)}50%{transform:translateX(32px) scale(.93,1.07) rotate(5deg)}100%{transform:none}}
 .scene.shake{animation:shk .25s}.scene.shake2{animation:shk .45s}
 @keyframes shk{0%,100%{transform:translate(0)}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,0)}}
 .fx{position:absolute;z-index:7;pointer-events:none;width:0;height:0}
@@ -1292,10 +1300,15 @@ img.elico{height:1.2em;vertical-align:-.25em}
 .float.crit.big{font-size:40px;color:#fff3a8;text-shadow:0 0 16px #ff4d00,0 4px 0 #7a1a00,0 0 3px #000}
 .float.hurt{color:#ff7d8e}
 @keyframes floatCrit{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}15%{opacity:1;transform:scale(.9) rotate(-4deg)}25%{transform:scale(1.15)}100%{opacity:0;transform:translateY(-60px) scale(1)}}
+
+.actor.win .em{animation:vhop .5s ease-in-out 2}@keyframes vhop{0%,100%{transform:none}20%{transform:scale(1.08,.9)}50%{transform:translateY(-26px) scale(.95,1.06)}80%{transform:scale(1.07,.93)}}
+.dhh img.art{transform-origin:50% 100%;animation:brth 1.8s ease-in-out infinite}.dhh:nth-child(2) img.art{animation-delay:-.4s}.dhh:nth-child(3) img.art{animation-delay:-.8s}.dhh:nth-child(4) img.art{animation-delay:-1.2s}.dhh:nth-child(5) img.art{animation-delay:-1.6s}
+.hvart img.art,.hbig img.art,.feat .fi img.art,.srvart img.art,.asart img.art,.fig .fe img.art{transform-origin:50% 100%;animation:brth 2s ease-in-out infinite}
+.feat:nth-child(2) img.art,.fig:nth-child(2n) .fe img.art{animation-delay:-.5s}.feat:nth-child(3) img.art,.fig:nth-child(3n) .fe img.art{animation-delay:-1s}.feat:nth-child(4) img.art{animation-delay:-1.5s}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.80</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.81</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1399,7 +1412,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.80 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.81 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1479,7 +1492,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.80 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.81 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -1982,12 +1995,13 @@ function unitName(cls, char){ return char ? char.name : (cls==='villager'?'ช�
 /* ---------- ภาพจริง (ทดลอง) : ยังไม่มีภาพ = ใช้อีโมจิเหมือนเดิม ---------- */
 const FORM_READY = new Set(["coral", "brenda", "gason", "titan", "blaze", "raiden", "mira", "athena", "ivy", "luna", "ignis", "celeste", "nyx", "serena", "toby", "lumina", "ash", "finn", "raven", "artemis", "sol", "yami", "kira", "shada", "nameless", "sage", "giant", "knight", "gambler","smith","leo","marine","elena","panpan","seris","scorp"]); // ใส่ id เมื่อได้ภาพร่างปลุกพลังใหม่
 NEW_HEROES.forEach(id=>FORM_READY.add(id));
+const NH_V = id => ['sylvan','kurenai'].includes(id) ? '?v=2' : '';   /* กลับด้านภาพแล้ว ใส่ ?v กันแคช */
 const CHAR_ART_NEW = new Set(["leo","marine","elena","panpan","seris","scorp"]);   /* วีรชนใหม่ที่ส่งภาพมาแล้ว */
 const ART = (()=>{ const A='art/', cls={villager:A+'char_villager.webp'}, char={}, form={};
   ['tank','warrior','mage','support','archer','assassin'].forEach(k=>cls[k]=A+`char_novice_${k}.webp`);
   ['gason','brenda','titan','raiden','mira','athena','luna','ignis','celeste','serena','toby','lumina','finn','raven','artemis','yami','kira','shada','nameless','sage','giant','knight','gambler','smith','coral','blaze','ivy','nyx','ash','sol'].forEach(id=>char[id]=A+`char_${id}.webp`);
   ['leo','marine','elena','panpan','seris','scorp'].filter(id=>CHAR_ART_NEW.has(id)).forEach(id=>char[id]=A+`char_${id}.webp`);
-  FORM_READY.forEach(id=>form[id]=A+`char_${id}_form.webp`);
+  FORM_READY.forEach(id=>form[id]=A+`char_${id}_form.webp`+NH_V(id));
   const M={'สไลม์':'puddle','เห็ดพิษ':'shroom','หมาป่า':'leafwolf','ก็อบลิน':'goblin','ค้างคาวคริสตัล':'crystalbat','แมงมุมยักษ์':'rockspider','โกเลมหิน':'golem','งูผลึก':'crystalsnake',
     'อัศวินโครงกระดูก':'skelknight','ผีเสื้อราตรี':'moonmoth','หุ่นเกราะ':'armor','หนูยักษ์':'rat','ซาลาแมนเดอร์':'salamander','ปีศาจไฟ':'imp','มังกรน้อย':'babydragon','แมงป่องเพลิง':'scorpion',
     'เงามืด':'faceless','ตาปีศาจ':'eye','วิญญาณหลงทาง':'lantern','หนวดห้วงลึก':'tentacle','สไลม์ทองคำ':'goldslime','อัศวินต้องสาป':'cursedknight','แม่มดหนอง':'swampwitch','โจรดักปล้น':'thief','ลูกน้องนักต้มตุ๋น':'thief','หัวหน้าโจรทะเลทราย':'thief','จอมโจรเงาทอง':'faceless','ปีศาจกลืนแสง':'faceless','หุ่นผู้พิทักษ์ศาล':'holystatue','เทวดาตกสวรรค์':'lostangel','อัศวินมงกุฎดำ':'cursedknight','แม่มดคำสาป':'swampwitch','หมาป่าเงาจันทร์':'leafwolf','ราชาก็อบลินป่า':'goblin','ราชันย์ภูตไม้':'golem','แชมป์ลานทราย':'skelknight','ขุนพลเกราะเหล็ก':'armor','หมาป่าน้ำแข็ง':'leafwolf','โกเลมน้ำแข็ง':'golem','ราชินีหิมะ':'darkmermaid','ภูตเวทคลั่ง':'imp','ดวงตาจักรวาล':'eye','จอมเวทหลงยุค':'swampwitch','วิญญาณอัศวินแค้น':'cursedknight','ผู้ท้าประลองเร่':'skelknight','วิญญาณเร่ร่อน':'lantern','หีบมิมิค':'mimic','ผู้พิทักษ์ลูกแก้ว':'orbguard','ภูตเมฆฟู':'cloudsprite','นกอัสนี':'thunderbird','เทวดูตไขลาน':'clockangel','กริฟฟอนน้อย':'griffin','เยติตัวจิ๋ว':'yeti','อัศวินน้ำแข็ง':'iceknight','หมาป่าหิมะจันทร์':'frostwolf','ดวงไฟเยือกแข็ง':'icewisp'};
@@ -2000,7 +2014,7 @@ const ART = (()=>{ const A='art/', cls={villager:A+'char_villager.webp'}, char={
     rest:{bg:'bg_fountain.jpg'}, stone:{bg:'bg_crystalshrine.jpg'}, chest:{bg:'bg_treasure.jpg'}, orb:{bg:'bg_orbshrine.jpg'} };
   const READY = new Set(["bg_training.jpg", "prop_dummy.webp", "bg_bookshop.jpg", "npc_librarian.webp", "bg_potionshop.jpg", "npc_alchemist.webp", "bg_caravan.jpg", "npc_herbalist.webp", "bg_forge.jpg", "npc_blacksmith.webp", "bg_runeshrine.jpg", "bg_altar.jpg", "bg_fountain.jpg", "bg_crystalshrine.jpg", "bg_treasure.jpg", "bg_orbshrine.jpg", "npc_runekeeper.webp"]);
   const ev = {}; Object.entries(EV).forEach(([k,o])=>{ const r={}; Object.entries(o).forEach(([f,file])=>{ if (READY.has(file)) r[f]=A+file; }); ev[k]=r; });
-  NEW_HEROES.forEach(id=>char[id]=A+`char_${id}.webp`);
+  NEW_HEROES.forEach(id=>char[id]=A+`char_${id}.webp`+NH_V(id));
   return {cls, char, form, mon, bg, ev, hub:A+'bg_hub.jpg', flip:new Set([])}; })();
 /* ไอคอนสกิล: ภาพเฉพาะสกิล (sk_<key>.webp) → ภาพตามประเภท (ski_<type>.webp) → อีโมจิเดิม · ใส่ชื่อไฟล์ใน SKILL_READY เมื่อมีภาพ */
 const SKILL_READY = new Set(["sk_leo_ult.webp","sk_marine_ult.webp","sk_panpan_ult.webp","sk_seris_ult.webp","sk_scorp_ult.webp","sk_elena_ult.webp","sk_artemis_ult.webp", "sk_ash_ult.webp", "sk_athena_ult.webp", "sk_blaze_ult.webp", "sk_brenda_ult.webp", "sk_celeste_ult.webp", "sk_cls_archer_1.webp", "sk_cls_archer_2.webp", "sk_cls_archer_m.webp", "sk_cls_assassin_1.webp", "sk_cls_assassin_2.webp", "sk_cls_assassin_m.webp", "sk_cls_mage_1.webp", "sk_cls_mage_2.webp", "sk_cls_mage_m.webp", "sk_cls_support_1.webp", "sk_cls_support_2.webp", "sk_cls_support_m.webp", "sk_cls_tank_1.webp", "sk_cls_tank_2.webp", "sk_cls_tank_m.webp", "sk_cls_warrior_1.webp", "sk_cls_warrior_2.webp", "sk_cls_warrior_m.webp", "sk_coral_ult.webp", "sk_finn_ult.webp", "sk_gambler_m.webp", "sk_gambler_ult.webp", "sk_gason_ult.webp", "sk_giant_m.webp", "sk_giant_ult.webp", "sk_ignis_ult.webp", "sk_ivy_ult.webp", "sk_kira_ult.webp", "sk_knight_m.webp", "sk_knight_ult.webp", "sk_lumina_ult.webp", "sk_luna_ult.webp", "sk_mira_ult.webp", "sk_nameless_m.webp", "sk_nameless_ult.webp", "sk_nyx_ult.webp", "sk_raiden_ult.webp", "sk_raven_ult.webp", "sk_sage_m.webp", "sk_sage_ult.webp", "sk_serena_ult.webp", "sk_shada_ult.webp", "sk_smith_m.webp", "sk_smith_ult.webp", "sk_sol_ult.webp", "sk_titan_ult.webp", "sk_toby_ult.webp", "sk_vil_1.webp", "sk_vil_2.webp", "sk_vil_3.webp", "sk_vil_4.webp", "sk_yami_ult.webp", "ski_buff.webp", "ski_crit.webp", "ski_drain.webp", "ski_fire.webp", "ski_guard.webp", "ski_heal.webp", "ski_heavy.webp", "ski_ice.webp", "ski_multi.webp", "ski_passive.webp", "ski_poison.webp", "ski_revive.webp", "ski_shadow.webp", "ski_shield.webp", "ski_slash.webp", "ski_thunder.webp"]);
@@ -3221,7 +3235,7 @@ Object.assign(FORM_NAME,{fern:"ร่างเทพีพงไพรตื่�
 let SKIN_EQ = {};
 function skinsOf(id){ const i=SKIN_IDS.indexOf(id), el=(ALLCHARS[id]&&ALLCHARS[id].c.el)||'light', n=SKIN_N[i%6], r=SKIN_R[(i+2)%6], l=SKIN_L[el]||SKIN_L.light;
   const hs=HERO_SKIN[id]; return {n:{t:'n',id,name:hs?hs[0]:n[0],hue:n[1],en:n[2],col:'#9fd3ff'}, r:{t:'r',id,name:hs?hs[1]:r[0],hue:r[1],en:r[2],col:hs?hs[2]:r[3]}, l:{t:'l',id,name:hs?hs[3]:l[0],hue:l[1],en:l[2],col:l[3]}}; }
-function skinSrc(id,t){ const f=`skin_${id}_${t}.webp`; if (SKIN_ART.has(f)) return 'art/'+f; if (t==='l' && SKIN_LEGACY.has(id)) return `art/skin_${id}.webp`; return null; }
+function skinSrc(id,t){ const f=`skin_${id}_${t}.webp`; if (SKIN_ART.has(f)) return 'art/'+f+NH_V(id); if (t==='l' && SKIN_LEGACY.has(id)) return `art/skin_${id}.webp`; return null; }
 function skinFilter(id,t){ if (!t || skinSrc(id,t)) return ''; const s=skinsOf(id)[t]; return `hue-rotate(${s.hue}deg) saturate(${t==='l'?1.5:1.25})${t==='l'?' brightness(1.06)':''}`; }
 function skinImg(id, t, form){ const c=ALLCHARS[id].c; if (!t) return charArt(c, form, true);
   const s=skinsOf(id)[t], src=skinSrc(id,t)||(form&&ART.form[id])||ART.char[id], f=skinFilter(id,t);
@@ -3704,7 +3718,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.80</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.81</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -3965,7 +3979,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.80'; let updSkip='', updT=0;
+  const GAME_VER='v3.81'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4055,7 +4069,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.80<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.81<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4151,12 +4165,16 @@ if (typeof document !== 'undefined') (function(){
   const EL_COL = {fire:'#ff7a3a',water:'#3ad0ff',wood:'#7dff6a',earth:'#ffcf5a',light:'#fff3a0',dark:'#c07bff'};
   const SLOT2_NEED = 40;
   function heroCol(M,id){ const t=M.skin&&M.skin[id]; return t ? skinsOf(id)[t].col : EL_COL[(ALLCHARS[id]&&ALLCHARS[id].c.el)]||'#fff'; }
-  function heroPaint(x,M,id,px,feet,hh,ph){ const a=ALLCHARS[id]; if (!a) return; const ch=M.chars[id]||{}, t=M.skin&&M.skin[id];
+  function heroPaint(x,M,id,px,feet,hh,ph,an){ const a=ALLCHARS[id]; if (!a) return; const ch=M.chars[id]||{}, t=M.skin&&M.skin[id];
     const src=(t&&skinSrc(id,t))||(ch.form&&ART.form[id])||ART.char[id], im=img(src), f=skinFilter(id,t), br=1+0.025*Math.sin(IB.t*2.2+ph);
     x.fillStyle='rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(px,feet,hh*0.26,hh*0.07,0,0,Math.PI*2); x.fill();
     if (t==='r'||t==='l'||ch.form){ const col=t?skinsOf(id)[t].col:'#ffd34d', rg=x.createRadialGradient(px,feet-hh*0.5,2,px,feet-hh*0.5,hh*0.7);
       rg.addColorStop(0,hx(col,'aa')); rg.addColorStop(1,hx(col,'00')); x.globalAlpha=0.55+0.25*Math.sin(IB.t*3+ph); x.fillStyle=rg; x.beginPath(); x.arc(px,feet-hh*0.5,hh*0.7,0,Math.PI*2); x.fill(); x.globalAlpha=1; }
-    if (im&&im.complete&&im.naturalWidth){ const ww=hh*im.naturalWidth/im.naturalHeight, h2=hh*br; if (f) x.filter=f; x.drawImage(im,px-ww/2,feet-h2,ww,h2); x.filter='none'; }
+    if (im&&im.complete&&im.naturalWidth){ const ww=hh*im.naturalWidth/im.naturalHeight, bs=Math.sin(performance.now()/1000*3.5+ph); let sx=1-0.015*bs, sy=1+0.032*bs, ox=0, rot=0.01*bs;
+      if (an&&an.lg>0){ const p=1-an.lg; if (p<0.22){ const k=p/0.22; sx*=1+0.07*k; sy*=1-0.09*k; ox=-8*k; rot-=0.05*k; } else { const k=Math.sin((p-0.22)/0.78*Math.PI); sx*=1-0.07*k; sy*=1+0.08*k; ox=30*k; rot+=0.09*k; } }
+      if (an&&an.hit>0) ox+=Math.sin(an.hit*90)*5*Math.min(1,an.hit/0.15);
+      if (an&&an.win){ const w=Math.abs(Math.sin(an.win*6+ph)); feet-=w*hh*0.16; }
+      x.save(); x.translate(px+ox,feet); x.rotate(rot); x.scale(sx,sy); if (f) x.filter=f; x.drawImage(im,-ww/2,-hh,ww,hh); x.filter='none'; x.restore(); }
     const rr=(M.relics||[]).find(r=>r.on===id); if (rr){ const rx=px+hh*0.36, ry=feet-hh*0.78+Math.sin(IB.t*2+ph)*hh*0.05, rs=Math.max(7,hh*0.13), c=RT[rr.t].c, ri=RELIC_READY.has(`relic_${rr.id}.webp`)&&img(`art/relic_${rr.id}.webp`);
       const g=x.createRadialGradient(rx,ry,1,rx,ry,rs*1.9); g.addColorStop(0,hx(c,'cc')); g.addColorStop(1,hx(c,'00')); x.globalAlpha=0.6+0.3*Math.sin(IB.t*3+ph); x.fillStyle=g; x.beginPath(); x.arc(rx,ry,rs*1.9,0,Math.PI*2); x.fill(); x.globalAlpha=1;
       if (ri&&ri.complete&&ri.naturalWidth) x.drawImage(ri,rx-rs,ry-rs,rs*2,rs*2); else { x.fillStyle='rgba(15,10,30,.85)'; x.strokeStyle=c; x.lineWidth=1.5; x.beginPath(); x.arc(rx,ry,rs,0,Math.PI*2); x.fill(); x.stroke(); x.font=`${Math.round(rs*1.15)}px sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(RELIC_DEF[rr.id][1],rx,ry+1); }
@@ -5254,7 +5272,7 @@ if (typeof document !== 'undefined') (function(){
   function htTick(){ const F=htFight; if (!F||F.done) return; const dt=0.05*F.spd;
     F.fx.forEach(o=>o.t+=dt); F.fx=F.fx.filter(o=>o.t<(o.k==='ult'?1.4:0.9));
     if (F.banner){ F.banner.t-=dt; if (F.banner.t<=0) F.banner=null; }
-    [...F.T,...F.E].forEach(u=>{ u.lg=Math.max(0,u.lg-dt*4); u.hit=Math.max(0,u.hit-dt); });
+    [...F.T,...F.E].forEach(u=>{ u.lg=Math.max(0,u.lg-dt*(u.mx&&F.T.includes(u)?2.6:4)); u.hit=Math.max(0,u.hit-dt); });
     if (F.shk>0) F.shk=Math.max(0,F.shk-dt);
     if (F.pause>0){ F.pause-=dt; htDraw(); return; }
     F.t+=dt; if (F.undy>0) F.undy-=dt; if (F.sh>0) F.sh-=dt; if (F.tau>0) F.tau-=dt; if (F.esh>0) F.esh-=dt; if (F.etau>0) F.etau-=dt;
@@ -5292,18 +5310,18 @@ if (typeof document !== 'undefined') (function(){
     if (F.sh>0){ x.fillStyle=`rgba(140,210,255,${0.12+0.06*Math.sin(F.t*8)})`; x.beginPath(); x.ellipse(W*0.33,H*0.78,W*0.36,H*0.15,-0.45,0,Math.PI*2); x.fill(); }
     const U=[...F.T.map(h=>({u:h,hero:1})),...F.E.map(e=>({u:e,hero:0}))].map(o=>{ const [px,py]=htPos(o.u,o.hero); return Object.assign(o,{px,py}); }).sort((a,b)=>a.py-b.py);
     U.forEach(({u,hero,px,py})=>{ const dead=u.hp<=0; if (dead && !hero) return; const dir=hero?1:-1, lx=px+dir*u.lg*14, ly=py-dir*u.lg*9;
-      if (hero){ const hh=H*0.16; x.globalAlpha=dead?0.35:1; if (dead) x.filter='grayscale(1)'; heroPaint(x,F.M,u.id,lx,ly,hh,u.slot); x.filter='none'; x.globalAlpha=1;
+      if (hero){ const hh=H*0.16; x.globalAlpha=dead?0.35:1; if (dead) x.filter='grayscale(1)'; heroPaint(x,F.M,u.id,px,py,hh,u.slot,{lg:u.lg,hit:u.hit}); x.filter='none'; x.globalAlpha=1;
         if (u.hit>0 && !dead){ x.fillStyle=`rgba(255,80,80,${u.hit*2})`; x.beginPath(); x.ellipse(lx,ly-hh*0.5,hh*0.3,hh*0.45,0,0,Math.PI*2); x.fill(); }
         if (!dead){ bar(x,lx,ly+4,40,u.hp/u.mx,'#5be37a',4); bar(x,lx,ly+10,40,u.en/100,u.en>=100?'#fff27a':'#ffc94d',2); } }
       else if (u.ehero){ const hh=H*0.16, im=u.src&&img(u.src); x.fillStyle='rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(lx,ly,hh*0.3,hh*0.07,0,0,Math.PI*2); x.fill();
         if (F.esh>0){ x.fillStyle='rgba(255,170,140,.18)'; x.beginPath(); x.ellipse(lx,ly-hh*0.45,hh*0.42,hh*0.55,0,0,Math.PI*2); x.fill(); }
-        if (im&&im.complete&&im.naturalWidth){ const ww=hh*im.naturalWidth/im.naturalHeight; x.save(); x.translate(lx,0); x.scale(-1,1); if (u.hit>0) x.filter='brightness(2.2)'; x.drawImage(im,-ww/2,ly-hh,ww,hh); x.restore(); x.filter='none'; }
+        if (im&&im.complete&&im.naturalWidth){ const ww=hh*im.naturalWidth/im.naturalHeight; const eb=1+0.03*Math.sin(F.t*2.2+u.slot*1.3); x.save(); x.translate(lx,ly); x.scale(-(2-eb),eb); if (u.hit>0) x.filter='brightness(2.2)'; x.drawImage(im,-ww/2,-hh,ww,hh); x.restore(); x.filter='none'; }
         else { x.font=`${Math.round(hh*0.6)}px sans-serif`; x.textAlign='center'; x.fillText(u.ic||'🛡️',lx,ly-hh*0.15); }
         bar(x,lx,ly+4,40,u.hp/u.mx,'#ff6a5a',4); bar(x,lx,ly+10,40,(u.en||0)/100,(u.en||0)>=100?'#fff27a':'#ffc94d',2);
         x.font='11px sans-serif'; x.textAlign='center'; x.fillText(elIconTxt(u.el),lx+26,ly+2); }
       else { const hh=H*(u.boss===2?0.3:u.boss?0.21:0.13), im=u.src&&img(u.src); x.fillStyle='rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(lx,ly,hh*(u.boss===2?0.22:0.4),hh*0.08,0,0,Math.PI*2); x.fill();
         if (u.boss){ x.fillStyle=u.boss===2?'rgba(255,60,60,.16)':'rgba(255,170,60,.16)'; x.beginPath(); x.ellipse(lx,ly-hh*0.45,hh*0.45,hh*0.55,0,0,Math.PI*2); x.fill(); }
-        if (im&&im.complete&&im.naturalWidth){ const ww=hh*im.naturalWidth/im.naturalHeight; if (u.hit>0) x.filter='brightness(2.2)'; x.drawImage(im,lx-ww/2,ly-hh,ww,hh); x.filter='none'; }
+        if (im&&im.complete&&im.naturalWidth){ const ww=hh*im.naturalWidth/im.naturalHeight, eb=1+0.025*Math.sin(F.t*1.8+u.slot*1.7), sh=u.hit>0?Math.sin(u.hit*90)*4:0; if (u.hit>0) x.filter='brightness(2.2)'; x.drawImage(im,lx-ww*(2-eb)/2+sh,ly-hh*eb,ww*(2-eb),hh*eb); x.filter='none'; }
         else { x.font=`${Math.round(hh*0.72)}px sans-serif`; x.textAlign='center'; x.globalAlpha=u.hit>0?0.6:1; x.fillText(u.ic||'👾',lx,ly-hh*0.12); x.globalAlpha=1; }
         bar(x,lx,ly-hh-8,u.boss===2?80:u.boss?60:34,u.hp/u.mx,u.boss===2?'#ff5a5a':u.boss?'#ffa64d':'#ff8a5a',u.boss?5:3);
         if (u.boss){ x.font='bold 11px sans-serif'; x.textAlign='center'; x.lineWidth=3; x.strokeStyle='rgba(0,0,0,.7)'; x.strokeText(u.name,lx,ly-hh-14); x.fillStyle=u.boss===2?'#ffb0a0':'#ffd59a'; x.fillText(u.name,lx,ly-hh-14); }
@@ -6511,7 +6529,7 @@ if (typeof document !== 'undefined') (function(){
         if (fr.type==='heal'){ (fr.who==='all'?[0,1,2]:[fr.who]).forEach(k=>{ const e=document.getElementById('u'+k); fxAt(e,'heal'); fx2(e,'ring','#7dff9a'); fx2(e,'rise','#7dff9a'); floatAt(e, '+'+fmt(fr.dmg), 'heal'); }); }
         if (fr.type==='info' && fr.fx==='shield') [0,1,2].forEach(k=>{ const e=document.getElementById('u'+k); fxAt(e,'shield'); fx2(e,'bubble','#8fd0ff'); pose(e,'p-raise'); });
         if (fr.type==='info' && fr.fx==='buff') [0,1,2].forEach(k=>{ const e=document.getElementById('u'+k); fxAt(e,'buff'); fx2(e,'rise','#ffb35a'); pose(e,'p-raise'); });
-        if (fr.type==='kill'){ const me=document.getElementById('monActor'); if (me){ me.classList.remove('dying'); void me.offsetWidth; me.classList.add('dying'); } SND.sfx('kill'); sparks(me,'#ffe08a',12); }
+        if (fr.type==='kill'){ const me=document.getElementById('monActor'); if (me){ me.classList.remove('dying'); void me.offsetWidth; me.classList.add('dying'); } document.querySelectorAll('.party .actor:not(.ko)').forEach(a=>{ a.classList.remove('win'); void a.offsetWidth; a.classList.add('win'); setTimeout(()=>a.classList.remove('win'),1100); }); SND.sfx('kill'); sparks(me,'#ffe08a',12); }
         if (fr.type==='ult' && fr.from!=null){ const u0=fr.from===0?{cls:S.cls,char:S.char}:S.party[fr.from-1]||{}, cid=u0.char?u0.char.id:(u0.cls||'villager'), sc=document.getElementById('scene');
           speakUlt(cid, fr.sname); setTimeout(()=>{ const [tx,ty]=relXY(sc,document.getElementById('monActor')), [hx,hy]=relXY(sc,document.getElementById('u'+fr.from),0.9); ultFX(sc, cid, fr.el, fr.kind, tx, ty, hx, hy); }, 380/speed); }
         if (fr.type==='ult'){ if (fr.from!=null){ SND.sfx('charge'); cutIn(fr); const a=document.getElementById('u'+fr.from); if (a) pose(a, fr.kind==='dmg'||!fr.kind?'p-charge':fr.kind.startsWith('heal')||fr.kind==='revive'?'p-pray':'p-raise'); } else banner(fr.text, fr.sp); }
