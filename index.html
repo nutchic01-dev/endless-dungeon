@@ -469,6 +469,7 @@ img.uiico{height:1.4em;width:auto;vertical-align:middle}
 
 .gtabs{display:flex;gap:6px;width:100%;max-width:420px}.gtabs button:has(i){min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;font-size:13px;line-height:1.2;padding:6px 2px}.gtabs button i{font-style:normal;font-size:18px}
 .gtabs button{flex:1;padding:9px;border-radius:12px;border:1.5px solid rgba(255,209,102,.3);background:rgba(42,35,71,.8);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.newb{position:absolute;top:-7px;right:-4px;background:#ff4d6d;color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;box-shadow:0 0 6px #ff4d6d}
 .gtabs button.on{background:linear-gradient(180deg,#ffd166,#e0a43a);color:#2a1d05;border-color:#ffd166}
 .altar{position:relative;width:100%;max-width:420px;min-height:300px;flex-shrink:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(120,180,255,.3),rgba(20,15,40,0) 65%)}
 .altar.sp{background:radial-gradient(circle at 50% 30%,rgba(255,200,90,.35),rgba(20,15,40,.4) 65%)}
@@ -1294,7 +1295,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.78</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.79</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1398,7 +1399,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.78 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.79 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1478,7 +1479,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.78 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.79 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -3701,7 +3702,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.78</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.79</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -3962,7 +3963,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.78'; let updSkip='', updT=0;
+  const GAME_VER='v3.79'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4010,6 +4011,7 @@ if (typeof document !== 'undefined') (function(){
   /* ---------- 📬 จดหมาย / ของขวัญ (ส่งให้ทุกไอดีผ่านโค้ด) ---------- */
   const MAIL = [
     {id:'gift_leo_2611', t:'🎁 ของขวัญ: วีรชนลีโอ', d:'ขอบคุณผู้กล้าทุกท่านที่ร่วมทดสอบเกมช่วง Early Access รับ "ลีโอ สิงห์โล่ทอง" ไปร่วมทีมได้เลย! (ถ้ามีลีโออยู่แล้ว จะได้เศษลีโอ 50 ชิ้นแทน = อัปได้ 1 ดาว)', rw:{char:'leo'}},
+    {id:'gift_nh_2911', ts:Date.parse('2026-11-29T09:00:00+07:00'), t:'✨ วีรชนใหม่ 12 ตัวมาแล้ว!', d:'วีรชนผู้ต้องคำสาปแห่งหอคอย 12 ตัวมาถึงแล้ว! ตู้เรทอัพวีรชนใหม่เปิด 14 วัน (ถึง 13 ธ.ค. 05:00 น.) ไปที่ กาชา > แท็บเรทอัพ รับเศษสกิน 10 ชิ้นเป็นของขวัญต้อนรับ', rw:{skinsh:10}},
     {id:'gift_d4_2911', ts:Date.parse('2026-11-29T05:00:00+07:00'), t:'🎁 ของขวัญวันทดสอบวันที่ 4', d:'ขอบคุณผู้กล้าที่ร่วมทดสอบเกมมาถึงวันที่ 4! รับกล่องสุ่มเรลิกตำนาน 1 กล่อง (การันตีเรลิกระดับตำนาน) ตั๋วสุ่มสกิน 10 ใบ และตั๋วสุ่มเรลิก 10 ใบ', rw:{rlbox:[4,1], sktix:10, rtix:10}},
     {id:'gift_d3_2811', ts:Date.parse('2026-11-28T00:00:00+07:00'), t:'🎁 ของขวัญวันทดสอบวันที่ 3', d:'ขอบคุณผู้กล้าที่ร่วมทดสอบเกมมาถึงวันที่ 3! รับตั๋วสุ่มสกิน 10 ใบ ตั๋วสุ่มเรลิก 10 ใบ และไข่วิญญาณหายาก 1 ฟอง (ไข่จะอยู่ในกระเป๋า แท็บไอเทม กดเปิดได้เลย)', rw:{sktix:10, rtix:10, egg:[0,1,0]}},
     {id:'gift_bug_2611', t:'🐞 ของขวัญช่วยหาบัก: สกินตำนานลีโอ', d:'ขอบคุณทุกคนที่ช่วยแจ้งบักและทดสอบเกม! รับสกินระดับตำนาน "ชุดราชันย์สุริยสิงห์" ของลีโอไปเลย (ถ้ามีสกินนี้อยู่แล้ว จะได้เศษผ้าสกินคืนแทน)', rw:{skin:'leo_l'}},
@@ -4018,12 +4020,12 @@ if (typeof document !== 'undefined') (function(){
   const mailGot = m => (m.mail=m.mail||{got:[]}).got;
   const mailAll = m => MAIL.filter(x=>!x.ts||Date.now()>=x.ts).concat(((m.mail||{}).dyn)||[]);   // ของขวัญที่ตั้งเวลา (ts อนาคต) จะโผล่เมื่อถึงเวลา
   const mailUnread = m => mailAll(m).filter(x=>!mailGot(m).includes(x.id)).length;
-  function mailRwTxt(r){ const a=[]; if (r.skin){ const [sid,st]=r.skin.split('_'); a.push(`👗 สกิน${SKIN_T[st].name} ${skinsOf(sid)[st].name} (${ALLCHARS[sid].c.name.split(' ')[0]})`); } if (r.char) a.push(`${ALLCHARS[r.char].c.icon} ${ALLCHARS[r.char].c.name}`); if (r.rlbox) a.push(`🏺 กล่องสุ่มเรลิก${RT[r.rlbox[0]].n} ×${r.rlbox[1]}`); if (r.sktix) a.push(`🎀 ตั๋วสกิน ${r.sktix}`); if (r.rtix) a.push(`🏺 ตั๋วเรลิก ${r.rtix}`); if (r.egg) r.egg.forEach((n,t)=>{ if (n) a.push(`🥚 ${EGG_T[t].n} ×${n}`); }); if (r.tickets) a.push(`🎟️ ${r.tickets}`); if (r.medals) a.push(`🎖️ ${fmt(r.medals)}`); if (r.dust) a.push(`✨ ${r.dust}`); return a.join(' · '); }
+  function mailRwTxt(r){ const a=[]; if (r.skin){ const [sid,st]=r.skin.split('_'); a.push(`👗 สกิน${SKIN_T[st].name} ${skinsOf(sid)[st].name} (${ALLCHARS[sid].c.name.split(' ')[0]})`); } if (r.char) a.push(`${ALLCHARS[r.char].c.icon} ${ALLCHARS[r.char].c.name}`); if (r.rlbox) a.push(`🏺 กล่องสุ่มเรลิก${RT[r.rlbox[0]].n} ×${r.rlbox[1]}`); if (r.sktix) a.push(`🎀 ตั๋วสกิน ${r.sktix}`); if (r.skinsh) a.push(`🧵 เศษสกิน ${r.skinsh}`); if (r.rtix) a.push(`🏺 ตั๋วเรลิก ${r.rtix}`); if (r.egg) r.egg.forEach((n,t)=>{ if (n) a.push(`🥚 ${EGG_T[t].n} ×${n}`); }); if (r.tickets) a.push(`🎟️ ${r.tickets}`); if (r.medals) a.push(`🎖️ ${fmt(r.medals)}`); if (r.dust) a.push(`✨ ${r.dust}`); return a.join(' · '); }
   function mailClaim(m,x){ if (mailGot(m).includes(x.id)) return ''; const r=x.rw||{}, out=[];
     if (r.char && ALLCHARS[r.char]){ if (!owned(m,r.char)){ m.chars[r.char]={star:1,form:false,recs:[],main:0}; if (!m.show.main) m.show.main=r.char; if (!m.skin[r.char]){ const bt=['l','r','n'].find(t=>m.skins[r.char+'_'+t]); if (bt) m.skin[r.char]=bt; } out.push(`ได้วีรชน ${ALLCHARS[r.char].c.name}!`); }
       else { m.shards[r.char]=(m.shards[r.char]||0)+50; out.push(`มี${ALLCHARS[r.char].c.name.split(' ')[0]}แล้ว ได้เศษ 50 ชิ้นแทน`); } }
     if (r.skin){ const [sid,st]=r.skin.split('_'); if (!m.skins[r.skin]){ m.skins[r.skin]=true; if (m.chars[sid]) m.skin[sid]=st; out.push(`ได้สกิน ${skinsOf(sid)[st].name}!${m.chars[sid]?' (ใส่ให้แล้ว)':''}`); } else { m.skinSh+=SKIN_T[st].refund; out.push(`มีสกินนี้แล้ว ได้เศษผ้าสกิน ${SKIN_T[st].refund}`); } }
-    if (r.gem){ gemAdd(m,r.gem); out.push(`💎 +${r.gem}`); } if (r.rlbox){ const [t,n]=r.rlbox; for (let i=0;i<n;i++){ const x=relicNew(RELIC_IDS[(Math.random()*RELIC_IDS.length)|0], t); (m.relics=m.relics||[]).push(x); out.push(`🏺 ${relicName(x)} (${RT[t].n})`); } } if (r.sktix){ m.sktix=(m.sktix||0)+r.sktix; out.push(`🎀 ตั๋วสกิน +${r.sktix}`); } if (r.rtix){ m.rtix=(m.rtix||0)+r.rtix; out.push(`ตั๋วเรลิก +${r.rtix}`); } if (r.egg){ const S0=spState(m); r.egg.forEach((n,t)=>{ if (n){ S0.eggs[t]+=n; out.push(`${EGG_T[t].n} +${n} (อยู่ในกระเป๋า แท็บไอเทม)`); } }); } if (r.tickets){ m.tickets+=r.tickets; out.push(`🎟️ +${r.tickets}`); } if (r.medals){ m.medals+=r.medals; out.push(`🎖️ +${r.medals}`); } if (r.dust){ m.dust+=r.dust; out.push(`✨ +${r.dust}`); }
+    if (r.skinsh){ m.skinSh=(m.skinSh||0)+r.skinsh; out.push(`🧵 เศษสกิน +${r.skinsh}`); } if (r.gem){ gemAdd(m,r.gem); out.push(`💎 +${r.gem}`); } if (r.rlbox){ const [t,n]=r.rlbox; for (let i=0;i<n;i++){ const x=relicNew(RELIC_IDS[(Math.random()*RELIC_IDS.length)|0], t); (m.relics=m.relics||[]).push(x); out.push(`🏺 ${relicName(x)} (${RT[t].n})`); } } if (r.sktix){ m.sktix=(m.sktix||0)+r.sktix; out.push(`🎀 ตั๋วสกิน +${r.sktix}`); } if (r.rtix){ m.rtix=(m.rtix||0)+r.rtix; out.push(`ตั๋วเรลิก +${r.rtix}`); } if (r.egg){ const S0=spState(m); r.egg.forEach((n,t)=>{ if (n){ S0.eggs[t]+=n; out.push(`${EGG_T[t].n} +${n} (อยู่ในกระเป๋า แท็บไอเทม)`); } }); } if (r.tickets){ m.tickets+=r.tickets; out.push(`🎟️ +${r.tickets}`); } if (r.medals){ m.medals+=r.medals; out.push(`🎖️ +${r.medals}`); } if (r.dust){ m.dust+=r.dust; out.push(`✨ +${r.dust}`); }
     if (x.rk){ m.rkClaim=m.rkClaim||{}; m.rkClaim[x.rk]=1; }
     mailGot(m).push(x.id); return out.join(' · '); }
   let mailMsg='';
@@ -4051,7 +4053,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.78<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.79<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -5748,14 +5750,14 @@ if (typeof document !== 'undefined') (function(){
   function hubGacha(m){
     const sp = gTab==='sp', B = bannerOf(bannerSlot()), left = bannerEnds();
     const feat = id => `<div class="feat ${ALLCHARS[id].tier}"><div class="fi">${charArt(ALLCHARS[id].c)}</div><div class="fn">${ALLCHARS[id].c.name.split(' ')[0]}</div></div>`;
-    const tabs = `<div class="gtabs"><button class="${gTab==='n'?'on':''}" data-act="gtab" data-k="n"><i>${uiIco('tab_shard','🔮')}</i><span>เศษวีรชน</span></button><button class="${sp?'on':''}" data-act="gtab" data-k="sp"><i>${uiIco('tab_rateup','✨')}</i><span>เรทอัพ</span></button><button class="${gTab==='sk'?'on':''}" data-act="gtab" data-k="sk"><i>${uiIco('skin','👗')}</i><span>สกิน</span></button><button class="${gTab==='rl'?'on':''}" data-act="gtab" data-k="rl"><i>${uiIco('tab_relic','🏺')}</i><span>เรลิก</span></button></div>`;
+    const tabs = `<div class="gtabs"><button class="${gTab==='n'?'on':''}" data-act="gtab" data-k="n"><i>${uiIco('tab_shard','🔮')}</i><span>เศษวีรชน</span></button><button class="${sp?'on':''}" data-act="gtab" data-k="sp" style="position:relative"><i>${uiIco('tab_rateup','✨')}</i><span>เรทอัพ</span>${B.fresh?'<b class="newb">ใหม่</b>':''}</button><button class="${gTab==='sk'?'on':''}" data-act="gtab" data-k="sk"><i>${uiIco('skin','👗')}</i><span>สกิน</span></button><button class="${gTab==='rl'?'on':''}" data-act="gtab" data-k="rl"><i>${uiIco('tab_relic','🏺')}</i><span>เรลิก</span></button></div>`;
     if (gTab==='rl') return `<div class="overlay hub" ${pageBg('gacha')}>${hubHead(m,'🏺 หีบสมบัติแห่งความทรงจำ')}${tabs}${relicGachaHtml(m)}${nav()}</div>`;
     if (gTab==='sk') return `<div class="overlay hub" ${pageBg('skin')}>${hubHead(m,'👗 ห้องแต่งตัวเวทมนตร์')}${tabs}${hubSkin(m)}${nav()}${skSum?skinSumHtml():''}${tryPopHtml(m)}</div>`;
     return `<div class="overlay hub" ${pageBg('gacha')}>${hubHead(m,'🔮 แท่นอัญเชิญวีรชน')}
       ${tabs}
       <div class="altar ${sp?'sp':''}">
         <div class="aring"></div><div class="aring r2"></div>${GACHA_ART.has('gacha_altar.webp')?`<img class="altimg${sp?' sp':''}" src="art/gacha_altar.webp" alt="">`:`<div class="acore">${sp?'✨':'🔮'}</div>`}
-        ${sp?`<div class="gbanner"><div class="bt">วีรชนเด่นรอบนี้ · เหลือ ${Math.floor(left/60)} ชม. ${left%60} นาที</div>
+        ${sp?`<div class="gbanner"><div class="bt">${B.fresh?`✨ ตู้เปิดตัววีรชนใหม่ · เหลือ ${Math.max(0,Math.ceil((NEW_HERO_TS+14*864e5-Date.now())/864e5))} วัน`:`วีรชนเด่นรอบนี้ · เหลือ ${Math.floor(left/60)} ชม. ${left%60} นาที`}</div>
           <div class="bsp">${feat(B.sp)}</div><div class="bn">${B.n.map(feat).join('')}</div>
           <div class="gs" style="font-size:11px">ออกระดับพิเศษ/ลับ: ${RATE_UP}% เป็นตัวเด่น · ออกระดับธรรมดา: ${RATE_UP}% เป็น 1 ใน 4 ตัวเด่น</div></div>`
           :`<p class="adesc">อัญเชิญเศษความทรงจำวีรชนจากหอคอย สุ่มจากวีรชนทั้งหมด<br>สุ่ม 10 ครั้งได้เศษตัวพิเศษอย่างน้อย 1 ครั้ง</p>`}
