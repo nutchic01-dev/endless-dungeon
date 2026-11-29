@@ -1305,10 +1305,16 @@ img.elico{height:1.2em;vertical-align:-.25em}
 .dhh img.art{transform-origin:50% 100%;animation:brth 1.8s ease-in-out infinite}.dhh:nth-child(2) img.art{animation-delay:-.4s}.dhh:nth-child(3) img.art{animation-delay:-.8s}.dhh:nth-child(4) img.art{animation-delay:-1.2s}.dhh:nth-child(5) img.art{animation-delay:-1.6s}
 .hvart img.art,.hbig img.art,.feat .fi img.art,.srvart img.art,.asart img.art,.fig .fe img.art{transform-origin:50% 100%;animation:brth 2s ease-in-out infinite}
 .feat:nth-child(2) img.art,.fig:nth-child(2n) .fe img.art{animation-delay:-.5s}.feat:nth-child(3) img.art,.fig:nth-child(3n) .fe img.art{animation-delay:-1s}.feat:nth-child(4) img.art{animation-delay:-1.5s}
+
+.summon.fast .sground,.summon.fast .svort,.summon.fast .srune,.summon.fast .scircle,.summon.fast .sbeam,.summon.fast .sraysw,.summon.fast .sflash,.summon.fast .bolt,.summon.fast .sstar,.summon.fast .sp2,.summon.fast .semb,.summon.fast .sreveal{display:none!important}.summon.fast{animation:none!important}.summon.fast .scard,.summon.fast .ssumry{animation-delay:0s!important;animation-duration:.15s!important}
+
+.lki{font-style:normal;filter:grayscale(1);opacity:.45}.lki.on{filter:drop-shadow(0 0 4px #ffd34d) saturate(1.4);opacity:1}
+.rpend{margin:6px 0;padding:8px;border-radius:12px;border:1.5px solid #c9a6ff;background:rgba(150,110,255,.14);text-align:left}.rpt{font-weight:800;color:#e0ccff;margin-bottom:4px;font-size:13px}
+.rpr{display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 2px;border-bottom:1px dashed rgba(255,255,255,.1)}.rpr span{flex:1;opacity:.75}.rpr i{font-style:normal;opacity:.6}.rpr b{flex:1;text-align:right}.rpr b.up{color:#7dff9a}.rpr b.dn{color:#ff8a8a}.rpr.lk b{color:#ffd34d;font-size:11px}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.84</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.85</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1412,7 +1418,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.84 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.85 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1492,7 +1498,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.84 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.85 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -3718,7 +3724,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.84</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.85</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -3872,7 +3878,7 @@ if (typeof document !== 'undefined') (function(){
   }
 
   /* ---------- หน้าหลัก (ระบบนอกรอบ) ---------- */
-  let avPop = false, advPrep = false, devOpen = false, cTab = 'skill', wPop = false, gTab = 'n', summon = false, hub = null, charPop = null, lastPerm = [], lastGacha = [], hubMsg = '', loginGift = 0, setPop = false, resetAsk = false, recView = 0, savePop = null, saveCode = '', saveMsg = '', devTap = 0, DEV_ON = false;
+  let avPop = false, advPrep = false, devOpen = false, cTab = 'skill', wPop = false, gTab = 'n', summon = false, summonT = 0, hub = null, charPop = null, lastPerm = [], lastGacha = [], hubMsg = '', loginGift = 0, setPop = false, resetAsk = false, recView = 0, savePop = null, saveCode = '', saveMsg = '', devTap = 0, DEV_ON = false;
   const stars = (n, f) => n ? `<span class="stars ${f?'fs':''}">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i>${f?' ✦':''}</span>` : '';
   const TIER_TH = {n:'ปกติ', sp:'ตัวพิเศษ', hid:'อาชีพลับ'};
   function cName(m,id){ const a=ALLCHARS[id]; return a.tier==='hid' && !owned(m,id) ? 'อาชีพลับ ???' : a.c.name; }
@@ -3979,7 +3985,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.84'; let updSkip='', updT=0;
+  const GAME_VER='v3.85'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4069,7 +4075,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.84<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.85<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4583,12 +4589,12 @@ if (typeof document !== 'undefined') (function(){
   const dotI=on=>on?'<em class="rdot"></em>':'';
   let sysOpen=false;
   const SYS_LIST=[
-    ['⚔️ ผจญภัย',[['adv','🗼','หอคอยไร้สิ้นสุด','โหมดหลัก ไต่ให้สูง เก็บพลังให้วีรชน','hub','adv'],['daily','📅','ด่านท้าทายรายวัน','ด่านพิเศษเปลี่ยนทุกวัน แข่งอันดับรายวัน','hub','adv'],['hundred','🏯','หอคอยร้อยชั้น','พาทีมวีรชน 5 ตัวไต่ 100 ชั้น','htopen',''],['nest','🥚','รังวิญญาณ','สู้ผู้พิทักษ์ หาไข่สัตว์วิญญาณ วันละ 3 รอบ','nestopen','',('spirit')],['dragon','🐉','ล่ามังกร','บอสประจำสัปดาห์ ยิ่งตียิ่งเลเวลสูง','dhopen',''],['arena','🏟️','สนามประลอง','PvP สู้ทีมผู้เล่นอื่น ไต่คะแนนประลอง','arnopen','']]],
+    ['⚔️ ผจญภัย',[['adv','🗼','หอคอยไร้สิ้นสุด','โหมดหลัก ไต่ให้สูง เก็บพลังให้วีรชน','hub','adv'],['daily','📅','ด่านท้าทายรายวัน','ด่านพิเศษเปลี่ยนทุกวัน แข่งอันดับรายวัน','hub','adv'],['hundred','🏯','หอคอยร้อยชั้น','พาทีมวีรชน 5 ตัวไต่ 100 ชั้น','htopen',''],['nest','nestic','รังวิญญาณ','สู้ผู้พิทักษ์ หาไข่สัตว์วิญญาณ วันละ 3 รอบ','nestopen','',('spirit')],['dragon','🐉','ล่ามังกร','บอสประจำสัปดาห์ ยิ่งตียิ่งเลเวลสูง','dhopen',''],['arena','🏟️','สนามประลอง','PvP สู้ทีมผู้เล่นอื่น ไต่คะแนนประลอง','arnopen','']]],
     ['🦸 วีรชน',[['chars','chars','วีรชน','อัปดาว กลายร่าง ดูสถิติ','hub','chars','star'],['spirit','egg','สัตว์วิญญาณ','สัตว์ช่วยสู้ ใส่ได้ 3 ช่อง','spopen','','spirit'],['relic','tab_relic','คลังเรลิก','ดูทั้งหมด ตีบวก สุ่มพลังแฝง แยก','rbopen','','relic'],['skin','skin','สกิน','เปลี่ยนชุด ได้สถานะเพิ่ม','goskin','','skin']]],
     ['🏰 เมือง',[['troop','troop','ทหาร · แท่นบูชา','อัปพลังทหารหน้าเมือง','hub','troop'],['forge','eqtix','ตีอุปกรณ์ทหาร','สุ่มอาวุธ/ชุดให้ทหารแต่ละสาย','eqopen','','forge'],['chest','chest','กล่องสมบัติออฟไลน์','ทองสะสมระหว่างไม่ได้เล่น','ichest','','chest'],['mission','mission','ภารกิจรายวัน','ทำครบรับเพชรและรางวัล','imission','']]],
     ['🛒 ร้าน & อัญเชิญ',[['gacha','gacha','อัญเชิญ','สุ่มเศษวีรชน สกิน เรลิก','hub','gacha','gacha'],['shop','shop','ร้านค้า','ร้านเพชร ลดราคาทุกวัน · ร้านเหรียญ · PvP','hub','shop'],['bag','bag','กระเป๋า','ไอเทม ไข่วิญญาณ เศษ อุปกรณ์','hub','bag','egg']]],
     ['💬 อื่นๆ',[['rank','rank','ตารางอันดับ','รายสัปดาห์ · หอเกียรติยศ','hub','rank'],['chat','chat','แชทโลก','คุยกับผู้เล่นทั้งเซิร์ฟ','hub','chat'],['mail','📮','จดหมาย','ของขวัญและรางวัลอันดับ','mailopen',''],['guide','lore','คู่มือ','อธิบายทุกระบบ','guideopen','start']]]];
-  function sysIco(k){ return k==='egg'?EGG():/^[a-z_]+$/.test(k)?uiIco(k,'✨'):k; }
+  function sysIco(k){ return k==='nestic'?'<img class="uiico" src="art/mode_nest.webp" alt="">':k==='egg'?EGG():/^[a-z_]+$/.test(k)?uiIco(k,'✨'):k; }
   function sysPopHtml(m){ if (!sysOpen) return ''; const A=alertsOf(m);
     return `<div class="pop-bg" data-act="sysc"><div class="pop altpop syspop" data-act="noop"><div class="pop-h">🧭 <b>ระบบทั้งหมด</b></div><p class="csd">แตะเพื่อไปยังระบบนั้น · จุดแดง = มีของรอให้ทำ</p>
       ${SYS_LIST.map(([g,L])=>`<div class="sysg">${g}</div><div class="sysgrid">${L.map(([k,ic,n,d,a,dk,al])=>`<button class="sysi" data-act="sysgo" data-a="${a}" data-k="${dk}">${dotI(al&&A[al])}<span class="sysic">${sysIco(ic)}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>`).join('')}
@@ -4800,13 +4806,15 @@ if (typeof document !== 'undefined') (function(){
         <div class="csd">ของ ${r.id==='villager'?'ชาวบ้าน':ALLCHARS[r.id].c.name.split(' ')[0]} · +${r.lv}/${RELIC_MAX}${owner?` · ใส่อยู่กับ ${owner.c.name.split(' ')[0]}`:''}</div></div></div>
       <div class="rst"><div class="rsl main">⚔️ ${rstat('atkP',relicMain(r).toFixed(1))}</div><div class="rsl main">❤️ ${rstat('hpP',(relicMain(r)*0.8).toFixed(1))}</div><div class="rsl sig">★ ${rstat(s.k,s.v)} <small>(ค่าเด่น)</small></div></div>
       <div class="cslab">พลังแฝง ${r.subs.length}/4 ${next&&r.subs.length<4?`<span class="gs">· แถวใหม่ที่ +${next}</span>`:''}</div>
-      <div class="rsubs">${[0,1,2,3].map(i=>{ const x=r.subs[i]; return x?`<button class="rsub ${x.lock?'lock':''}" data-act="rllock" data-k="${r.uid}" data-i="${i}">${x.lock?'🔒':'🔓'} ${rstat(x.k,x.v)}<small>สูงสุด ${(RSTAT[x.k][2]*RT_SCALE[r.t]).toFixed(1)}</small></button>`:`<div class="rsub empty">— ยังไม่ปลด —</div>`; }).join('')}</div>
+      <div class="rsubs">${[0,1,2,3].map(i=>{ const x=r.subs[i]; return x?`<button class="rsub ${x.lock?'lock':''}" data-act="rllock" data-k="${r.uid}" data-i="${i}"><i class="lki ${x.lock?'on':''}">${x.lock?'🔒':'🔓'}</i> ${rstat(x.k,x.v)}<small>สูงสุด ${(RSTAT[x.k][2]*RT_SCALE[r.t]).toFixed(1)}</small></button>`:`<div class="rsub empty">— ยังไม่ปลด —</div>`; }).join('')}</div>
+      ${r.pend?`<div class="rpend"><div class="rpt">🔮 ผลสุ่มใหม่ เลือกว่าจะใช้ค่าไหน</div>${r.subs.map((x,i)=>{ const y=r.pend[i]||x, mx=k=>RSTAT[k][2]*RT_SCALE[r.t], up=y.v/mx(y.k)>x.v/mx(x.k)+1e-9, eq=!x.lock&&y.k===x.k&&y.v===x.v; return x.lock?`<div class="rpr lk"><span>🔒 ${rstat(x.k,x.v)}</span><b>ล็อกไว้ คงเดิม</b></div>`:`<div class="rpr"><span>${rstat(x.k,x.v)}</span><i>➜</i><b class="${eq?'':up?'up':'dn'}">${rstat(y.k,y.v)}</b></div>`; }).join('')}
+        <div class="row2 tight"><button class="mini" data-act="rlpk" data-k="${r.uid}" data-v="new">✅ ใช้ค่าใหม่</button><button class="mini off2" data-act="rlpk" data-k="${r.uid}" data-v="old">↩️ คงค่าเดิม</button></div></div>`:''}
       <div class="rskill ${match?'on':''}">${match?'✨':'🔒'} สกิลประจำตัว: <b>${sk[0]}</b> · ${sk[1]} <small>${match?'(ทำงาน!)':'(ต้องใส่ให้เจ้าของเรลิก)'}</small></div>
       <div class="row2 tight"><button class="mini ${m.rc>=cost&&r.lv<RELIC_MAX?'':'off'}" data-act="rlup" data-k="${r.uid}">${r.lv>=RELIC_MAX?'ตีบวกสูงสุดแล้ว':`${UIC.rc} ตีบวก +${r.lv+1} (${cost})`}</button>
-        <button class="mini ${r.subs.length&&m.ro>=rc&&locks<r.subs.length?'':'off'}" data-act="rlroll" data-k="${r.uid}">${UIC.ro} สุ่มพลังแฝงใหม่ (${rc})</button>
+        <button class="mini ${r.subs.length&&m.ro>=rc&&locks<r.subs.length&&!r.pend?'':'off'}" data-act="rlroll" data-k="${r.uid}">${UIC.ro} สุ่มพลังแฝงใหม่ (${rc})</button>
         ${heroId?(r.on===heroId?`<button class="mini" data-act="rloff" data-k="${r.uid}">ถอด</button>`:`<button class="mini" data-act="rlon" data-k="${r.uid}" data-h="${heroId}">ใส่ให้ตัวนี้</button>`):''}
         ${!r.on?`<button class="mini off2" data-act="rlbreak" data-k="${r.uid}">แยก: ✴️ ${RELIC_DISMANTLE[r.t]}${r.lv?` + 💠 ${relicRefund(r)}`:''}</button>`:''}</div>
-      <div class="gs" style="font-size:10.5px">การันตีพลังแฝงค่าสูง: ${m.rpity||0}/10 · ล็อกแถวที่ชอบแล้วสุ่มแถวอื่น (ยิ่งล็อกยิ่งใช้หินมาก)</div></div>`; }
+      <div class="gs" style="font-size:10.5px">การันตีพลังแฝงค่าสูง: ${m.rpity||0}/10 · ล็อกได้สูงสุด 2 แถว แถวที่ล็อกจะคงค่าเดิมตอนสุ่ม (ยิ่งล็อกยิ่งใช้หินมาก)</div></div>`; }
   // การ์ดเรลิกที่แตะเลือก แสดงเป็นแผ่นเลื่อนขึ้นจากล่าง รายการด้านหลังไม่ขยับ
   const rlSheet = (html,msg) => `<div class="rlsheet-bg" data-act="rlselc"></div><div class="rlsheet" data-act="noop"><button class="rlsx" data-act="rlselc">✕</button>${msg?`<div class="fup">${msg}</div>`:''}${html}</div>`;
   function relicTab(m, heroId){ const cur=relicOf(m,heroId), list=(m.relics||[]).slice().sort((a,b)=>(b.id===heroId)-(a.id===heroId)||b.t-a.t||b.lv-a.lv), sel=list.find(r=>r.uid===relSel)||cur, pick=list.find(r=>r.uid===relSel);
@@ -4877,14 +4885,15 @@ if (typeof document !== 'undefined') (function(){
     if (act==='rlclose'){ rlRes=null; render(); return true; }
     if (act==='rlon'){ const r=R(b.dataset.k), h=b.dataset.h; (m.relics||[]).forEach(x=>{ if (x.on===h) x.on=null; }); r.on=h; storeMeta(m); idleCfgT=0; render(); return true; }
     if (act==='rloff'){ R(b.dataset.k).on=null; storeMeta(m); idleCfgT=0; render(); return true; }
-    if (act==='rllock'){ const r=R(b.dataset.k), x=r.subs[+b.dataset.i]; x.lock=!x.lock; storeMeta(m); render(); return true; }
+    if (act==='rllock'){ const r=R(b.dataset.k), x=r.subs[+b.dataset.i]; if (r.pend){ hubMsg='เลือกค่าใหม่หรือค่าเดิมก่อน'; render(); return true; } if (!x.lock && r.subs.filter(y=>y.lock).length>=2){ hubMsg='🔒 ล็อกได้สูงสุด 2 แถว'; render(); return true; } x.lock=!x.lock; storeMeta(m); render(); return true; }
+    if (act==='rlpk'){ const r=R(b.dataset.k); if (!r||!r.pend) return true; if (b.dataset.v==='new') r.subs=r.pend.map((y,i)=>r.subs[i]&&r.subs[i].lock?r.subs[i]:Object.assign({},y,{lock:false})); delete r.pend; hubMsg=b.dataset.v==='new'?'✅ ใช้ค่าใหม่แล้ว':'↩️ คงค่าเดิมไว้'; storeMeta(m); idleCfgT=0; render(); return true; }
     if (act==='rlup'){ const r=R(b.dataset.k), c=relicCost(r); if (r.lv>=RELIC_MAX||m.rc<c){ hubMsg='ผลึกความทรงจำไม่พอ'; render(); return true; }
       m.rc-=c; r.lv++; let msg=`ตีบวกสำเร็จ +${r.lv}`; if (RELIC_UNLOCK.includes(r.lv)&&r.subs.length<4){ r.subs.push(relicRollSub(r.t, r.subs.map(x=>x.k))); msg+=' · ปลดล็อกพลังแฝงแถวใหม่!'; }
       hubMsg=msg; storeMeta(m); idleCfgT=0; render(); return true; }
-    if (act==='rlroll'){ const r=R(b.dataset.k), locks=r.subs.filter(x=>x.lock).length, c=rerollCost(locks); if (!r.subs.length||locks>=r.subs.length) return true;
+    if (act==='rlroll'){ const r=R(b.dataset.k), locks=r.subs.filter(x=>x.lock).length, c=rerollCost(locks); if (!r.subs.length||locks>=r.subs.length||r.pend) return true;
       if (m.ro<c){ hubMsg='หินพยากรณ์ไม่พอ'; render(); return true; } m.ro-=c; m.rpity=(m.rpity||0)+1; const hi=m.rpity>=10; let first=true;
-      r.subs=r.subs.map(x=>{ if (x.lock) return x; const n=relicRollSub(r.t, r.subs.filter(y=>y.lock).map(y=>y.k), hi&&first); first=false; return n; });
-      if (hi) m.rpity=0; hubMsg=hi?'🔮 การันตี! ได้พลังแฝงค่าสูง':'🔮 สุ่มพลังแฝงใหม่แล้ว'; storeMeta(m); idleCfgT=0; render(); return true; }
+      r.pend=r.subs.map(x=>{ if (x.lock) return x; const n=relicRollSub(r.t, r.subs.filter(y=>y.lock).map(y=>y.k), hi&&first); first=false; return n; });
+      if (hi) m.rpity=0; hubMsg=hi?'🔮 การันตี! ได้พลังแฝงค่าสูง · เลือกค่าใหม่หรือค่าเดิม':'🔮 สุ่มแล้ว · เลือกค่าใหม่หรือค่าเดิม'; storeMeta(m); idleCfgT=0; render(); return true; }
     if (act==='rlbreak'){ const r=R(b.dataset.k); if (!r||r.on) return true; m.relics=m.relics.filter(x=>x!==r); const rf=relicRefund(r); m.rsh+=RELIC_DISMANTLE[r.t]; m.rc+=rf; relSel=null; hubMsg=`ได้เศษเรลิก ${RELIC_DISMANTLE[r.t]}${rf?` และผลึกความทรงจำคืน ${rf}`:''}`; storeMeta(m); render(); return true; }
     if (act==='rlpull'){ const n=+b.dataset.n; if (m.rtix<n) return true; m.rtix-=n; rlRes=[]; for (let i=0;i<n;i++) rlRes.push(relicNew(RELIC_IDS[Math.floor(Math.random()*RELIC_IDS.length)], rollTier(RELIC_GACHA)));
       if (n===10 && !rlRes.some(r=>r.t>=2)) rlRes[9]=relicNew(rlRes[9].id,2); m.relics=(m.relics||[]).concat(rlRes); rlRes.sort((a,b)=>b.t-a.t); storeMeta(m); render(); return true; }
@@ -6088,7 +6097,7 @@ if (typeof document !== 'undefined') (function(){
     if (act==='dustex'){ const g=dustExcess(m); return done(`ได้ผงดาว ${g} ${uiIco('dust','✨')}`); }
     if (act==='dustshard'){ dustBuyShard(m,b.dataset.k); return done(); }
     if (act==='dustbuy'){ dustBuy(m,b.dataset.w); return done(); }
-    if (act==='pull'){ const n=+b.dataset.n; lastGacha=[]; for(let i=0;i<n;i++){ const r=gachaPull(m, b.dataset.b); if(!r) break; lastGacha.push(r); } summon = lastGacha.length>0; return done(); }
+    if (act==='pull'){ const n=+b.dataset.n; lastGacha=[]; for(let i=0;i<n;i++){ const r=gachaPull(m, b.dataset.b); if(!r) break; lastGacha.push(r); } summon = lastGacha.length>0; summonT=Date.now(); return done(); }
     if (/^(alt|ichest|ifight|hp|imission)/.test(act) && idleAct(act,b)) return true;
     if (/^(sk|tr|goskin)/.test(act) && skinAct(act,b)) return true;
     if (/^(eq|fg)/.test(act) && eqAct(act,b)) return true;
@@ -6158,7 +6167,7 @@ if (typeof document !== 'undefined') (function(){
     if (act==='wopen'){ wPop = true; render(); return true; }
     if (act==='wclose'){ wPop = false; render(); return true; }
     if (act==='gtab'){ gTab = b.dataset.k; render(); return true; }
-    if (act==='gclose'){ summon = false; render(); return true; }
+    if (act==='gclose'){ const el=document.querySelector('.summon'), endT=(3.4+((lastGacha&&lastGacha.length)||1)*0.12)*1000; if (el && !el.classList.contains('fast') && Date.now()-summonT<endT){ el.classList.add('fast'); const t=el.querySelector('.stap'); if (t) t.textContent='แตะอีกครั้งเพื่อปิด'; return true; } summon = false; render(); return true; }   /* แตะครั้งแรกระหว่างเอฟเฟค = ข้ามไปหน้าสรุป */
     if (act==='setrec'){ const c=m.chars[b.dataset.k]; if (c){ c.main=+b.dataset.i; } return done(); }
     if (act==='showmain'){ m.show.main=b.dataset.k; m.show.team=(m.show.team||[]).filter(x=>x!==b.dataset.k); return done(); }
     if (act==='showteam'){ const id=b.dataset.k, t=m.show.team||[]; m.show.team = t.includes(id) ? t.filter(x=>x!==id) : t.concat(id).slice(-2); return done(); }
