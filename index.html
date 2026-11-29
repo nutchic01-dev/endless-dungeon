@@ -1295,7 +1295,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.79</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.80</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1399,7 +1399,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.79 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.80 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1479,7 +1479,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.79 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.80 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -3587,8 +3587,10 @@ function dustBuy(m, what){ if (what==='ticket'&&m.dust>=20){ m.dust-=20; m.ticke
 /* ตู้พิเศษ: เปลี่ยนทุก 4 ชั่วโมง (นับจาก 05:00) เพิ่มอัตราวีรชนธรรมดา 4 ตัว + พิเศษหรือลับ 1 ตัว */
 function bannerSlot(){ const t=new Date(), h=(t.getTime()-t.getTimezoneOffset()*60000)/3600000; return Math.floor((h-5)/4); }
 function bannerEnds(){ const t=new Date(), h=(t.getTime()-t.getTimezoneOffset()*60000)/3600000; return Math.round(((bannerSlot()+1)*4+5-h)*60); }  // นาทีที่เหลือ
+function nhSet(){ return Math.max(0,Math.floor((Date.now()-NEW_HERO_TS)/(2*864e5))); }   /* ตู้เปิดตัว: เปลี่ยนชุดทุก 2 วัน (7 ชุด) */
+function nhSetLeft(){ return Math.max(0,Math.round((NEW_HERO_TS+(nhSet()+1)*2*864e5-Date.now())/60000)); }
 function bannerOf(slot){ const r=seedRng('banner-'+slot), ids=Object.keys(ALLCHARS), sh=a=>a.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  if (Date.now()>=NEW_HERO_TS && Date.now()<NEW_HERO_TS+14*864e5){ const nw=NEW_HEROES.filter(id=>ALLCHARS[id]); return {n:sh(nw.filter(id=>ALLCHARS[id].tier==='n')).slice(0,4), sp:sh(nw.filter(id=>ALLCHARS[id].tier==='sp'))[0], fresh:true}; }   /* ตู้เปิดตัววีรชนใหม่ 14 วัน */
+  if (Date.now()>=NEW_HERO_TS && Date.now()<NEW_HERO_TS+14*864e5){ const nw=NEW_HEROES.filter(id=>ALLCHARS[id]), N=nw.filter(id=>ALLCHARS[id].tier==='n'), S=nw.filter(id=>ALLCHARS[id].tier==='sp'), k=nhSet(); return {n:[0,1,2,3].map(j=>N[(k*2+j)%N.length]), sp:S[k%S.length], fresh:true, set:k}; }   /* ตู้เปิดตัววีรชนใหม่ 14 วัน */
   return {n:sh(ids.filter(id=>ALLCHARS[id].tier==='n')).slice(0,4), sp:sh(ids.filter(id=>ALLCHARS[id].tier!=='n'))[0]}; }
 const RATE_UP = 50;   // % ที่ได้ตัวเด่นเมื่อออกระดับนั้น
 function gachaPull(m, banner){
@@ -3702,7 +3704,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.79</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.80</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -3963,7 +3965,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.79'; let updSkip='', updT=0;
+  const GAME_VER='v3.80'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4011,7 +4013,7 @@ if (typeof document !== 'undefined') (function(){
   /* ---------- 📬 จดหมาย / ของขวัญ (ส่งให้ทุกไอดีผ่านโค้ด) ---------- */
   const MAIL = [
     {id:'gift_leo_2611', t:'🎁 ของขวัญ: วีรชนลีโอ', d:'ขอบคุณผู้กล้าทุกท่านที่ร่วมทดสอบเกมช่วง Early Access รับ "ลีโอ สิงห์โล่ทอง" ไปร่วมทีมได้เลย! (ถ้ามีลีโออยู่แล้ว จะได้เศษลีโอ 50 ชิ้นแทน = อัปได้ 1 ดาว)', rw:{char:'leo'}},
-    {id:'gift_nh_2911', ts:Date.parse('2026-11-29T09:00:00+07:00'), t:'✨ วีรชนใหม่ 12 ตัวมาแล้ว!', d:'วีรชนผู้ต้องคำสาปแห่งหอคอย 12 ตัวมาถึงแล้ว! ตู้เรทอัพวีรชนใหม่เปิด 14 วัน (ถึง 13 ธ.ค. 05:00 น.) ไปที่ กาชา > แท็บเรทอัพ รับเศษสกิน 10 ชิ้นเป็นของขวัญต้อนรับ', rw:{skinsh:10}},
+    {id:'gift_nh_2911', ts:Date.parse('2026-11-29T09:00:00+07:00'), t:'✨ วีรชนใหม่ 12 ตัวมาแล้ว!', d:'วีรชนผู้ต้องคำสาปแห่งหอคอย 12 ตัวมาถึงแล้ว! ตู้เรทอัพวีรชนใหม่เปิด 14 วัน (ถึง 13 ธ.ค. 05:00 น.) เปลี่ยนตัวเด่นทุก 2 วัน ไปที่ กาชา > แท็บเรทอัพ รับเศษสกิน 10 ชิ้นเป็นของขวัญต้อนรับ', rw:{skinsh:10}},
     {id:'gift_d4_2911', ts:Date.parse('2026-11-29T05:00:00+07:00'), t:'🎁 ของขวัญวันทดสอบวันที่ 4', d:'ขอบคุณผู้กล้าที่ร่วมทดสอบเกมมาถึงวันที่ 4! รับกล่องสุ่มเรลิกตำนาน 1 กล่อง (การันตีเรลิกระดับตำนาน) ตั๋วสุ่มสกิน 10 ใบ และตั๋วสุ่มเรลิก 10 ใบ', rw:{rlbox:[4,1], sktix:10, rtix:10}},
     {id:'gift_d3_2811', ts:Date.parse('2026-11-28T00:00:00+07:00'), t:'🎁 ของขวัญวันทดสอบวันที่ 3', d:'ขอบคุณผู้กล้าที่ร่วมทดสอบเกมมาถึงวันที่ 3! รับตั๋วสุ่มสกิน 10 ใบ ตั๋วสุ่มเรลิก 10 ใบ และไข่วิญญาณหายาก 1 ฟอง (ไข่จะอยู่ในกระเป๋า แท็บไอเทม กดเปิดได้เลย)', rw:{sktix:10, rtix:10, egg:[0,1,0]}},
     {id:'gift_bug_2611', t:'🐞 ของขวัญช่วยหาบัก: สกินตำนานลีโอ', d:'ขอบคุณทุกคนที่ช่วยแจ้งบักและทดสอบเกม! รับสกินระดับตำนาน "ชุดราชันย์สุริยสิงห์" ของลีโอไปเลย (ถ้ามีสกินนี้อยู่แล้ว จะได้เศษผ้าสกินคืนแทน)', rw:{skin:'leo_l'}},
@@ -4053,7 +4055,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.79<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.80<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -5757,7 +5759,7 @@ if (typeof document !== 'undefined') (function(){
       ${tabs}
       <div class="altar ${sp?'sp':''}">
         <div class="aring"></div><div class="aring r2"></div>${GACHA_ART.has('gacha_altar.webp')?`<img class="altimg${sp?' sp':''}" src="art/gacha_altar.webp" alt="">`:`<div class="acore">${sp?'✨':'🔮'}</div>`}
-        ${sp?`<div class="gbanner"><div class="bt">${B.fresh?`✨ ตู้เปิดตัววีรชนใหม่ · เหลือ ${Math.max(0,Math.ceil((NEW_HERO_TS+14*864e5-Date.now())/864e5))} วัน`:`วีรชนเด่นรอบนี้ · เหลือ ${Math.floor(left/60)} ชม. ${left%60} นาที`}</div>
+        ${sp?`<div class="gbanner"><div class="bt">${B.fresh?`✨ ตู้เปิดตัววีรชนใหม่ ชุดที่ ${B.set+1}/7 · เปลี่ยนชุดใน ${Math.floor(nhSetLeft()/60)} ชม. ${nhSetLeft()%60} นาที</div><div class="gs" style="font-size:11px;margin-top:-2px">ตู้เปิดตัวเหลืออีก ${Math.max(0,Math.ceil((NEW_HERO_TS+14*864e5-Date.now())/864e5))} วัน · เปลี่ยนตัวเด่นทุก 2 วัน`:`วีรชนเด่นรอบนี้ · เหลือ ${Math.floor(left/60)} ชม. ${left%60} นาที`}</div>
           <div class="bsp">${feat(B.sp)}</div><div class="bn">${B.n.map(feat).join('')}</div>
           <div class="gs" style="font-size:11px">ออกระดับพิเศษ/ลับ: ${RATE_UP}% เป็นตัวเด่น · ออกระดับธรรมดา: ${RATE_UP}% เป็น 1 ใน 4 ตัวเด่น</div></div>`
           :`<p class="adesc">อัญเชิญเศษความทรงจำวีรชนจากหอคอย สุ่มจากวีรชนทั้งหมด<br>สุ่ม 10 ครั้งได้เศษตัวพิเศษอย่างน้อย 1 ครั้ง</p>`}
