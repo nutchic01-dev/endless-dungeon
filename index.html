@@ -919,7 +919,7 @@ img.gico{width:1.4em;height:1.4em;object-fit:contain;vertical-align:-0.35em;filt
 .rsc{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(255,255,255,.05);border:1.5px solid var(--rc);border-radius:10px;padding:6px 2px;opacity:0;animation:rsin .5s ease-out forwards}
 .rsc b{font-size:9.5px;line-height:1.15;text-align:center}.rsc small{font-size:9px;color:var(--rc)}.rsc.t4,.rsc.t5{box-shadow:0 0 16px var(--rc)}
 @keyframes rsin{0%{opacity:0;transform:scale(.3) rotate(-20deg)}70%{transform:scale(1.15)}100%{opacity:1;transform:none}}
-.dhh{position:relative}.dhrel{position:absolute;right:-6px;top:0;animation:rqf 2.4s ease-in-out infinite}.dhrel .rico{width:22px;height:22px}.dhrel .rico i{font-size:12px}.dhrel .rico b{display:none}
+.dhh{position:relative}.dhrel{position:absolute;left:-14px;top:10px;animation:rqf 2.4s ease-in-out infinite,relg 1.6s ease-in-out infinite alternate}@keyframes relg{from{filter:drop-shadow(0 0 2px #ffd34d)}to{filter:drop-shadow(0 0 9px #ffd34d) brightness(1.25)}}.dhrel .rico{width:22px;height:22px}.dhrel .rico i{font-size:12px}.dhrel .rico b{display:none}
 .dhsg{position:absolute;left:8%;right:8%;bottom:-6px;height:4px;background:rgba(0,0,0,.6);border-radius:3px;overflow:hidden}.dhsg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd34d,#ff8cf0)}
 .dhf.sig{color:#ffd34d;text-shadow:0 0 10px #ff9f1a}
 .cic{width:1.25em;height:1.25em;vertical-align:-0.3em;object-fit:contain}
@@ -1308,7 +1308,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.82</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.83</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1412,7 +1412,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.82 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.83 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1492,7 +1492,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.82 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.83 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -1995,7 +1995,7 @@ function unitName(cls, char){ return char ? char.name : (cls==='villager'?'ช�
 /* ---------- ภาพจริง (ทดลอง) : ยังไม่มีภาพ = ใช้อีโมจิเหมือนเดิม ---------- */
 const FORM_READY = new Set(["coral", "brenda", "gason", "titan", "blaze", "raiden", "mira", "athena", "ivy", "luna", "ignis", "celeste", "nyx", "serena", "toby", "lumina", "ash", "finn", "raven", "artemis", "sol", "yami", "kira", "shada", "nameless", "sage", "giant", "knight", "gambler","smith","leo","marine","elena","panpan","seris","scorp"]); // ใส่ id เมื่อได้ภาพร่างปลุกพลังใหม่
 NEW_HEROES.forEach(id=>FORM_READY.add(id));
-const NH_V = id => (['sylvan','kurenai','nerea','gaia'].includes(id) ? '?v=2' : '');   /* กลับด้านภาพแล้ว ใส่ ?v กันแคช */
+const NH_V = id => (id==='sylvan' ? '?v=2' : ['kurenai','nerea','gaia'].includes(id) ? '?v=3' : '');   /* กลับด้านภาพแล้ว ใส่ ?v กันแคช */
 const CHAR_ART_NEW = new Set(["leo","marine","elena","panpan","seris","scorp"]);   /* วีรชนใหม่ที่ส่งภาพมาแล้ว */
 const ART = (()=>{ const A='art/', cls={villager:A+'char_villager.webp'}, char={}, form={};
   ['tank','warrior','mage','support','archer','assassin'].forEach(k=>cls[k]=A+`char_novice_${k}.webp`);
@@ -3718,7 +3718,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.82</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.83</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -3979,7 +3979,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.82'; let updSkip='', updT=0;
+  const GAME_VER='v3.83'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4069,7 +4069,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.82<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.83<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4165,24 +4165,33 @@ if (typeof document !== 'undefined') (function(){
   const EL_COL = {fire:'#ff7a3a',water:'#3ad0ff',wood:'#7dff6a',earth:'#ffcf5a',light:'#fff3a0',dark:'#c07bff'};
   const SLOT2_NEED = 40;
   function heroCol(M,id){ const t=M.skin&&M.skin[id]; return t ? skinsOf(id)[t].col : EL_COL[(ALLCHARS[id]&&ALLCHARS[id].c.el)]||'#fff'; }
-  function heroPaint(x,M,id,px,feet,hh,ph,an){ const a=ALLCHARS[id]; if (!a) return; const ch=M.chars[id]||{}, t=M.skin&&M.skin[id];
-    const src=(t&&skinSrc(id,t))||(ch.form&&ART.form[id])||ART.char[id], im=img(src), f=skinFilter(id,t), br=1+0.025*Math.sin(IB.t*2.2+ph);
+  function heroPaint(x,M,id,px,feet,hh,ph,an){ const a=ALLCHARS[id]; if (!a) return; const TT=performance.now()/1000; const ch=M.chars[id]||{}, t=M.skin&&M.skin[id];
+    const src=(t&&skinSrc(id,t))||(ch.form&&ART.form[id])||ART.char[id], im=img(src), f=skinFilter(id,t), br=1+0.025*Math.sin(TT*2.2+ph);
     x.fillStyle='rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(px,feet,hh*0.26,hh*0.07,0,0,Math.PI*2); x.fill();
     if (t==='r'||t==='l'||ch.form){ const col=t?skinsOf(id)[t].col:'#ffd34d', rg=x.createRadialGradient(px,feet-hh*0.5,2,px,feet-hh*0.5,hh*0.7);
-      rg.addColorStop(0,hx(col,'aa')); rg.addColorStop(1,hx(col,'00')); x.globalAlpha=0.55+0.25*Math.sin(IB.t*3+ph); x.fillStyle=rg; x.beginPath(); x.arc(px,feet-hh*0.5,hh*0.7,0,Math.PI*2); x.fill(); x.globalAlpha=1; }
+      rg.addColorStop(0,hx(col,'aa')); rg.addColorStop(1,hx(col,'00')); x.globalAlpha=0.55+0.25*Math.sin(TT*3+ph); x.fillStyle=rg; x.beginPath(); x.arc(px,feet-hh*0.5,hh*0.7,0,Math.PI*2); x.fill(); x.globalAlpha=1; }
+    const rr=(M.relics||[]).find(r=>r.on===id), ut=(an&&an.ut)||0, ucol=heroCol(M,id);
+    if (ut>0){ const pg=x.createLinearGradient(0,feet-hh*1.7,0,feet); pg.addColorStop(0,hx(ucol,'00')); pg.addColorStop(0.6,hx(ucol,'99')); pg.addColorStop(1,hx(ucol,'ee'));
+      x.globalAlpha=Math.min(1,ut*1.6); x.fillStyle=pg; const pw=hh*(0.25+0.35*ut); x.fillRect(px-pw/2,feet-hh*1.7,pw,hh*1.7);
+      const rg2=x.createRadialGradient(px,feet-hh*0.5,2,px,feet-hh*0.5,hh*0.9); rg2.addColorStop(0,hx(ucol,'cc')); rg2.addColorStop(1,hx(ucol,'00')); x.fillStyle=rg2; x.beginPath(); x.arc(px,feet-hh*0.5,hh*0.9,0,Math.PI*2); x.fill(); x.globalAlpha=1; }
+    if (rr){ const rs=Math.max(7,hh*0.11), rx=px-hh*0.5+Math.cos(TT*1.7+ph)*hh*0.04, ry=feet-hh*0.66+Math.sin(TT*2.3+ph)*hh*0.07, c=RT[rr.t].c, ri=RELIC_READY.has(`relic_${rr.id}.webp`)&&img(`art/relic_${rr.id}.webp`);
+      x.save(); x.translate(rx,ry); x.rotate(TT*1.2+ph); x.globalAlpha=0.28+0.18*Math.sin(TT*4+ph); x.fillStyle=c; for (let j=0;j<4;j++){ x.rotate(Math.PI/2); x.beginPath(); x.moveTo(0,0); x.lineTo(rs*0.32,-rs*2.3); x.lineTo(-rs*0.32,-rs*2.3); x.fill(); } x.restore();
+      const g=x.createRadialGradient(rx,ry,1,rx,ry,rs*2); g.addColorStop(0,hx(c,'dd')); g.addColorStop(1,hx(c,'00')); x.globalAlpha=0.55+0.35*Math.sin(TT*3+ph); x.fillStyle=g; x.beginPath(); x.arc(rx,ry,rs*2,0,Math.PI*2); x.fill(); x.globalAlpha=1;
+      x.save(); x.translate(rx,ry); x.rotate(Math.sin(TT*2+ph)*0.18); const pz=1+0.07*Math.sin(TT*4.2+ph); x.scale(pz,pz);
+      if (ri&&ri.complete&&ri.naturalWidth) x.drawImage(ri,-rs,-rs,rs*2,rs*2); else { x.fillStyle='rgba(15,10,30,.85)'; x.strokeStyle=c; x.lineWidth=1.5; x.beginPath(); x.arc(0,0,rs,0,Math.PI*2); x.fill(); x.stroke(); x.font=`${Math.round(rs*1.15)}px sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(RELIC_DEF[rr.id][1],0,1); }
+      x.restore(); const nsp=2+Math.min(3,rr.t||0); for (let j=0;j<nsp;j++){ const aa=TT*2.4+j*6.283/nsp+ph, rr2=rs*(1.5+0.2*Math.sin(TT*3+j)); x.fillStyle=j%2?'#fff':c; x.globalAlpha=0.6+0.4*Math.sin(TT*5+j*1.7); x.beginPath(); x.arc(rx+Math.cos(aa)*rr2,ry+Math.sin(aa)*rr2*0.7,1.2+0.6*Math.sin(TT*6+j),0,Math.PI*2); x.fill(); } x.globalAlpha=1; }
     if (im&&im.complete&&im.naturalWidth){ const ww=hh*im.naturalWidth/im.naturalHeight, bs=Math.sin(performance.now()/1000*3.5+ph); let sx=1-0.015*bs, sy=1+0.032*bs, ox=0, rot=0.01*bs;
       if (an&&an.lg>0){ const p=1-an.lg; if (p<0.22){ const k=p/0.22; sx*=1+0.07*k; sy*=1-0.09*k; ox=-8*k; rot-=0.05*k; } else { const k=Math.sin((p-0.22)/0.78*Math.PI); sx*=1-0.07*k; sy*=1+0.08*k; ox=30*k; rot+=0.09*k; } }
       if (an&&an.hit>0) ox+=Math.sin(an.hit*90)*5*Math.min(1,an.hit/0.15);
       if (an&&an.win){ const w=Math.abs(Math.sin(an.win*6+ph)); feet-=w*hh*0.16; }
-      x.save(); x.translate(px+ox,feet); x.rotate(rot); x.scale(sx,sy); if (f) x.filter=f; x.drawImage(im,-ww/2,-hh,ww,hh); x.filter='none'; x.restore(); }
-    const rr=(M.relics||[]).find(r=>r.on===id); if (rr){ const rx=px+hh*0.36, ry=feet-hh*0.78+Math.sin(IB.t*2+ph)*hh*0.05, rs=Math.max(7,hh*0.13), c=RT[rr.t].c, ri=RELIC_READY.has(`relic_${rr.id}.webp`)&&img(`art/relic_${rr.id}.webp`);
-      const g=x.createRadialGradient(rx,ry,1,rx,ry,rs*1.9); g.addColorStop(0,hx(c,'cc')); g.addColorStop(1,hx(c,'00')); x.globalAlpha=0.6+0.3*Math.sin(IB.t*3+ph); x.fillStyle=g; x.beginPath(); x.arc(rx,ry,rs*1.9,0,Math.PI*2); x.fill(); x.globalAlpha=1;
-      if (ri&&ri.complete&&ri.naturalWidth) x.drawImage(ri,rx-rs,ry-rs,rs*2,rs*2); else { x.fillStyle='rgba(15,10,30,.85)'; x.strokeStyle=c; x.lineWidth=1.5; x.beginPath(); x.arc(rx,ry,rs,0,Math.PI*2); x.fill(); x.stroke(); x.font=`${Math.round(rs*1.15)}px sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(RELIC_DEF[rr.id][1],rx,ry+1); }
-      if (rr.t>=4){ for (let j=0;j<3;j++){ const an=IB.t*2.4+j*2.09; x.fillStyle=c; x.globalAlpha=0.8; x.beginPath(); x.arc(rx+Math.cos(an)*rs*1.5,ry+Math.sin(an)*rs*1.5,1.4,0,Math.PI*2); x.fill(); } x.globalAlpha=1; } }
-    if (ch.form && t){ for (let j=0;j<3;j++){ const an=-IB.t*1.2+j*2.09+ph, rx=px+Math.cos(an)*hh*0.3, ry=feet-hh*0.95+Math.sin(an)*hh*0.06;
-        x.fillStyle='#ffe27a'; x.globalAlpha=0.7+0.3*Math.sin(IB.t*4+j); x.font=`${Math.round(hh*0.09)}px sans-serif`; x.textAlign='center'; x.fillText('✦',rx,ry); } x.globalAlpha=1; }
-    if (t==='l'){ for (let j=0;j<5;j++){ const an=IB.t*1.6+j*1.256+ph, rx=px+Math.cos(an)*hh*0.42, ry=feet-hh*0.5+Math.sin(an)*hh*0.22;
-        x.fillStyle=j%2?'#ffd34d':skinsOf(id).l.col; x.globalAlpha=0.6+0.4*Math.sin(IB.t*5+j); x.beginPath(); x.arc(rx,ry,2.2,0,Math.PI*2); x.fill(); } x.globalAlpha=1; } }
+      if (ut>0){ const pk=1+0.2*Math.sin(Math.min(1,(1-ut)*2.2)*Math.PI)+0.06*ut; sx*=pk; sy*=pk; feet-=hh*0.12*Math.sin(Math.min(1,(1-ut)*2.2)*Math.PI); }
+      x.save(); x.translate(px+ox,feet); x.rotate(rot); x.scale(sx,sy); const uf=ut>0?`brightness(${(1+0.7*ut).toFixed(2)}) drop-shadow(0 0 ${Math.round(14*ut)}px ${ucol})`:''; if (f||uf) x.filter=[f,uf].filter(Boolean).join(' '); x.drawImage(im,-ww/2,-hh,ww,hh); x.filter='none'; x.restore(); }
+    if (ut>0){ const q=1-ut; x.strokeStyle=ucol; x.lineWidth=3*ut+1; x.globalAlpha=ut; x.beginPath(); x.ellipse(px,feet,hh*(0.3+q*1.1),hh*(0.08+q*0.28),0,0,Math.PI*2); x.stroke();
+      for (let j=0;j<8;j++){ const aa=TT*5+j*0.785, rr3=hh*(0.35+q*0.25); x.fillStyle=j%2?'#fff':ucol; x.font=`${Math.round(hh*0.1)}px sans-serif`; x.textAlign='center'; x.fillText('✦',px+Math.cos(aa)*rr3,feet-hh*0.55+Math.sin(aa)*rr3*0.8); } x.globalAlpha=1; }
+    if (ch.form && t){ for (let j=0;j<3;j++){ const an=-TT*1.2+j*2.09+ph, rx=px+Math.cos(an)*hh*0.3, ry=feet-hh*0.95+Math.sin(an)*hh*0.06;
+        x.fillStyle='#ffe27a'; x.globalAlpha=0.7+0.3*Math.sin(TT*4+j); x.font=`${Math.round(hh*0.09)}px sans-serif`; x.textAlign='center'; x.fillText('✦',rx,ry); } x.globalAlpha=1; }
+    if (t==='l'){ for (let j=0;j<5;j++){ const an=TT*1.6+j*1.256+ph, rx=px+Math.cos(an)*hh*0.42, ry=feet-hh*0.5+Math.sin(an)*hh*0.22;
+        x.fillStyle=j%2?'#ffd34d':skinsOf(id).l.col; x.globalAlpha=0.6+0.4*Math.sin(TT*5+j); x.beginPath(); x.arc(rx,ry,2.2,0,Math.PI*2); x.fill(); } x.globalAlpha=1; } }
   const IDLE_READY = new Set(['idle_tower.webp','idle_wall.webp','idle_plaza2.webp','idle_plaza_fx2.webp','idle_altar.webp','idle_soldier_tank.webp','idle_soldier_warrior.webp','idle_soldier_archer.webp','idle_soldier_mage.webp','idle_soldier_support.webp','idle_soldier_assassin.webp']); const iArt = f => IDLE_READY.has(f) ? 'art/'+f : null;
   const idleBand = st => BANDS[(st-1)%BANDS.length];
   const B_hasMini=B=>B.q.some(q=>q.mini)||B.mons.some(q=>q.mini&&q.hp>0);
@@ -5222,7 +5231,7 @@ if (typeof document !== 'undefined') (function(){
   function htHeal(h,v,src){ if (h.hp<=0) return; v*=(htFight&&htFight.pvpH)||1; if (src&&src.fx) v*=1+src.fx.heal/100; const a=Math.min(h.mx-h.hp,v); h.hp+=a; if (src) src.hl=(src.hl||0)+a; else if (htFight) htFight.spHl=(htFight.spHl||0)+a; SND.sfx('heal'); const [x,y,,H]=htPos(h,true); if (a>1) htFx({k:'n',x,y:y-H*0.17,txt:'+'+fmtN(a),col:'#7dff9a'}); }
   function htHeroAct(F,h){ const eA=F.E.filter(e=>e.hp>0); if (!eA.length) return; const fr=eA.filter(e=>e.slot<(e.ehero?2:3)), pool=fr.length?fr:eA, hA=F.T.filter(x=>x.hp>0);
     const low=hA.reduce((a,b)=>a.hp/a.mx<b.hp/b.mx?a:b), tg0=(F.etau>0&&eA.find(e=>e.cls==='tank'))||pool[0];
-    if (h.en>=100){ h.en=0; h.lg=1; h.ulting=true; h.uc=(h.uc||0)+1; F.chain = F.t-(F.lastUlt==null?-99:F.lastUlt)<=1 && F.lastUid!==h.id ? (F.chain||0)+1 : 1; F.lastUlt=F.t; F.lastUid=h.id; h.cbK=1+0.05*Math.min(3,F.chain-1);
+    if (h.en>=100){ h.en=0; h.lg=1; h.ulting=true; h.ut=1; h.uc=(h.uc||0)+1; F.chain = F.t-(F.lastUlt==null?-99:F.lastUlt)<=1 && F.lastUid!==h.id ? (F.chain||0)+1 : 1; F.lastUlt=F.t; F.lastUid=h.id; h.cbK=1+0.05*Math.min(3,F.chain-1);
       if (F.chain>=2){ h.cb=(h.cb||0)+1; F.maxChain=Math.max(F.maxChain||0,F.chain); const [cx,cy,,cH]=htPos(h,true); htFx({k:'n',x:cx,y:cy-cH*0.32,txt:`🔗 คอมโบ x${F.chain}!`,col:'#ffb3ff',big:true}); { const cv=document.getElementById('htcv'); comboBurst(cv&&cv.parentElement, F.chain, (ALLCHARS[h.id]?ALLCHARS[h.id].c.name.split(' ')[0]+' · ':'')+'ท่าไม้ตายต่อเนื่อง'); } }
       const [x,y,,H]=htPos(h,true); htFx({k:'ult',x,y:y-H*0.2,txt:'',col:heroCol(F.M,h.id)}); SND.sfx('charge'); speakUlt(h.id, h.ult); F.shk=0.35;
       if (!F.skip){ const st=document.querySelector('.htstage'), [ex,ey,,H2]=htPos(tg0||eA[0],false); const UK=(CHAR_KIT[h.id]&&CHAR_KIT[h.id].ult||{}).kind; ultFX(st, h.id, h.el, UK==='revive'||UK==='healAll'?'healAll':UK==='shieldAll'||UK==='teamDR'||UK==='undying'?'shieldAll':h.cls==='support'?'healAll':h.cls==='tank'?'shieldAll':'dmg', ex, ey-H2*0.08, x, y, h.ult); }
@@ -5272,7 +5281,7 @@ if (typeof document !== 'undefined') (function(){
   function htTick(){ const F=htFight; if (!F||F.done) return; const dt=0.05*F.spd;
     F.fx.forEach(o=>o.t+=dt); F.fx=F.fx.filter(o=>o.t<(o.k==='ult'?1.4:0.9));
     if (F.banner){ F.banner.t-=dt; if (F.banner.t<=0) F.banner=null; }
-    [...F.T,...F.E].forEach(u=>{ u.lg=Math.max(0,u.lg-dt*(u.mx&&F.T.includes(u)?2.6:4)); u.hit=Math.max(0,u.hit-dt); });
+    [...F.T,...F.E].forEach(u=>{ if (u.ut>0) u.ut=Math.max(0,u.ut-dt*0.85); u.lg=Math.max(0,u.lg-dt*(u.mx&&F.T.includes(u)?2.6:4)); u.hit=Math.max(0,u.hit-dt); });
     if (F.shk>0) F.shk=Math.max(0,F.shk-dt);
     if (F.pause>0){ F.pause-=dt; htDraw(); return; }
     F.t+=dt; if (F.undy>0) F.undy-=dt; if (F.sh>0) F.sh-=dt; if (F.tau>0) F.tau-=dt; if (F.esh>0) F.esh-=dt; if (F.etau>0) F.etau-=dt;
@@ -5310,7 +5319,7 @@ if (typeof document !== 'undefined') (function(){
     if (F.sh>0){ x.fillStyle=`rgba(140,210,255,${0.12+0.06*Math.sin(F.t*8)})`; x.beginPath(); x.ellipse(W*0.33,H*0.78,W*0.36,H*0.15,-0.45,0,Math.PI*2); x.fill(); }
     const U=[...F.T.map(h=>({u:h,hero:1})),...F.E.map(e=>({u:e,hero:0}))].map(o=>{ const [px,py]=htPos(o.u,o.hero); return Object.assign(o,{px,py}); }).sort((a,b)=>a.py-b.py);
     U.forEach(({u,hero,px,py})=>{ const dead=u.hp<=0; if (dead && !hero) return; const dir=hero?1:-1, lx=px+dir*u.lg*14, ly=py-dir*u.lg*9;
-      if (hero){ const hh=H*0.16; x.globalAlpha=dead?0.35:1; if (dead) x.filter='grayscale(1)'; heroPaint(x,F.M,u.id,px,py,hh,u.slot,{lg:u.lg,hit:u.hit}); x.filter='none'; x.globalAlpha=1;
+      if (hero){ const hh=H*0.16; x.globalAlpha=dead?0.35:1; if (dead) x.filter='grayscale(1)'; heroPaint(x,F.M,u.id,px,py,hh,u.slot,{lg:u.lg,hit:u.hit,ut:u.ut}); x.filter='none'; x.globalAlpha=1;
         if (u.hit>0 && !dead){ x.fillStyle=`rgba(255,80,80,${u.hit*2})`; x.beginPath(); x.ellipse(lx,ly-hh*0.5,hh*0.3,hh*0.45,0,0,Math.PI*2); x.fill(); }
         if (!dead){ bar(x,lx,ly+4,40,u.hp/u.mx,'#5be37a',4); bar(x,lx,ly+10,40,u.en/100,u.en>=100?'#fff27a':'#ffc94d',2); } }
       else if (u.ehero){ const hh=H*0.16, im=u.src&&img(u.src); x.fillStyle='rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(lx,ly,hh*0.3,hh*0.07,0,0,Math.PI*2); x.fill();
