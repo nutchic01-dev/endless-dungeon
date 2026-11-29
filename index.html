@@ -1294,7 +1294,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.77</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.78</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1398,6 +1398,9 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
+/* v3.78 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
+const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
 const CHARS = {
   tank:[
@@ -1406,6 +1409,8 @@ const CHARS = {
     {id:'gason',el:'earth',name:'กาซอน ผู้พิทักษ์ผาหิน',icon:'🧔',s:[{name:'กำแพงหิน',cd:4,kind:'teamDR',dr:0.25,turns:2},{name:'ภูผาไม่ไหวติง',cd:6,kind:'teamDR',dr:0.55,turns:2,taunt:2}]},
     {id:'brenda',el:'fire',name:'เบรนด้า โล่ทองแดง',icon:'👩‍🦰',s:[{name:'ทุบสะท้อน',cd:4,kind:'dmg',mult:2.0,taunt:2},{name:'ป้อมปราการ',cd:6,kind:'shieldAll',pct:0.35}]},
     {id:'titan',el:'light',name:'ไททัน ราชันย์เหล็ก',icon:'🤴',sp:true,s:[{name:'กำแพงเหล็ก',cd:4,kind:'teamDR',dr:0.3,turns:2},{name:'ค้อนแผ่นดินไหว',cd:6,kind:'dmg',mult:3.0,freeze:0.6,shield:0.2}]},
+    {id:'fern',el:'wood',name:'เฟิร์น ผู้พิทักษ์พงไพร',icon:'🌿',s:[]},
+    {id:'morgan',el:'dark',name:'มอร์แกน ราชาเรือผี',icon:'☠️',sp:true,s:[]},
   ],
   warrior:[
     {id:'marine',el:'water',name:'มารีน ดาบวารี',icon:'🌊',s:[]},
@@ -1413,6 +1418,8 @@ const CHARS = {
     {id:'raiden',el:'wood',name:'ไรเดน ดาบอัสนี',icon:'🦸‍♂️',s:[{name:'ฟันสายฟ้า',cd:4,kind:'dmg',mult:2.6,freeze:0.3},{name:'พันอัสนีบาต',cd:6,kind:'dmg',mult:4.8}]},
     {id:'mira',el:'earth',name:'มิรา ดาบคู่',icon:'🦹‍♀️',s:[{name:'ระบำดาบ',cd:4,kind:'multi',hits:3,mult:0.95},{name:'พายุใบมีด',cd:6,kind:'multi',hits:5,mult:1.0}]},
     {id:'athena',el:'light',name:'อาธีน่า วาลคิรีแห่งรุ่งสาง',icon:'👼',sp:true,s:[{name:'หอกแสง',cd:4,kind:'dmg',mult:2.85,buffAtk:0.1},{name:'ปีกแห่งรุ่งอรุณ',cd:6,kind:'dmg',mult:5.3,drain:0.1}]},
+    {id:'ken',el:'dark',name:'เคน ดาบจันทร์โลหิต',icon:'🌙',s:[]},
+    {id:'rashid',el:'fire',name:'ราชิด ขุนพลกระบี่ทะเลทราย',icon:'🔥',sp:true,s:[]},
   ],
   mage:[
     {id:'elena',el:'light',name:'เอลีน่า เอลฟ์แสงจันทร์',icon:'🧝‍♀️',s:[]},
@@ -1420,6 +1427,8 @@ const CHARS = {
     {id:'luna',el:'dark',name:'ลูน่า แม่มดจันทรา',icon:'🧙‍♀️',s:[{name:'ศรจันทร์',cd:4,kind:'multi',hits:3,mult:0.9},{name:'จันทร์ดับ',cd:6,kind:'dmg',mult:4.5,shred:0.2}]},
     {id:'ignis',el:'fire',name:'อิกนิส จอมเวทเพลิง',icon:'🧙‍♂️',s:[{name:'เปลวเพลิง',cd:4,kind:'dmg',mult:2.2,dot:0.3},{name:'อุกกาบาต',cd:6,kind:'dmg',mult:5.0}]},
     {id:'celeste',el:'water',name:'เซเลสเต ราชินีน้ำแข็ง',icon:'👸',sp:true,s:[{name:'หอกน้ำแข็ง',cd:4,kind:'dmg',mult:2.85,freeze:0.4},{name:'ยุคน้ำแข็ง',cd:6,kind:'dmg',mult:5.2,freeze:0.8}]},
+    {id:'thor',el:'earth',name:'ทอร์ นักเวทคริสตัล',icon:'💎',s:[]},
+    {id:'sylvan',el:'wood',name:'ซิลวาน จอมเวทพฤกษา',icon:'🌳',sp:true,s:[]},
   ],
   support:[
     {id:'panpan',el:'earth',name:'ปันปัน แพนด้าหมอสมุนไพร',icon:'🐼',s:[]},
@@ -1427,6 +1436,8 @@ const CHARS = {
     {id:'serena',el:'water',name:'เซเรน่า นักบวชรุ่งอรุณ',icon:'🧝‍♀️',s:[{name:'พรสวรรค์',cd:4,kind:'healAll',mult:1.1},{name:'รุ่งอรุณคืนชีพ',cd:6,kind:'revive',pct:0.4}]},
     {id:'toby',el:'wood',name:'โทบี้ นักดนตรีสายลม',icon:'🧑‍🎤',s:[{name:'บทเพลงกล้าหาญ',cd:4,kind:'buff',atk:0.2,turns:3},{name:'ซิมโฟนีแห่งชีวิต',cd:6,kind:'healAll',mult:1.5,buffAtk:0.25}]},
     {id:'lumina',el:'light',name:'ลูมิน่า เทพีแห่งแสง',icon:'🧚',sp:true,s:[{name:'แสงศักดิ์สิทธิ์',cd:4,kind:'healAll',mult:1.25},{name:'ปาฏิหาริย์',cd:6,kind:'revive',pct:0.6,healAll:1.0}]},
+    {id:'ember',el:'fire',name:'เอมเบอร์ นักบวชตะเกียงไฟ',icon:'🏮',s:[]},
+    {id:'gaia',el:'earth',name:'ไกอา มารดาแห่งผืนดิน',icon:'🌍',sp:true,s:[]},
   ],
   archer:[
     {id:'seris',el:'light',name:'เซริส ศรขนนกขาว',icon:'🕊️',s:[]},
@@ -1434,6 +1445,8 @@ const CHARS = {
     {id:'finn',el:'wood',name:'ฟินน์ นักล่าพงไพร',icon:'🧝‍♂️',s:[{name:'ศรพิษ',cd:4,kind:'dmg',mult:2.0,dot:0.3},{name:'ศรทะลวงฟ้า',cd:6,kind:'dmg',mult:4.8,pen:50}]},
     {id:'raven',el:'dark',name:'เรเวน มือปืนเงา',icon:'🤠',s:[{name:'ยิงรัว',cd:4,kind:'multi',hits:4,mult:0.7},{name:'กระสุนสังหาร',cd:6,kind:'dmg',mult:4.5,crit:50}]},
     {id:'artemis',el:'dark',name:'อาร์เทมิส ธนูดวงดาว',icon:'🧜‍♀️',sp:true,s:[{name:'ศรดาวตก',cd:4,kind:'multi',hits:3,mult:1.0},{name:'ฝนดาว',cd:6,kind:'multi',hits:6,mult:1.0,crit:20}]},
+    {id:'rock',el:'earth',name:'ร็อค พรานภูผา',icon:'🐺',s:[]},
+    {id:'nerea',el:'water',name:'เนเรีย ธิดาแห่งคลื่น',icon:'🧜‍♀️',sp:true,s:[]},
   ],
   assassin:[
     {id:'scorp',el:'earth',name:'สกอร์ป นักฆ่าแมงป่องทราย',icon:'🦂',s:[]},
@@ -1441,6 +1454,8 @@ const CHARS = {
     {id:'yami',el:'dark',name:'ยามิ เงาราตรี',icon:'🥷',s:[{name:'กรีดเงา',cd:4,kind:'multi',hits:2,mult:1.3,dot:0.2},{name:'ราตรีนิรันดร์',cd:6,kind:'dmg',mult:4.5,execute:true}]},
     {id:'kira',el:'water',name:'คิระ จิ้งจอกเงา',icon:'🦊',s:[{name:'แทงพิษ',cd:4,kind:'dmg',mult:2.2,dot:0.4},{name:'เขี้ยวจิ้งจอก',cd:6,kind:'multi',hits:3,mult:1.7}]},
     {id:'shada',el:'dark',name:'ชาดา ราชินีแมงมุม',icon:'🧛‍♀️',sp:true,s:[{name:'ใยพิษ',cd:4,kind:'dmg',mult:2.9,dot:0.4},{name:'จุมพิตมรณะ',cd:6,kind:'dmg',mult:5.0,execute:true,drain:0.15}]},
+    {id:'wesp',el:'wood',name:'เวสป์ นักฆ่าแตนพิษ',icon:'🐝',s:[]},
+    {id:'kurenai',el:'fire',name:'คุเรไน นักระบำเพลิง',icon:'🪭',sp:true,s:[]},
   ],
 };
 const VILLAGER_EXTRA = [
@@ -1463,7 +1478,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.77 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.78 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -1526,6 +1541,18 @@ const CHAR_KIT = {
   knight:{m:{name:'โล่สวนกลับ',cd:3,kind:'dmg',mult:1.8,taunt:2,shield:0.10,mx:{shield:0.15}}, p:{k:'oath',v:5,name:'คำสาบาน'}, s3:{name:'หอกพิทักษ์',kind:'dmg',mult:2.9,shield:0.10,mx:{shield:0.18}}, ult:{name:'เกียรติอัศวิน',kind:'teamDR',dr:0.35,turns:2,buffAtk:0.2,mx:{turns:3}}},
   gambler:{m:{name:'โยนเหรียญ',cd:3,kind:'dmg',mult:2.0,crit:30,tags:['c'],mx:{crit:45}}, p:{k:'dice',v:10,name:'ลูกเต๋านำโชค'}, s3:{name:'แจ็คพอต',kind:'dmg',mult:3.0,crit:50,tags:['c'],mx:{crit:100}}, ult:{name:'ทุ่มหมดหน้าตัก',kind:'multi',hits:7,mult:0.85,crit:30,mx:{hits:9}}},
   smith:{m:{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,st:{brk:1},tags:['h'],mx:{brkK:0.3}}, p:{k:'sharpen',v:10,name:'ลับคมให้ทีม'}, s3:{name:'ค้อนเพลิง',kind:'dmg',mult:3.1,pen:40,st:{burn:1},tags:['f','h'],mx:{pen:55}}, ult:{name:'ค้อนแห่งตำนาน',kind:'dmg',mult:5.5,pen:60,st:{brk:1}}},
+  fern:{p:{k:'regen',v:1,name:'น้ำค้างพงไพร'}, s3:{name:'รากไม้รัด',kind:'dmg',mult:2.2,taunt:2,st:{freeze:0.3},mx:{st:{freeze:0.5}}}, ult:{name:'ป่าคุ้มภัย',kind:'shieldAll',pct:0.4,healAll:0.25}},
+  morgan:{p:{k:'guardian',v:4,name:'คำสาบานกัปตัน'}, s3:{name:'สมอกระชาก',kind:'dmg',mult:2.4,taunt:2,shield:0.12,tags:['h'],mx:{shield:0.18}}, ult:{name:'เรือผีคุ้มกัน',kind:'undying',turns:2,refl:0.2,mx:{turns:3}}},
+  ken:{p:{k:'berserk',v:25,name:'ดาบกระหายเลือด'}, s3:{name:'ฟันจันทร์เสี้ยว',kind:'dmg',mult:2.7,st:{brk:1},tags:['h'],mx:{st:{brk:1,mark:1}}}, ult:{name:'จันทร์สีเลือด',kind:'multi',hits:5,mult:1.05,tags:['h'],mx:{hits:6}}},
+  rashid:{p:{k:'rhythm',v:7,name:'จังหวะกระบี่'}, s3:{name:'ระบำกระบี่ไฟ',kind:'multi',hits:3,mult:1.0,st:{burn:1},tags:['f'],mx:{hits:4}}, ult:{name:'พายุทรายเพลิง',kind:'multi',hits:6,mult:1.0,st:{burn:1},tags:['f'],mx:{hits:7}}},
+  thor:{p:{k:'firstStrike',v:25,name:'เกราะผลึกแรก'}, s3:{name:'ผลึกแหลมผุด',kind:'dmg',mult:2.5,st:{freeze:0.3},tags:['h'],mx:{st:{freeze:0.45}}}, ult:{name:'ฝนอุกกาบาตผลึก',kind:'multi',hits:5,mult:1.12,mx:{hits:6}}},
+  sylvan:{p:{k:'poisonSkill',v:45,name:'สปอร์ต้นไม้โลก'}, s3:{name:'สปอร์พิษ',kind:'dmg',mult:2.4,st:{poison:2},mx:{st:{poison:3}}}, ult:{name:'พายุรากไม้',kind:'dmg',mult:6.0,st:{poison:3,freeze:0.3},mx:{st:{poison:3,freeze:0.5,brk:1}}}},
+  ember:{p:{k:'regen',v:1,name:'ไออุ่นตะเกียง'}, s3:{name:'เปลวไฟปลุกใจ',kind:'buff',atk:0.15,turns:3,mx:{turns:4}}, ult:{name:'เปลวไฟอุ่นใจ',kind:'healAll',mult:1.2,buffAtk:0.2}},
+  gaia:{p:{k:'oath',v:6,name:'พรผืนดิน'}, s3:{name:'โล่ศิลา',kind:'healAll',mult:0.6,cd:5,mx:{shield:0.12}}, ult:{name:'พรแห่งพสุธา',kind:'teamDR',dr:0.28,turns:2,healAll:0.55,mx:{turns:3}}},
+  rock:{p:{k:'sharpen',v:8,name:'สายตาพรานภูผา'}, s3:{name:'ศรหินกระแทก',kind:'dmg',mult:2.6,pen:20,st:{freeze:0.3},mx:{pen:35}}, ult:{name:'ศรทลายภูผา',kind:'dmg',mult:5.4,pen:40,mx:{pen:60}}},
+  nerea:{p:{k:'frost',v:20,name:'บทเพลงคลื่น'}, s3:{name:'ศรน้ำแข็ง',kind:'multi',hits:3,mult:1.0,st:{wet:1},mx:{hits:4}}, ult:{name:'ฝนศรวารี',kind:'multi',hits:6,mult:0.95,st:{freeze:0.45},mx:{st:{freeze:0.7}}}},
+  wesp:{p:{k:'foxDodge',v:6,name:'ปีกแตนว่องไว'}, s3:{name:'เหล็กในพิษ',kind:'dmg',mult:2.2,st:{poison:2},mx:{st:{poison:3}}}, ult:{name:'ฝูงแตนสังหาร',kind:'multi',hits:4,mult:1.15,st:{poison:1},tags:['c'],mx:{hits:5}}},
+  kurenai:{p:{k:'burnTouch',v:45,name:'ระบำไฟ'}, s3:{name:'ระบำพัดไฟ',kind:'multi',hits:3,mult:1.0,st:{burn:1},tags:['f'],mx:{hits:4}}, ult:{name:'ระบำพันเปลวเพลิง',kind:'multi',hits:5,mult:1.2,crit:15,st:{burn:1},tags:['f'],mx:{hits:6}}},
 };
 const PASSIVE_DESC = {
   stoneDR:v=>`HP เกินครึ่ง รับดาเมจ -${v}% · ยั่วยุแล้วได้โล่ 8%`, burnBack:v=>`ศัตรูที่ตีติดเผา ${v}% · ศัตรูที่ติดเผาตีเธอเบาลง ${Math.round(v/4)}%`, guardian:v=>`รับแทนเพื่อนที่จะตาย 1 ครั้ง · เพื่อน DEF +${v}%`,
@@ -1953,6 +1980,7 @@ function trainScore(){ const c=S.trainCount, size={atk:1,matk:1,hp:1,def:2,cri:2
 function unitName(cls, char){ return char ? char.name : (cls==='villager'?'ชาวบ้าน':CLASSES[cls].novice); }
 /* ---------- ภาพจริง (ทดลอง) : ยังไม่มีภาพ = ใช้อีโมจิเหมือนเดิม ---------- */
 const FORM_READY = new Set(["coral", "brenda", "gason", "titan", "blaze", "raiden", "mira", "athena", "ivy", "luna", "ignis", "celeste", "nyx", "serena", "toby", "lumina", "ash", "finn", "raven", "artemis", "sol", "yami", "kira", "shada", "nameless", "sage", "giant", "knight", "gambler","smith","leo","marine","elena","panpan","seris","scorp"]); // ใส่ id เมื่อได้ภาพร่างปลุกพลังใหม่
+NEW_HEROES.forEach(id=>FORM_READY.add(id));
 const CHAR_ART_NEW = new Set(["leo","marine","elena","panpan","seris","scorp"]);   /* วีรชนใหม่ที่ส่งภาพมาแล้ว */
 const ART = (()=>{ const A='art/', cls={villager:A+'char_villager.webp'}, char={}, form={};
   ['tank','warrior','mage','support','archer','assassin'].forEach(k=>cls[k]=A+`char_novice_${k}.webp`);
@@ -1971,9 +1999,11 @@ const ART = (()=>{ const A='art/', cls={villager:A+'char_villager.webp'}, char={
     rest:{bg:'bg_fountain.jpg'}, stone:{bg:'bg_crystalshrine.jpg'}, chest:{bg:'bg_treasure.jpg'}, orb:{bg:'bg_orbshrine.jpg'} };
   const READY = new Set(["bg_training.jpg", "prop_dummy.webp", "bg_bookshop.jpg", "npc_librarian.webp", "bg_potionshop.jpg", "npc_alchemist.webp", "bg_caravan.jpg", "npc_herbalist.webp", "bg_forge.jpg", "npc_blacksmith.webp", "bg_runeshrine.jpg", "bg_altar.jpg", "bg_fountain.jpg", "bg_crystalshrine.jpg", "bg_treasure.jpg", "bg_orbshrine.jpg", "npc_runekeeper.webp"]);
   const ev = {}; Object.entries(EV).forEach(([k,o])=>{ const r={}; Object.entries(o).forEach(([f,file])=>{ if (READY.has(file)) r[f]=A+file; }); ev[k]=r; });
+  NEW_HEROES.forEach(id=>char[id]=A+`char_${id}.webp`);
   return {cls, char, form, mon, bg, ev, hub:A+'bg_hub.jpg', flip:new Set([])}; })();
 /* ไอคอนสกิล: ภาพเฉพาะสกิล (sk_<key>.webp) → ภาพตามประเภท (ski_<type>.webp) → อีโมจิเดิม · ใส่ชื่อไฟล์ใน SKILL_READY เมื่อมีภาพ */
 const SKILL_READY = new Set(["sk_leo_ult.webp","sk_marine_ult.webp","sk_panpan_ult.webp","sk_seris_ult.webp","sk_scorp_ult.webp","sk_elena_ult.webp","sk_artemis_ult.webp", "sk_ash_ult.webp", "sk_athena_ult.webp", "sk_blaze_ult.webp", "sk_brenda_ult.webp", "sk_celeste_ult.webp", "sk_cls_archer_1.webp", "sk_cls_archer_2.webp", "sk_cls_archer_m.webp", "sk_cls_assassin_1.webp", "sk_cls_assassin_2.webp", "sk_cls_assassin_m.webp", "sk_cls_mage_1.webp", "sk_cls_mage_2.webp", "sk_cls_mage_m.webp", "sk_cls_support_1.webp", "sk_cls_support_2.webp", "sk_cls_support_m.webp", "sk_cls_tank_1.webp", "sk_cls_tank_2.webp", "sk_cls_tank_m.webp", "sk_cls_warrior_1.webp", "sk_cls_warrior_2.webp", "sk_cls_warrior_m.webp", "sk_coral_ult.webp", "sk_finn_ult.webp", "sk_gambler_m.webp", "sk_gambler_ult.webp", "sk_gason_ult.webp", "sk_giant_m.webp", "sk_giant_ult.webp", "sk_ignis_ult.webp", "sk_ivy_ult.webp", "sk_kira_ult.webp", "sk_knight_m.webp", "sk_knight_ult.webp", "sk_lumina_ult.webp", "sk_luna_ult.webp", "sk_mira_ult.webp", "sk_nameless_m.webp", "sk_nameless_ult.webp", "sk_nyx_ult.webp", "sk_raiden_ult.webp", "sk_raven_ult.webp", "sk_sage_m.webp", "sk_sage_ult.webp", "sk_serena_ult.webp", "sk_shada_ult.webp", "sk_smith_m.webp", "sk_smith_ult.webp", "sk_sol_ult.webp", "sk_titan_ult.webp", "sk_toby_ult.webp", "sk_vil_1.webp", "sk_vil_2.webp", "sk_vil_3.webp", "sk_vil_4.webp", "sk_yami_ult.webp", "ski_buff.webp", "ski_crit.webp", "ski_drain.webp", "ski_fire.webp", "ski_guard.webp", "ski_heal.webp", "ski_heavy.webp", "ski_ice.webp", "ski_multi.webp", "ski_passive.webp", "ski_poison.webp", "ski_revive.webp", "ski_shadow.webp", "ski_shield.webp", "ski_slash.webp", "ski_thunder.webp"]);
+NEW_HEROES.forEach(id=>SKILL_READY.add(`sk_${id}_ult.webp`));
 function skillGen(d){ if (!d) return 'passive'; const st=d.st||{}, tg=d.tags||[];
   if (d.k) return 'passive';
   if (d.kind==='heal'||d.kind==='healAll') return 'heal'; if (d.kind==='revive') return 'revive'; if (d.kind==='shieldAll') return 'shield';
@@ -3181,8 +3211,11 @@ const SKIN_L = {fire:['ชุดราชาเพลิงนรก',0,'legenda
   dark:['ชุดเงาราตรีนิรันดร์',270,'legendary eternal night regalia, starry void cloak, amethyst crown, shadow aura','#c07bff']};
 const SKIN_IDS = Object.keys(ALLCHARS);
 const SKIN_ART = new Set(["coral", "brenda", "gason", "titan", "blaze", "raiden", "mira", "athena", "ivy", "luna", "ignis", "celeste", "nyx", "serena", "toby", "lumina", "ash", "finn", "raven", "artemis", "sol", "yami", "kira", "shada", "nameless", "sage", "giant", "knight", "gambler","smith","leo","marine","elena","panpan","seris","scorp"].flatMap(i=>['n','r','l'].map(t=>`skin_${i}_${t}.webp`))), SKIN_LEGACY = new Set([]);
+NEW_HEROES.forEach(i=>['n','r','l'].forEach(t=>SKIN_ART.add(`skin_${i}_${t}.webp`)));
 const HERO_SKIN = {leo:["ชุดเด็กเลี้ยงสิงห์","ชุดอัศวินเงินแดง","#e8c37a","ชุดราชันย์สุริยสิงห์"],marine:["ชุดชาวประมงเกาะ","ชุดนักดาบชุดคลุมเทา","#7fd4ff","ชุดเทวีมหาสมุทร"],elena:["ชุดนักเรียนเวทเอลฟ์","ชุดนักพยากรณ์ม่วงเงิน","#e6e0ff","ชุดราชินีจันทราเอลฟ์"],panpan:["ชุดเด็กเก็บไผ่","ชุดหมอยาเสื้อคลุมน้ำตาล","#b6e08a","ชุดเซียนแพนด้าภูผา"],seris:["ชุดนักล่าขนนก","ชุดพรานป่าเขียวเข้ม","#ffffff","ชุดเทพธิดาขนนกสวรรค์"],scorp:["ชุดพ่อค้าทะเลทราย","ชุดนักฆ่าผ้าคลุมดำทอง","#e0b060","ชุดราชาแมงป่องทองคำ"],coral:["ชุดนักสำรวจชายหาด","ชุดราชองครักษ์ทะเลลึก","#7fe6ff","ชุดเทวีแนวปะการังลึก"],gason:["ชุดคนงานเหมือง","ชุดเกราะออบซิเดียนรูนฟ้า","#ffb84d","ชุดจักรพรรดิแห่งขุนเขา"],brenda:["ชุดร้านขนมปัง","ชุดราชองครักษ์ดำทอง","#ffcf5a","ชุดเทวีแห่งภูเขาไฟ"],titan:["ชุดเจ้าชายเที่ยวเมือง","ชุดเกราะเหล็กนิล","#9fc2ff","ชุดจักรพรรดิสุริยะนิรันดร์"],blaze:["ชุดนักเลงข้างถนน","ชุดอัศวินมังกรนิลเงิน","#ff6a4d","ชุดราชันมังกรอัคคี"],raiden:["ชุดนักมวยฝึกหัด","ชุดซามูไรใบเมเปิลแดง","#8dff9a","ชุดเทพพยัคฆ์สายฟ้า"],mira:["ชุดพ่อค้าตลาดทะเลทราย","ชุดนักเต้นดาบไพลิน","#ffcf5a","ชุดราชินีโอเอซิสทองคำ"],athena:["ชุดอัศวินฝึกหัด","ชุดวาลคิรีหิมะเหนือ","#bfe6ff","ชุดเทวีสมรภูมิสวรรค์"],ivy:["ชุดคนสวนดอกไม้","ชุดแม่มดกุหลาบดำ","#ff5c8a","ชุดเทวีพงไพรนิรันดร์"],luna:["ชุดนอนหมอนจันทร์","ชุดนักดาราศาสตร์รุ่งอรุณ","#b9a6ff","ชุดเทวีราตรีจันทรา"],ignis:["ชุดนักมายากลเวที","ชุดจอมเวทราชบัณฑิต","#ffcf5a","ชุดจักรพรรดิฟีนิกซ์"],celeste:["ชุดร้านไอศกรีม","ชุดเจ้าหญิงออโรร่าชมพู","#7fffe0","ชุดเทวีพายุหิมะ"],nyx:["ชุดบรรณารักษ์กลางคืน","ชุดนักบวชแสงจันทร์ขาว","#c07bff","ชุดเทพแห่งสุริยุปราคา"],serena:["ชุดพยาบาลสนาม","ชุดนักบวชน้ำพุอรุณ","#6fd8ff","ชุดเทวีทะเลสาบศักดิ์สิทธิ์"],toby:["ชุดนักดนตรีเปิดหมวก","ชุดวาทยกรราชสำนัก","#9dff8a","ชุดเทพแห่งบทเพลงพฤกษา"],lumina:["ชุดเชฟขนมหวาน","ชุดนางฟ้าคริสตัลม่วง","#ffe9a0","ชุดเทวีสุริยะรุ่งโรจน์"],ash:["ชุดนักล่าแคมป์ปิ้ง","ชุดนักล่าหมาป่าดำ","#ffb84d","ชุดราชาหมาป่าอัคคี"],finn:["ชุดนักดูนก","ชุดเรนเจอร์ใบไม้ร่วง","#ffa64d","ชุดเทพแห่งต้นไม้โลก"],raven:["ชุดพนักงานธนาคาร","ชุดนักล่าค่าหัวสีขาว","#b48cff","ชุดจักรพรรดิอีกาดำ"],artemis:["ชุดนักเรียนชมรมดาว","ชุดนักล่าราตรีม่วงเงิน","#c9a0ff","ชุดเทวีทางช้างเผือก"],sol:["ชุดนักวิ่งส่งสาร","ชุดนักฆ่าทะเลทรายแดง","#ffe066","ชุดเทพนักล่ารุ่งอรุณ"],yami:["ชุดคนเก็บชา","ชุดนินจาหิมะแดง","#a87bff","ชุดโชกุนเงาราตรี"],kira:["ชุดเด็กส่งหนังสือพิมพ์","ชุดจิ้งจอกใบไม้ทอง","#5fe0ff","ชุดเทพจิ้งจอกแห่งกระแสน้ำ"],shada:["ชุดช่างทอผ้า","ชุดราตรีใยมุกขาว","#c9a0ff","ชุดจักรพรรดินีใยดารา"],nameless:["ชุดนักเดินทางชาวนา","ชุดโรนินเงาแดง","#e0f0ff","ชุดเทพดาบสวรรค์"],sage:["ชุดครูโรงเรียนหมู่บ้าน","ชุดปราชญ์หอสมุดม่วง","#7fc8ff","ชุดมหาปราชญ์มหาสมุทร"],giant:["ชุดคนตัดไม้","ชุดนักรบหมีขาวแดนน้ำแข็ง","#ffc24d","ชุดราชันหมีขุนเขาทอง"],knight:["ชุดคนเลี้ยงม้า","ชุดอัศวินกุหลาบดำ","#ffd0e8","ชุดอัศวินสวรรค์ชั้นเจ็ด"],gambler:["ชุดพนักงานดีลเลอร์","ชุดนักมายากลไพ่ขาวทอง","#c48cff","ชุดราชาแห่งโชคชะตา"],smith:["ชุดช่างไม้","ชุดช่างกลไอน้ำ","#ffb366","ชุดเทพแห่งเตาหลอม"]};
+Object.assign(HERO_SKIN,{fern:["ชุดซากุระผลิบาน","ชุดราชินีป่าใบไม้แดง","#8fe36a","ชุดเทพีต้นไม้โลก"],morgan:["ชุดลูกเรือกระดูก","ชุดวิญญาณปะการัง","#b77bff","ชุดแม่ทัพเรือผี"],ken:["ชุดโรนินพเนจร","ชุดโชกุนเงา","#ff4d4d","ชุดราชันปีศาจจันทร์เลือด"],rashid:["ชุดนักเดินทางโอเอซิส","ชุดองครักษ์สุลต่านแดง","#ff9f1a","ชุดสุลต่านฟีนิกซ์"],thor:["ชุดนักสำรวจถ้ำ","ชุดนักวิชาการอัญมณี","#c9a3ff","ชุดจอมเวทเพชร"],sylvan:["ชุดหมอสมุนไพร","ชุดปราชญ์เห็ดเรืองแสง","#8fe36a","ชุดเจ้าแห่งต้นไม้โลก"],ember:["ชุดเณรวัด","ชุดพระเทศกาลโคม","#ffb347","ชุดนักบุญเพลิงนิรันดร์"],gaia:["ชุดสาวไร่","ชุดนักพยากรณ์หุบผา","#e0b45a","ชุดเทพีพสุธาดึกดำบรรพ์"],rock:["ชุดคนตัดไม้","ชุดพรานหิมะ","#b0b0b0","ชุดผู้เฝ้ายอดเขาไททัน"],nerea:["ชุดสาวชายหาด","ชุดนักล่าห้วงลึก","#3ac8ff","ชุดจักรพรรดินีมหาสมุทร"],wesp:["ชุดคนสวน","ชุดเกราะด้วงสคารับ","#ffd34d","ชุดจักรพรรดิแตน"],kurenai:["ชุดนักระบำโรงน้ำชา","ชุดนักระบำจิ้งจอกราตรี","#ff6a3a","ชุดนักระบำเทพสุริยะ"]});
 const FORM_NAME = {leo:"ร่างราชสีห์สุริยา",marine:"ร่างเทวีคลื่นคราม",elena:"ร่างราชินีจันทรา",panpan:"ร่างเซียนภูผา",seris:"ร่างเทพปักษาขาว",scorp:"ร่างราชาแมงป่อง",coral:"ราชินีปราการปะการัง",gason:"ผู้พิทักษ์ภูผาตื่นรู้",brenda:"ราชินีโล่ภูเขาไฟ",titan:"ราชันย์เหล็กสุริยะ",blaze:"ร่างมังกรเพลิงคลั่ง",raiden:"ร่างพยัคฆ์อัสนี",mira:"นางพญาเนินทราย",athena:"วาลคิรีรุ่งอรุณสูงสุด",ivy:"ราชินีดอกไม้พิษ",luna:"ร่างจันทราเต็มดวง",ignis:"จอมเวทเพลิงสุริยัน",celeste:"ราชินีน้ำแข็งนิรันดร์",nyx:"นักบวชราตรีสูงสุด",serena:"นักบวชรุ่งอรุณศักดิ์สิทธิ์",toby:"นักดนตรีแห่งสายลม",lumina:"เทพีแห่งแสงตื่นรู้",ash:"ร่างหมาป่าเพลิง",finn:"ผู้พิทักษ์พงไพร",raven:"มือปืนเงาอนันต์",artemis:"ธนูแห่งกลุ่มดาว",sol:"นักฆ่าสุริยะเที่ยงวัน",yami:"นินจาเงาจันทร์ดับ",kira:"จิ้งจอกเก้าหางวารี",shada:"ราชินีแมงมุมสูงสุด",nameless:"จอมดาบไร้นามบรรลุ",sage:"ปราชญ์แห่งสายน้ำ",giant:"ยักษ์หมีผาหิน",knight:"อัศวินพเนจรศักดิ์สิทธิ์",gambler:"แมวดำโชคชะตา",smith:"ช่างตีเหล็กเทพ"};
+Object.assign(FORM_NAME,{fern:"ร่างเทพีพงไพรตื่นรู้",morgan:"ราชาเรือผีอนันต์",ken:"ร่างจันทร์โลหิตเต็มดวง",rashid:"ร่างฟีนิกซ์ทะเลทราย",thor:"ร่างผลึกอเมทิสต์",sylvan:"ร่างราชาแห่งพงไพร",ember:"ร่างวิญญาณเพลิงคู่ใจ",gaia:"ร่างมารดาพสุธาตื่นรู้",rock:"ร่างหมาป่าศิลา",nerea:"ร่างมังกรวารี",wesp:"ร่างราชันแตนทอง",kurenai:"ร่างผีเสื้อเพลิง"});
 
 let SKIN_EQ = {};
 function skinsOf(id){ const i=SKIN_IDS.indexOf(id), el=(ALLCHARS[id]&&ALLCHARS[id].c.el)||'light', n=SKIN_N[i%6], r=SKIN_R[(i+2)%6], l=SKIN_L[el]||SKIN_L.light;
@@ -3325,6 +3358,18 @@ const WORLD_LORE = [
   ['🔮 อนาคต','นอกจากหอคอยไร้สิ้นสุด ยังมีหอคอยอื่นที่หลับใหลอยู่ เช่นหอคอยร้อยชั้นที่มีผู้คุมแต่ละชั้น และลานประลองที่วีรชนจะทดสอบพลังกันเอง'],
 ];
 const CHAR_LORE = {
+  fern:{race:'ดรายแอด (ภูตพรรณไม้)',trait:'ใจดี ขี้อาย แต่ดื้อเงียบ',story:'ภูตพรรณไม้ที่เกิดจากต้นไม้แม่ต้นเดียวกับไอวี่ วันที่หอคอยกัดกินป่า คำสาปของหอคอยทำให้รากของเธอค่อยๆ กลายเป็นหิน เธอจึงต้องคอยปกป้องผู้คน เพราะพลังชีวิตของคนที่เธอปกป้องคือสิ่งเดียวที่ทำให้รากยังมีชีวิต',rel:[['ivy','พี่สาวจากต้นไม้แม่ต้นเดียวกัน'],['finn','พรานที่แวะมารดน้ำให้ทุกเช้า']]},
+  morgan:{race:'โครงกระดูก (ผู้ถูกหอคอยสาป)',trait:'ตลก ใจใหญ่ ชอบเล่ามุกโจรสลัดแป้กๆ',story:'กัปตันโจรสลัดผู้ไม่เคยแพ้ เขาล่องเรือขึ้นหอคอยตามหาเข็มทิศที่ชี้ไปหาทุกสิ่งที่ปรารถนา แต่ทันทีที่หยิบเข็มทิศที่ชั้น 99 คำสาปของหอคอยก็เผาเนื้อหนังเขาและลูกเรือจนเหลือแต่กระดูก เขายอมเป็นโล่ให้ผู้กล้า ด้วยหวังว่าวันหนึ่งจะมีคนทำลายคำสาป และพาลูกเรือของเขากลับบ้านได้',rel:[['nerea','เจ้าหญิงที่ตำนานบอกว่าเขาเคยลักพาตัว ตอนนี้เป็นคนเดียวที่ล้อเขาได้'],['raven','คู่ค้าที่เถียงกันเรื่องส่วนแบ่งทุกครั้ง']]},
+  ken:{race:'มนุษย์',trait:'สงบ พูดน้อย แต่ใจอ่อนกับเด็ก',story:'ซามูไรพเนจรที่ได้ดาบต้องสาปมาจากชั้นลึกของหอคอย ดาบเล่มนี้ดื่มเลือดและอยากฆ่าทุกคนที่ผู้ถือมองเห็น เคนจึงผูกผ้าปิดตาตัวเองไว้ และฝึกฟันด้วยหูกับหัวใจแทน เขากำลังตามหาวิธีปลดคำสาปของดาบก่อนที่มันจะกลืนกินตัวเขา',rel:[['yami','ศิษย์พี่จากสำนักดาบเดียวกันก่อนจะแยกทาง'],['nameless','จอมดาบที่เขาเดินตามรอย']]},
+  rashid:{race:'มนุษย์ (เผ่าทะเลทราย)',trait:'มั่นใจ เป็นผู้นำ ใจร้อนนิดหน่อย',story:'ขุนพลองครักษ์ของสุลต่านแห่งโอเอซิส ในคืนที่พายุทรายจากหอคอยกลืนเมือง เขาได้รับไฟฟีนิกซ์จากแท่นบูชาเพื่อปกป้องประชาชน แต่ไฟนั้นคือคำสาป ถ้าเขาหยุดสู้เมื่อไหร่ ไฟจะเผาตัวเขาเอง',rel:[['mira','นักระบำจากโอเอซิสเดียวกัน คู่หมั้นที่หนีงานแต่ง'],['scorp','อดีตศัตรูที่ต้องร่วมมือกันตอนนี้']]},
+  thor:{race:'มนุษย์',trait:'ร่าเริง ช่างสงสัย พูดไม่หยุด',story:'เด็กหนุ่มลูกคนงานเหมืองที่ติดอยู่ในเหมืองถล่มตอนหอคอยผุดขึ้น เขารอดมาได้ แต่คำสาปทำให้ผลึกอเมทิสต์งอกในเส้นเลือด เขาจึงคุยกับหินได้ และใช้พลังนี้สร้างเวทผลึก ความฝันของเขาคือหาวิธีเอาผลึกออกก่อนตัวเองจะกลายเป็นหิน',rel:[['gason','ลุงคนงานเหมืองที่ขุดช่วยเขาออกมา'],['smith','ช่างตีเหล็กที่ชอบขอผลึกไปหลอมอาวุธ']]},
+  sylvan:{race:'เอลฟ์',trait:'อ่อนโยน สุขุม ชอบปลูกต้นไม้',story:'จอมเวทผู้เฝ้าต้นไม้โลก เมื่อหอคอยดูดพลังจากต้นไม้โลกจนเหี่ยวเฉา เขาเก็บเมล็ดสุดท้ายไว้ในขวดแก้ว คำสาปของหอคอยทำให้ทุกครั้งที่เขาใช้เวท ตัวเขาจะแก่ลง แต่เขายังสู้ต่อ เพื่อหาดินที่ดีพอจะปลูกต้นไม้โลกต้นใหม่',rel:[['elena','ศิษย์ร่วมสำนักเวทเอลฟ์'],['fern','ภูตที่เขาสัญญาว่าจะปลูกป่าคืนให้']]},
+  ember:{race:'มนุษย์',trait:'อบอุ่น ใจเย็น ชอบทำอาหาร',story:'นักบวชหนุ่มแห่งวิหารเพลิงนิรันดร์ ผู้ถือตะเกียงที่มีไฟศักดิ์สิทธิ์ดวงสุดท้าย เงาของหอคอยต้องการดับไฟนี้ และสาปให้ทุกคืนเงาจะมาตามล่าเขา เอมเบอร์เลยเดินทางไม่หยุด และใช้ไฟในตะเกียงอุ่นใจเพื่อนร่วมทีม',rel:[['serena','นักบวชรุ่นพี่ที่สอนวิชารักษา'],['ignis','เพื่อนสมัยเด็กที่ชอบมาขอยืมไฟ']]},
+  gaia:{race:'เทพธิดา (เทพแห่งผืนดิน)',trait:'ใจดี เป็นแม่ของทุกคน ดุเวลาโกรธ',story:'เทพธิดาแห่งผืนดิน วันที่หอคอยผุดขึ้น ยอดของมันแทงทะลุผืนดินผ่านหัวใจของเธอ พลังของเธออ่อนลงมาก แต่เธอยังส่งรากพลังเข้าไปในกำแพงเมือง ให้กำแพงยืนหยัดได้ทุกคืน',rel:[['lumina','เทพธิดาน้องสาวที่เธอห่วงที่สุด'],['panpan','หมอสมุนไพรที่แอบเข้ามาเก็บสมุนไพรในสวนของเธอ']]},
+  rock:{race:'มนุษย์ (เผ่าภูเขา)',trait:'ตรงไปตรงมา ใจสู้ รักสัตว์',story:'พรานหนุ่มจากหมู่บ้านบนภูเขา หมาป่าคู่ใจของเขาถูกคำสาปของหอคอยเปลี่ยนเป็นหิน เขาเชื่อว่าถ้าไต่หอคอยไปถึงยอดได้ คำสาปจะหายไป ระหว่างนี้วิญญาณหมาป่าศิลายังคงเดินเคียงข้างเขาเสมอ',rel:[['ash','ครึ่งหมาป่าที่เขาเคยไล่ล่า ก่อนจะกลายเป็นเพื่อน'],['finn','คู่แข่งยิงไกล หน้าไม้กับธนู']]},
+  nerea:{race:'เงือก (เจ้าหญิงแห่งท้องทะเล)',trait:'ซน ร่าเริง ชอบร้องเพลง',story:'เจ้าหญิงเงือกแห่งอาณาจักรใต้ทะเลที่หอคอยดูดน้ำจนแห้ง คำสาปของหอคอยขโมยเสียงเพลงของเธอไป เธอจะร้องเพลงได้อีกครั้งก็ต่อเมื่อทะเลกลับคืนมา เธอจึงยิงธนูวารีแทนเสียงเพลง',rel:[['coral','ข้ารับใช้วัยเด็กที่ตอนนี้เป็นเพื่อนสนิท'],['morgan','โจรสลัดโครงกระดูกที่เธอชอบแกล้ง']]},
+  wesp:{race:'ครึ่งแตน',trait:'ปากร้าย ใจดี ขี้เหงา',story:'นักฆ่าครึ่งแตนที่ทรยศรังของตัวเอง เมื่อราชินีแตนถูกหอคอยควบคุม เขาหนีมาเตือนเมืองสุดท้ายได้ทัน คำสาปทำให้พิษในเหล็กในของเขาย้อนกลับมาทำร้ายตัวเองด้วย เขาเลยต้องสู้ให้จบเร็วที่สุดทุกครั้ง',rel:[['shada','ราชินีแมงมุมที่ชอบขู่ว่าจะกินเขา (ล้อเล่น)'],['kira','คู่หูแกล้งคนทั้งเมือง']]},
+  kurenai:{race:'มนุษย์',trait:'สง่า ยิ้มเก่ง แต่ซ่อนความเศร้า',story:'นักระบำพัดไฟจากโรงละครทางตะวันออกที่ถูกไฟจากหอคอยเผา วิญญาณเพลิงจากหอคอยติดตามเธอมาเป็นคำสาป ถ้าเธอหยุดเต้น ไฟจะลุกลามไปทั่ว เธอจึงเต้นระบำทุกคืนเพื่อปลอบวิญญาณเพลิงให้สงบ',rel:[['kira','ศิษย์ร่วมสำนักที่สอนระบำจิ้งจอกให้'],['rashid','คู่ระบำเพลิงที่ชอบแข่งกันว่าใครร้อนกว่า']]},
   leo:{race:'ครึ่งสิงโต',trait:'ร่าเริง ใจกว้าง ชอบปกป้องคนตัวเล็ก',story:'ลูกชายหัวหน้าเผ่าสิงห์ทองที่สละบัลลังก์มายืนแนวหน้าให้เมืองสุดท้าย เชื่อว่าราชาที่แท้จริงต้องยืนหน้าทุกคนเสมอ',rel:[['titan','ไอดอลที่อยากเป็นให้ได้'],['panpan','เพื่อนซี้ที่คอยทำแผลให้หลังสู้']]},
   marine:{race:'มนุษย์เกาะ',trait:'ใจเย็น สุภาพ แต่ไม่ยอมแพ้ใคร',story:'นักดาบหญิงจากหมู่เกาะที่จมหายเพราะหอคอย ฝึกวิชาดาบที่ไหลลื่นดั่งคลื่น สาบานว่าจะทวงทะเลของบ้านเกิดคืน',rel:[['coral','คนจากทะเลเดียวกัน'],['raiden','คู่ซ้อมดาบที่เถียงกันทุกวัน']]},
   elena:{race:'เอลฟ์',trait:'อ่อนโยน ช่างฝัน ชอบดูดาว',story:'เอลฟ์สาวผู้เฝ้าหอดูดาวแห่งป่าจันทร์ อ่านดวงดาวแล้วเห็นว่าผู้กล้าจะมาจากเมืองสุดท้าย จึงออกเดินทางมาช่วย',rel:[['luna','สองเวทแห่งจันทร์ ต่างขั้วแต่สนิทกัน'],['seris','เพื่อนร่วมทางจากแดนเหนือ']]},
@@ -3380,6 +3425,7 @@ const RELIC_DEF = {
   nyx:['จี้ปีกค้างคาว','🦇'], lumina:['โหลขนมดาวน้อย','⭐'], finn:['ขนนกคู่ใจ','🍃'], raven:['สร้อยกระสุนเงิน','🖤'], ash:['สร้อยเขี้ยวหมาป่า','🐺'],
   artemis:['ลูกศรแสงดาว','🏹'], yami:['คัมภีร์นินจา','📜'], kira:['หน้ากากจิ้งจอก','🦊'], shada:['เข็มกลัดใยแมงมุม','🕸️'], sol:['เหรียญตราสุริยะ','☀️'],
   nameless:['หมวกฟางเก่า','👒'], sage:['แว่นเลนส์เดียว','🧐'], giant:['ตุ๊กตาหมีปะผ้า','🧸'], knight:['เหรียญอัศวินที่ปะติด','🎖️'], gambler:['ลูกเต๋าทองคำ','🎲'], smith:['ค้อนจิ๋วลุงบรอนซ์','🔨']};
+Object.assign(RELIC_DEF,{fern:['ลูกโอ๊กใบไม้เรืองแสง','🌰'],morgan:['เข็มทิศทองต้องสาป','🧭'],ken:['กระบังดาบจันทร์แตก','🌑'],rashid:['เครื่องรางด้วงทองทับทิม','🪲'],thor:['ลูกแก้วจีโอดอเมทิสต์','🔮'],sylvan:['เมล็ดต้นไม้โลก','🌱'],ember:['โคมไฟศักดิ์สิทธิ์จิ๋ว','🏮'],gaia:['หินหัวใจพสุธา','💚'],rock:['เขี้ยวหมาป่าศิลา','🦷'],nerea:['ไข่มุกในเปลือกหอย','🦪'],wesp:['อำพันขังแตน','🍯'],kurenai:['ปิ่นปักผมทับทิมเพลิง','💮']});
 const RELIC_IDS = Object.keys(RELIC_DEF);
 const RT = [{n:'ธรรมดา',c:'#9aa0a6'},{n:'ดี',c:'#4caf50'},{n:'หายาก',c:'#3d8bfd'},{n:'มหากาพย์',c:'#a259ff'},{n:'ตำนาน',c:'#ff9f1a'},{n:'เทพ',c:'#ff4d6d'}];
 const RT_SCALE = [0.4,0.55,0.7,0.85,1,1.25], RT_MAIN = [5,7,9,12,16,22], RT_LINES = [0,0,1,1,2,3], RELIC_MAX = 20, RELIC_UNLOCK = [4,8,12,16];
@@ -3541,6 +3587,7 @@ function dustBuy(m, what){ if (what==='ticket'&&m.dust>=20){ m.dust-=20; m.ticke
 function bannerSlot(){ const t=new Date(), h=(t.getTime()-t.getTimezoneOffset()*60000)/3600000; return Math.floor((h-5)/4); }
 function bannerEnds(){ const t=new Date(), h=(t.getTime()-t.getTimezoneOffset()*60000)/3600000; return Math.round(((bannerSlot()+1)*4+5-h)*60); }  // นาทีที่เหลือ
 function bannerOf(slot){ const r=seedRng('banner-'+slot), ids=Object.keys(ALLCHARS), sh=a=>a.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  if (Date.now()>=NEW_HERO_TS && Date.now()<NEW_HERO_TS+14*864e5){ const nw=NEW_HEROES.filter(id=>ALLCHARS[id]); return {n:sh(nw.filter(id=>ALLCHARS[id].tier==='n')).slice(0,4), sp:sh(nw.filter(id=>ALLCHARS[id].tier==='sp'))[0], fresh:true}; }   /* ตู้เปิดตัววีรชนใหม่ 14 วัน */
   return {n:sh(ids.filter(id=>ALLCHARS[id].tier==='n')).slice(0,4), sp:sh(ids.filter(id=>ALLCHARS[id].tier!=='n'))[0]}; }
 const RATE_UP = 50;   // % ที่ได้ตัวเด่นเมื่อออกระดับนั้น
 function gachaPull(m, banner){
@@ -3654,7 +3701,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.77</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.78</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -3915,7 +3962,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.77'; let updSkip='', updT=0;
+  const GAME_VER='v3.78'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4004,7 +4051,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.77<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.78<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4460,8 +4507,10 @@ if (typeof document !== 'undefined') (function(){
     seris:['rain','#ffffff','#ffe7a8'],ash:['meteor','#ff6a3a','#ffd34d'],finn:['wave','#8fe36a','#ffffff'],raven:['burst','#b77bff','#ff4d6d'],artemis:['rain','#8fb8ff','#ffffff'],
     scorp:['storm','#e0b45a','#b6ff6a'],sol:['moon','#ffd34d','#ff7a1a'],yami:['blades','#9b6bff','#e0d0ff'],kira:['blades','#3ac8ff','#ffffff'],shada:['storm','#b77bff','#ff4d9a'],
     nameless:['blades','#ffffff','#ffd34d'],sage:['pillar','#6fd3ff','#ffffff'],giant:['burst','#e0b45a','#ffffff'],knight:['pillar','#ffd34d','#ffffff'],gambler:['burst','#ffd34d','#ff4d9a'],smith:['burst','#ff8a3a','#ffe08a']};
+  Object.assign(ULT_STYLE,{fern:['dome','#8fe36a','#e8ffd0'],morgan:['dome','#9b6bff','#e0d0ff'],ken:['moon','#ff3a3a','#ffd0d0'],rashid:['blades','#ff8a1a','#ffd34d'],thor:['meteor','#b77bff','#efe6ff'],sylvan:['storm','#8fe36a','#ffffff'],ember:['dome','#ffb347','#fff3b0'],gaia:['dome','#e0b45a','#d8ffb0'],rock:['burst','#b0b0b0','#8fe36a'],nerea:['wave','#3ac8ff','#e8fdff'],wesp:['storm','#ffd34d','#b6ff6a'],kurenai:['blades','#ff4d1a','#ffd34d']});
   const ULT_EL = {fire:['meteor','#ff5a1f','#ffd34d'],water:['wave','#3ac8ff','#e8fdff'],wood:['storm','#8fe36a','#ffffff'],earth:['burst','#e0b45a','#ffffff'],light:['pillar','#fff3b0','#ffffff'],dark:['moon','#b77bff','#efe6ff']};
   const ULT_MALE = new Set(['leo','gason','titan','blaze','raiden','ignis','panpan','toby','ash','finn','raven','scorp','sol','yami','nameless','sage','giant','knight','gambler','smith','villager']);
+  ['morgan','ken','rashid','thor','sylvan','ember','rock','wesp'].forEach(id=>ULT_MALE.add(id));
   function ultStyle(id, el, kind){ const s=ULT_STYLE[id]; if (s) return s; if (kind && /heal|shield|revive|teamDR|undying|buff/.test(kind)) return ['dome','#7dff9a','#ffffff']; return ULT_EL[el]||ULT_EL.light; }
   function ultFX(layer, id, el, kind, tx, ty, hx, hy, name){ if (!layer) return; const [st,c1,c2]=ultStyle(id,el,kind), W=layer.clientWidth, H=layer.clientHeight;
     const f=document.createElement('div'); f.className='ufx u-'+st; f.style.setProperty('--c1',c1); f.style.setProperty('--c2',c2);
@@ -4710,6 +4759,7 @@ if (typeof document !== 'undefined') (function(){
   let relSel = null, rlRes = null;
   const UIC={rc:'<img class="cic" src="art/ui_crystal.webp" alt="">',ro:'<img class="cic" src="art/ui_oracle.webp" alt="">',box:'<img class="cic" src="art/ui_relicbox.webp" alt="">',tix:'<img class="cic" src="art/ui_relictix.webp" alt="">'};
   const RELIC_READY = new Set(['relic_villager.webp', 'relic_gason.webp', 'relic_brenda.webp', 'relic_titan.webp', 'relic_coral.webp', 'relic_raiden.webp', 'relic_mira.webp', 'relic_athena.webp', 'relic_blaze.webp', 'relic_luna.webp', 'relic_ignis.webp', 'relic_celeste.webp', 'relic_ivy.webp', 'relic_serena.webp', 'relic_toby.webp', 'relic_nyx.webp', 'relic_lumina.webp', 'relic_finn.webp', 'relic_raven.webp', 'relic_ash.webp', 'relic_artemis.webp', 'relic_yami.webp', 'relic_kira.webp', 'relic_shada.webp', 'relic_sol.webp', 'relic_nameless.webp', 'relic_sage.webp', 'relic_giant.webp', 'relic_knight.webp', 'relic_gambler.webp', 'relic_smith.webp','relic_leo.webp','relic_marine.webp','relic_elena.webp','relic_panpan.webp','relic_seris.webp','relic_scorp.webp']);
+  NEW_HEROES.forEach(id=>RELIC_READY.add(`relic_${id}.webp`));
   const relicIco = (r, big) => { const c=RT[r.t].c, f=`relic_${r.id}.webp`;
     return `<span class="rico t${r.t} ${big?'big':''}" style="--rc:${c}">${RELIC_READY.has(f)?`<img src="art/${f}" alt="">`:`<i>${RELIC_DEF[r.id][1]}</i>`}${r.lv?`<b>+${r.lv}</b>`:''}</span>`; };
   const rstat = (k,v) => `${RSTAT[k][0]} +${v}${RSTAT[k][1]}`;
