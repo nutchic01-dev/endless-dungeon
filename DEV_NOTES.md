@@ -206,3 +206,6 @@
 ## v3.87
 - เสียงพากย์ตอนเลือกตัว (VO_PICK + art/vo/pick_<id>.mp3) ของวีรชนใหม่ 12 ตัว · ElevenLabs v4 192 CU · เสียง: fern Lily, morgan Roger, ken Callum, rashid Liam, thor Charlie, sylvan George, ember Will, gaia Matilda, rock Harry, nerea Jessica, wesp Chris, kurenai Sarah
 - ไฟล์ที่ตัวถอดเสียงสงสัยว่าเพี้ยน (ยังไม่ทำใหม่ รอเจ้าของเกมฟัง): ken (ฟัน→ฝัน), thor (หิน→เห็น), rock (ข้า/คู่หู), nerea (ข้า→ค่า), kurenai (ถอดไม่ออก)
+
+## v3.88
+- เสียงร็อค: ตัดช่องว่างระหว่าง "สิ-ลา" ด้วย ffmpeg (ไม่เสีย CU) ไฟล์ใหม่ pick_rock2.mp3 (voPick ใช้ชื่อนี้สำหรับ rock)
