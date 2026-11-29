@@ -532,7 +532,10 @@ img.uiico{height:1.4em;width:auto;vertical-align:middle}
 .uprow{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.04);border-radius:10px;padding:5px 8px;margin-top:5px}.uprow .ut{flex:1}.uprow small{color:var(--gold)}
 .mini.off{opacity:.45}
 
+.aslot{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;margin:4px 0 6px;border-radius:14px;font:inherit;color:#fff;cursor:pointer;text-align:left;background:rgba(255,255,255,.06);border:2px solid rgba(255,214,140,.45)}.aslot.empty{border-style:dashed;background:rgba(255,211,77,.08);animation:aspul 1.8s ease-in-out infinite}.aslot.open{border-color:#ffd34d}@keyframes aspul{50%{box-shadow:0 0 12px rgba(255,211,77,.45)}}
+.asplus{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;line-height:1;color:#3a2600;background:linear-gradient(180deg,#ffe58a,#f1b22c);box-shadow:0 3px 0 #9a5a0a}.asart{flex:none;width:52px;height:52px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.asart img{height:56px;width:auto}.asin b{display:block;font-size:14px}.asin small{display:block;font-size:11.5px;opacity:.75}
 .iside{position:absolute !important;top:200px;display:flex;flex-direction:column;gap:7px;z-index:2}.iside.l{left:8px}.iside.r{right:8px}
+@media (max-height:740px){.iside{top:170px;gap:4px}.iside .sbtn{zoom:.86}}@media (max-height:640px){.iside{top:150px;gap:3px}.iside .sbtn{zoom:.72}}@media (max-height:590px){.iside{top:132px;gap:2px}.iside .sbtn{zoom:.62}}
 .rdot{position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#e01e1e 60%);border:2px solid #fff;box-shadow:0 0 6px rgba(255,40,40,.8);z-index:3;animation:rdp 1.6s ease-in-out infinite}@keyframes rdp{50%{transform:scale(1.18)}}
 .sbtn{position:relative}.hubnav.nv button .rdot{top:-3px;right:2px}.hubnav.nv button.home .rdot{display:none}
 .sbtn span{text-align:center}.sbtn i img.cic,.sbtn i .cic{height:28px;width:auto}
@@ -1291,7 +1294,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.76</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.77</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1460,7 +1463,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.76 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.77 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -3651,7 +3654,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.76</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.77</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -3912,7 +3915,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.76'; let updSkip='', updT=0;
+  const GAME_VER='v3.77'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4001,7 +4004,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.76<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.77<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4540,10 +4543,13 @@ if (typeof document !== 'undefined') (function(){
         <div class="cslab">อัพเกรดทหารด้วยทอง</div>${altUps(m,c)}
         <button class="mini" data-act="eqopen" data-c="${c}" style="margin-top:6px">⚒️ อุปกรณ์ทหาร (อาวุธ/ชุด)</button></div>
       <button class="choice wide" data-act="hpclose" style="margin-top:8px"><span>ปิด</span></button></div></div>`; }
+  let altPk=-1;
   function altarPop(m){ const d=m.idle, c=altSel, on=d.best>=IDLE_UNLOCK[c], a=d.alt[c], cfg=idleCfgOf(m)[c]||idleCfgFrom(d.alt,[c],()=>1,()=>0,c2=>eqMul(m.eq,c2))[c], mul=d.hero[c]?idleHeroMul(m,c):0, gold=d.gold;
     const tabs=IDLE_CLS.map(k=>{ const ok=d.best>=IDLE_UNLOCK[k]; return `<button class="atab ${k===c?'on':''} ${ok?'':'lock'}" data-act="altsel" data-k="${k}">${clsArt(k)}${ok?'':'<i>🔒</i>'}</button>`; }).join('');
     const unl=IDLE_UNLOCK[c], unlTxt=`ผ่านด่าน ${Math.floor(unl/10)+(unl%10?1:0)}-${unl%10||10} เพื่อปลดล็อก`;
     const mine=Object.entries(ALLCHARS).filter(([id,x])=>heroIdleCls(id)===c&&m.chars[id]), s2=slot2On(m,c);
+    const slotCard=sl=>{ const id=(sl?d.hero2:d.hero)[c], x=id&&ALLCHARS[id], open=altPk===sl||!id;
+      return `<button class="aslot ${id?'has':'empty'} ${open?'open':''}" data-act="altpk" data-s="${sl}">${x?`<span class="asart">${charArt(x.c,m.chars[id]&&m.chars[id].form)}</span><span class="asin"><b>${x.c.name}</b><small>${'★'.repeat((m.chars[id]&&m.chars[id].star)||1)} · แตะเพื่อเปลี่ยน</small></span>`:`<span class="asplus">+</span><span class="asin"><b>${sl?'เพิ่มผู้ช่วย':'เพิ่มวีรชนประจำแท่น'}</b><small>แตะแล้วเลือกจากรายชื่อด้านล่าง</small></span>`}</button>`; };
     const pick=sl=>mine.length?mine.map(([id,x])=>{ const cur=(sl?d.hero2:d.hero)[c]===id, other=(sl?d.hero:d.hero2)[c]===id;
       return `<button class="hpick ${cur?'on':''} ${other?'used':''}" data-act="althero" data-k="${id}" data-s="${sl}">${charArt(x.c,m.chars[id].form)}<small>${'★'.repeat(m.chars[id].star||1)}</small></button>`; }).join(''):`<div class="csd">ยังไม่มีวีรชนสายนี้ ไปอัญเชิญได้ที่แท่นอัญเชิญ</div>`;
     const ups=Object.entries(IDLE_UP).map(([k,u])=>{ const l=a[k], mx=l>=u.max, cost=u.cost(l), now=u.val(l), nx=u.val(l+1);
@@ -4554,8 +4560,8 @@ if (typeof document !== 'undefined') (function(){
       <div class="atabs">${tabs}</div>
       <div class="ahead"><div class="aimg">${clsArt(c)}</div><div><b>${IDLE_NAME[c]}</b>
         ${on?`<div class="csd">HP ${fmtN(cfg.hp)} · ATK ${fmtN(cfg.atk)} · เรียกทุก ${cfg.iv} วิ · สูงสุด ${cfg.cnt} ตัว</div><div class="csd">พลังจากวีรชนประจำแท่น x${mul.toFixed(2)}</div>`:`<div class="csd">🔒 ${unlTxt}</div>`}</div></div>
-      ${on?`<div class="cslab">ช่อง 1 · วีรชนประจำแท่น (ตัวคูณเต็ม + อัลติ)</div><div class="hslot">${pick(0)}</div>
-      <div class="cslab">ช่อง 2 · ผู้ช่วยประจำแท่น (ตัวคูณ 60% + อัลติ)</div>${s2?`<div class="hslot">${pick(1)}</div>`:`<div class="csd">🔒 อัพพลังโจมตี + พลังชีวิตของแท่นนี้รวมกันถึง Lv.${SLOT2_NEED} (ตอนนี้ ${(a.atk||0)+(a.hp||0)})</div>`}
+      ${on?`<div class="cslab">ช่อง 1 · วีรชนประจำแท่น (ตัวคูณเต็ม + อัลติ)</div>${slotCard(0)}${altPk===0||!d.hero[c]?`<div class="hslot">${pick(0)}</div>`:''}
+      <div class="cslab">ช่อง 2 · ผู้ช่วยประจำแท่น (ตัวคูณ 60% + อัลติ)</div>${s2?`${slotCard(1)}${altPk===1||!d.hero2[c]?`<div class="hslot">${pick(1)}</div>`:''}`:`<div class="csd">🔒 อัพพลังโจมตี + พลังชีวิตของแท่นนี้รวมกันถึง Lv.${SLOT2_NEED} (ตอนนี้ ${(a.atk||0)+(a.hp||0)})</div>`}
       <div class="cslab">อัพเกรดด้วยทอง</div>${ups}
       <button class="mini" data-act="eqopen" style="margin-top:6px">⚒️ อุปกรณ์นักรบ (อาวุธ/ชุด)</button>`:''}
       <button class="choice wide" data-act="altclose"><span>ปิด</span></button></div></div>`; }
@@ -4565,7 +4571,8 @@ if (typeof document !== 'undefined') (function(){
     if (act==='hpswap'){ heroPop=null; altSel=b.dataset.k; hub='troop'; trTab='alt'; render(); return true; }
     if (act==='imission'){ const m0=loadMeta(); idleBanner={t:2.6,txt:'🎯 ภารกิจวันนี้',sub:`ลงหอคอยครบ 3 รอบ ได้ตั๋ว 2 ใบ (${m0.daily.mission?'สำเร็จแล้ว':m0.daily.runs+'/3'})`}; return true; }
     if (act==='altclose'){ altPop=false; render(); return true; }
-    if (act==='altsel'){ altSel=b.dataset.k; render(); return true; }
+    if (act==='altsel'){ altSel=b.dataset.k; altPk=-1; render(); return true; }
+    if (act==='altpk'){ const sl=+b.dataset.s; altPk=altPk===sl?-1:sl; render(); return true; }
     idleFlush(); const m=loadMeta(), d=m.idle;
     if (act==='altup'){ if (b.dataset.c) altSel=b.dataset.c; const k=b.dataset.k, u=IDLE_UP[k], l=d.alt[altSel][k], cost=u.cost(l); if (l>=u.max||d.gold<cost) return true;
       d.gold-=cost; d.alt[altSel][k]++; storeMeta(m); idleCfgT=0; render(); return true; }
