@@ -1314,7 +1314,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.89</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.90</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1367,7 +1367,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 <script>
 'use strict';
 
-/* ---------- ⏰ เวลาที่เชื่อถือได้: ยึดเวลาเซิร์ฟเวอร์ + performance.now กันเลื่อนนาฬิกา/เปลี่ยนโซนเวลา (v3.89) ---------- */
+/* ---------- ⏰ เวลาที่เชื่อถือได้: ยึดเวลาเซิร์ฟเวอร์ + performance.now กันเลื่อนนาฬิกา/เปลี่ยนโซนเวลา (v3.90) ---------- */
 const CLK=(function(){
   const dn=Date.now.bind(Date), pn=()=>performance.now(), TOL=15*60000, K='dq_clk_off', KR='dq_clk_rl';
   const web=typeof location!=='undefined' && /^https?:$/.test(location.protocol) && typeof fetch==='function';
@@ -1447,7 +1447,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.89 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.90 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1527,7 +1527,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.89 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.90 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -1873,7 +1873,7 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, mOut, vdk, revIn, mus
     else if (D==='march'){ if (s===0||s===4) DR.kick(t,0.8); if (s===2||s===6) DR.snare(t,0.6); if (fill) DR.snare(t,0.5+0.1*(s-4)); }
     else if (D==='drive'){ if (s%2===0) DR.kick(t); if (s===2||s===6) DR.snare(t); DR.hat(t,s%2?0.9:0.5,s%2?0.3:-0.3); if (s%4===1) DR.ohat(t,0.6); if (fill) DR.snare(t,0.6); }
     else if (D==='boss'){ if (s%2===0||s===3||s===7) DR.kick(t,s%2?0.7:1); if (s===2||s===6){ DR.snare(t); DR.clap(t,0.6); } DR.hat(t,0.8,s%2?0.35:-0.35); if (fill){ DR.tom(t,52-(s-4)*3,0.9); } } }
-  /* ระดับความดังต่อเพลง (v3.89): เพลงเดิน/เมืองดังขึ้น เพลงสู้/บอสเบาลง ให้ต่างกันราว 2 เท่าแทน 3.5 เท่า */
+  /* ระดับความดังต่อเพลง (v3.90): เพลงเดิน/เมืองดังขึ้น เพลงสู้/บอสเบาลง ให้ต่างกันราว 2 เท่าแทน 3.5 เท่า */
   const LEVZ={lava:0.5,desert:0.85,castle:0.8,abyss:0.85}, pos={};
   const LEV=k=>{ const [kind,z]=String(k||'').split(':'); return kind==='boss'?0.7:(kind==='battle'||kind==='arena'||kind==='dragon')?0.72:kind==='adv'?(LEVZ[z]||1.35):kind==='gacha'?2:1.4; };
   /* เปลี่ยนเพลง: เฟดเพลงเก่าออก เฟดเพลงใหม่เข้า และเล่นต่อจากห้องที่ค้างไว้ของเพลงนั้น (ไม่เริ่มใหม่ทุกครั้ง) */
@@ -1927,7 +1927,7 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, mOut, vdk, revIn, mus
     open:(t,d)=>{ tone(523,t,0.08,'triangle',0.07,d); tone(784,t+0.06,0.14,'triangle',0.07,d); },
   };
   function DRX(t,d){ noise(t,1.3,0.12,d,7000,0.4,3000,'highpass'); noise(t,1.5,0.06,rv(),6000,0.5); }
-  /* ความดังต่อเอฟเฟกต์ (v3.89): เสียงรางวัล/ฮีล/คอมโบ เดิมเบากว่าเสียงตีมาก จึงดันขึ้น · SFXDIP = หรี่เพลง [วินาที, ระดับ] ตอนเสียงสำคัญ */
+  /* ความดังต่อเอฟเฟกต์ (v3.90): เสียงรางวัล/ฮีล/คอมโบ เดิมเบากว่าเสียงตีมาก จึงดันขึ้น · SFXDIP = หรี่เพลง [วินาที, ระดับ] ตอนเสียงสำคัญ */
   const SFXV={legend:1.9,win:1.7,levelup:2.6,combo:4,heal:2.5,revive:2.8,reveal:2.6,magic:2.2,upgrade:2.8,lose:3,coin:3,kill:1.5,dodge:2.5,charge:2,open:2,start:2,error:2.5,click:1.5,pull:1.3,ult:1.5};
   const SFXDIP={legend:[1.4,0.4],win:[1.4,0.4],lose:[1.1,0.4],levelup:[0.8,0.5],reveal:[0.7,0.55],revive:[1,0.55]};
   function dip(sec,depth){ if (!ctx||!vdk||vdOn) return; const t=ctx.currentTime; try{ vdk.gain.cancelScheduledValues(t); vdk.gain.setTargetAtTime(depth,t,0.04); vdk.gain.setTargetAtTime(1,t+sec,0.2); }catch(e){} }
@@ -3779,7 +3779,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.89</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.90</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -4040,7 +4040,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.89'; let updSkip='', updT=0;
+  const GAME_VER='v3.90'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4130,7 +4130,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.89<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.90<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4343,6 +4343,12 @@ if (typeof document !== 'undefined') (function(){
   const idleRate = m => idleGold(Math.max(0,m.idle.best-1))*5*spCityMul(m), CHEST_MIN = 10, CHEST_MAX = 12*60;
   const chestMins = m => Math.min(CHEST_MAX, Math.floor((Date.now()-m.idle.chestT)/60000));
   const hm = mins => `${Math.floor(mins/60)}ชม. ${mins%60}น.`;
+  /* เศษวีรชนในหีบออฟไลน์: ต่อชั่วโมง 0.5 + 0.15×ด่าน (ด่าน = st) สูงสุด 2.5/ชม. → หีบเต็ม 12 ชม. ได้ 7 (ด่าน 1) · 15 (ด่าน 5) · 24 (ด่าน 10) · 30 (ด่าน 14+) */
+  const chestShRate = m => Math.min(2.5, 0.5 + 0.15*(Math.floor(Math.max(0,m.idle.best||0)/10)+1));
+  const chestShards = m => Object.keys(m.chars||{}).some(id=>ALLCHARS[id]) ? Math.floor(Math.min(CHEST_MAX,(Date.now()-m.idle.chestT)/60000)/60*chestShRate(m)) : 0;
+  function chestShardGive(m,n){ let own=Object.keys(m.chars||{}).filter(id=>ALLCHARS[id]); const need=own.filter(id=>shardLeft(m,id)>(m.shards&&m.shards[id]||0)); if (need.length) own=need; m.shards=m.shards||{};   /* ให้ตัวที่ยังต้องใช้เศษก่อน */ const got={}; let left=n;
+    while (left>0 && own.length){ const id=own[Math.floor(Math.random()*own.length)], k=Math.min(left,1+Math.floor(Math.random()*5)); m.shards[id]=(m.shards[id]||0)+k; got[id]=(got[id]||0)+k; left-=k; }
+    return Object.entries(got).sort((a,b)=>b[1]-a[1]); }
   const idleChest = m => Math.floor(Math.min(CHEST_MAX, (Date.now()-m.idle.chestT)/60000)*idleRate(m));
   const stageTxt = (st,sub) => `${st}-${sub}`;
   let idleGemBuf=0;
@@ -4718,7 +4724,7 @@ if (typeof document !== 'undefined') (function(){
     if (act==='altup'){ if (b.dataset.c) altSel=b.dataset.c; const k=b.dataset.k, u=IDLE_UP[k], l=d.alt[altSel][k], cost=u.cost(l); if (l>=u.max||d.gold<cost) return true;
       d.gold-=cost; d.alt[altSel][k]++; storeMeta(m); idleCfgT=0; render(); return true; }
     if (act==='althero'){ if (b.dataset.c) altSel=b.dataset.c; const id=b.dataset.k, sl=+b.dataset.s, A=sl?d.hero2:d.hero, O=sl?d.hero:d.hero2; if (id===ROOKIE&&sl) return true; if (id!==ROOKIE&&O[altSel]===id) O[altSel]=null; A[altSel]=A[altSel]===id?null:id; storeMeta(m); idleCfgT=0; render(); return true; }
-    if (act==='ichest'){ const g=idleChest(m); if (chestMins(m)<CHEST_MIN){ idleBanner={t:2,txt:`🎁 สะสมอีก ${CHEST_MIN-chestMins(m)} นาทีจึงเปิดได้`,sub:`หีบเต็มที่ 12 ชม. · ตอนนี้ ${hm(chestMins(m))}`}; return true; } const tx=Math.floor(Math.min(720,(Date.now()-d.chestT)/60000)/15), rcx=Math.floor(Math.min(720,(Date.now()-d.chestT)/60000)/12); const gx=Math.floor(Math.min(720,(Date.now()-d.chestT)/60000)/30); d.gold+=g; m.eq.tix+=tx; m.rc+=rcx; gemAdd(m,gx); d.chestT=Date.now(); storeMeta(m); idleBanner={t:2.4,txt:`🎁 ได้ทอง ${fmtN(g)}${tx?` · ⚒️ ${tx}`:''}${rcx?` · 💠 ${rcx}`:''}${gx?` · 💎 ${gx}`:''}`,sub:'หีบสะสมทอง ตั๋วตีอุปกรณ์ (15 นาที/ใบ) เพชร (30 นาที/เม็ด) แม้ปิดเกม สูงสุด 12 ชม.'}; render(); return true; }
+    if (act==='ichest'){ const g=idleChest(m); if (chestMins(m)<CHEST_MIN){ idleBanner={t:2,txt:`🎁 สะสมอีก ${CHEST_MIN-chestMins(m)} นาทีจึงเปิดได้`,sub:`หีบเต็มที่ 12 ชม. · ตอนนี้ ${hm(chestMins(m))}`}; return true; } const shN=chestShards(m), shG=shN?chestShardGive(m,shN):[]; const tx=Math.floor(Math.min(720,(Date.now()-d.chestT)/60000)/15), rcx=Math.floor(Math.min(720,(Date.now()-d.chestT)/60000)/12); const gx=Math.floor(Math.min(720,(Date.now()-d.chestT)/60000)/30); d.gold+=g; m.eq.tix+=tx; m.rc+=rcx; gemAdd(m,gx); d.chestT=Date.now(); storeMeta(m); idleBanner={t:shG.length?3.6:2.4,txt:`🎁 ได้ทอง ${fmtN(g)}${tx?` · ⚒️ ${tx}`:''}${rcx?` · 💠 ${rcx}`:''}${gx?` · 💎 ${gx}`:''}`,sub:shG.length?`🧩 เศษวีรชน ${shN} ชิ้น: ${shG.map(([id,n])=>`${ALLCHARS[id].c.name.split(' ')[0]} +${n}`).join(' · ')}`:'หีบสะสมทอง ตั๋วตีอุปกรณ์ เพชร และเศษวีรชน (ยิ่งด่านสูงยิ่งได้มาก) แม้ปิดเกม สูงสุด 12 ชม.'}; render(); return true; }
     if (act==='ifight'){ d.farm=false; d.sub=Math.min(10,d.sub+1); storeMeta(m); IB.wave=null; IB.mons=[]; IB.q=[]; render(); return true; }
     return false; }
   /* ---------- สกิน: หน้าจอ ---------- */
@@ -5784,7 +5790,7 @@ if (typeof document !== 'undefined') (function(){
         • ชนะบอสด้วยตัวเดิมอีกครั้ง เกมจะ <b>เทียบค่าเดิมกับค่าใหม่</b> ให้เลือกเก็บอันที่ดีกว่า (อันที่ไม่เลือกจะหายถาวร)<br>
         • อยากให้วีรชนเก่งขึ้นในโหมดทีม → ลงหอคอยไร้สิ้นสุดด้วยตัวนั้นให้ไกลขึ้น ได้อุปกรณ์และสกิลดีขึ้น แล้วอัปเดตบันทึก</div></div>
         <div class="sumbox"><h3>⭐ พลังวีรชนในโหมดทีมมาจาก</h3><div class="gdn">ดาว (อัปด้วยเศษ) × ร่างปลุกพลัง × เรลิก × บันทึกสถานะ<br>อัลติเมทของแต่ละตัวทำงานตามท่าจริง เช่น ลูมิน่า/เซเรน่าชุบเพื่อนที่ล้ม · ใช้อัลติเมทต่อกันภายใน 1 วินาทีได้ 🔗 คอมโบ ดาเมจอัลติเมทเพิ่ม</div></div>`; }
-    else if (gdTab==='res'){ const R=[['💎','เพชร','หีบออฟไลน์ · มอนสเตอร์ในเมือง · ล็อกอิน · ภารกิจรายวัน · รางวัลอันดับ','ร้านเพชรรายวัน · เติมสายฟ้า'],['🪙','ทองเมือง','มอนสเตอร์ในเมือง · หีบออฟไลน์ · หอคอยร้อยชั้น','อัปกองกำลังแท่นบูชา'],['🎖️','เหรียญตรา','จบรอบหอคอยไร้สิ้นสุด · ประลอง','ฝึกค่าสถานะถาวร · ร้านเหรียญตรา · ของตกแต่ง'],['🎟️','ตั๋วอัญเชิญ','ล็อกอิน · ภารกิจ · รางวัลอันดับ · ร้าน','ตู้สุ่มเศษวีรชน'],['🧩','เศษวีรชน','ตู้สุ่ม · ร้าน · ล็อกอินวันที่ 7','อัปดาววีรชน (ต้องมีตัวนั้นก่อน)'],['⚒️','ตั๋วตีเหล็ก','หีบออฟไลน์ · ร้าน','ตีอุปกรณ์นักรบในเมือง'],['🏺','ตั๋วเรลิก / ✴️ หินตีบวก','หอคอยร้อยชั้น · ร้าน','สุ่มและตีบวกเรลิก'],['🎀','ตั๋วสกิน','ร้าน · กิจกรรม','สุ่มสกินวีรชน'],['⚡','สายฟ้า','ฟื้นเอง 1 หน่วย/3 นาที (เก็บได้ 100)','เข้าหอคอยร้อยชั้น'],['🐲','เกล็ดมังกร','ล่ามังกร','ร้านมังกร'],['⚜️','เหรียญประลอง','สนามประลอง','ร้านประลอง']];
+    else if (gdTab==='res'){ const R=[['💎','เพชร','หีบออฟไลน์ · มอนสเตอร์ในเมือง · ล็อกอิน · ภารกิจรายวัน · รางวัลอันดับ','ร้านเพชรรายวัน · เติมสายฟ้า'],['🪙','ทองเมือง','มอนสเตอร์ในเมือง · หีบออฟไลน์ · หอคอยร้อยชั้น','อัปกองกำลังแท่นบูชา'],['🎖️','เหรียญตรา','จบรอบหอคอยไร้สิ้นสุด · ประลอง','ฝึกค่าสถานะถาวร · ร้านเหรียญตรา · ของตกแต่ง'],['🎟️','ตั๋วอัญเชิญ','ล็อกอิน · ภารกิจ · รางวัลอันดับ · ร้าน','ตู้สุ่มเศษวีรชน'],['🧩','เศษวีรชน','ตู้สุ่ม · ร้าน · ล็อกอินวันที่ 7 · ชนะบอสหอคอยไร้สิ้นสุด · หีบออฟไลน์ (ยิ่งด่านเฝ้าเมืองสูงยิ่งได้มาก)','อัปดาววีรชน (ต้องมีตัวนั้นก่อน)'],['⚒️','ตั๋วตีเหล็ก','หีบออฟไลน์ · ร้าน','ตีอุปกรณ์นักรบในเมือง'],['🏺','ตั๋วเรลิก / ✴️ หินตีบวก','หอคอยร้อยชั้น · ร้าน','สุ่มและตีบวกเรลิก'],['🎀','ตั๋วสกิน','ร้าน · กิจกรรม','สุ่มสกินวีรชน'],['⚡','สายฟ้า','ฟื้นเอง 1 หน่วย/3 นาที (เก็บได้ 100)','เข้าหอคอยร้อยชั้น'],['🐲','เกล็ดมังกร','ล่ามังกร','ร้านมังกร'],['⚜️','เหรียญประลอง','สนามประลอง','ร้านประลอง']];
       body=`<div class="sumbox"><h3>💎 ทรัพยากรในเกม</h3>${tb(['','ชื่อ','ได้จาก','ใช้ทำอะไร'],R.map(([i,n,a,b])=>[i,`<b>${n}</b>`,`<span style="white-space:normal;display:block;text-align:left">${a}</span>`,`<span style="white-space:normal;display:block;text-align:left">${b}</span>`]))}</div>`; }
     else if (gdTab==='time'){ body=`<div class="sumbox"><h3>⏰ เวลารีเซ็ต (เวลาไทย)</h3>${tb(['รีเซ็ต','เวลา','อะไรบ้าง'],[['รายวัน','ทุกวัน ตี 5','ภารกิจรายวัน · ล็อกอิน · ร้านเพชร · สิทธิ์ประลอง · ล่ามังกร 3 ครั้ง · รังวิญญาณ 3 ครั้ง · อันดับรายวัน · ชุดตกแต่งอันดับรายวัน'],['รายสัปดาห์','วันจันทร์ ตี 5','อันดับหอคอยไร้สิ้นสุดรายสัปดาห์ (มีรางวัล) · อันดับประจำสัปดาห์อื่นๆ · มังกรประจำสัปดาห์และเลเวลมังกร · ร้านประลอง'],['ตลอด','—','หอเกียรติยศหอคอยไร้สิ้นสุด (คะแนนตลอดกาล อันดับ 1–3 ได้กรอบและฉายาพิเศษ) · ผ่านหอคอยร้อยชั้นแล้วไม่รีเซ็ต']].map(r=>r.map((x,i)=>i===2?`<span style="white-space:normal;display:block;text-align:left">${x}</span>`:x)))}
         <div class="gdn">• รางวัลอันดับส่งเข้า 📬 จดหมายอัตโนมัติตอนรีเซ็ต<br>• หน้าอันดับมีตัวนับถอยหลังบอกเวลาที่เหลือ</div></div>`; }
@@ -6683,7 +6689,7 @@ if (typeof document !== 'undefined') (function(){
   async function userReq(path,opt){ if (!await fresh()) throw new Error('หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่');
     try{ return await req(path,opt,true); }catch(e){ if (e.status===401){ auth.expires_at=0; if (await fresh()) return await req(path,opt,true); } throw e; } }
   const pull=async()=>{ const r=await userReq(`/rest/v1/saves?select=data,updated_at&user_id=eq.${auth.user.id}`,{method:'GET'}); return r&&r[0]||null; };
-  /* กันเซฟทับกัน (v3.89): ก่อนส่งเซฟ เช็กว่าเซฟบนบัญชีถูกเครื่องอื่นเขียนหลังจากที่เครื่องนี้ซิงก์ครั้งล่าสุดหรือไม่ */
+  /* กันเซฟทับกัน (v3.90): ก่อนส่งเซฟ เช็กว่าเซฟบนบัญชีถูกเครื่องอื่นเขียนหลังจากที่เครื่องนี้ซิงก์ครั้งล่าสุดหรือไม่ */
   const K_TRY='dq_cloud_try'; let stale=false, chkAt=0;
   const tsOf=k=>Date.parse(get(k)||0)||0;
   const mineTs=ct=>{ const near=k=>{ const v=tsOf(k); return v>0&&Math.abs(ct-v)<=1000; }; return near(K_TS)||near(K_TRY); };
