@@ -1314,7 +1314,7 @@ img.elico{height:1.2em;vertical-align:-.25em}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.85</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.86</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1366,6 +1366,35 @@ img.elico{height:1.2em;vertical-align:-.25em}
 <script src="art/spirits.js"></script><script src="art/items.js"></script>
 <script>
 'use strict';
+
+/* ---------- ⏰ เวลาที่เชื่อถือได้: ยึดเวลาเซิร์ฟเวอร์ + performance.now กันเลื่อนนาฬิกา/เปลี่ยนโซนเวลา (v3.86) ---------- */
+const CLK=(function(){
+  const dn=Date.now.bind(Date), pn=()=>performance.now(), TOL=15*60000, K='dq_clk_off', KR='dq_clk_rl';
+  const web=typeof location!=='undefined' && /^https?:$/.test(location.protocol) && typeof fetch==='function';
+  const sg=k=>{ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }, ss=(k,v)=>{ try{ v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v); }catch(e){} };
+  let base=0, p0=0, wait=web, cbs=[], busy=false, fails=0, okAt=0;
+  const now=()=> base ? Math.round(base+pn()-p0) : dn();
+  const force=ms=>{ base=ms; p0=pn(); };
+  const soft=ms=>{ const cur=now(); if (base && ms<cur && cur-ms<5000) return; force(ms); };
+  const off0=+(sg(K)||0)||0; if (web && off0) force(dn()+off0);
+  Date.now=now;
+  function finish(drop){ if (!wait) return; wait=false; const f=cbs; cbs=[]; f.forEach(x=>{ try{ x(!!drop); }catch(e){} }); }
+  function sync(){ if (!web||busy) return; busy=true; const a=pn();
+    fetch('version.json?c='+dn(),{cache:'no-store'}).then(r=>{ busy=false; const d=Date.parse(r.headers.get('date')||''); if (!isFinite(d)){ finish(); return; }
+      const age=Math.max(0,+(r.headers.get('age')||0)||0), sv=d+500+(pn()-a)/2, dev=dn();
+      const good=Math.abs(dev-sv)<TOL || (age>0 && age<=3600 && Math.abs(dev-(sv+age*1000))<TOL), tr=good?dev:sv;
+      ss(K, good?null:String(Math.round(sv-dev))); fails=0; okAt=pn();
+      const wrong=Math.abs(now()-tr)>TOL;
+      if (wait && wrong){ const n=+(sg(KR)||0)||0;   /* เวลาตอนเปิดเกมผิด → ทิ้งสิ่งที่ยังไม่ได้เซฟ แล้วเปิดใหม่ด้วยเวลาที่ถูก (ไม่เกิน 3 ครั้ง) */
+        if (n<3){ ss(KR,String(n+1)); location.reload(); return; } force(tr); finish(true); return; }
+      if (wait) ss(KR,null);
+      if (wrong) force(tr); else soft(tr); finish(); })
+    .catch(()=>{ busy=false; fails++; finish(); if (fails<6) setTimeout(sync,20000); }); }
+  if (web){ sync(); setTimeout(finish,6000); setInterval(sync,5*60000);
+    document.addEventListener('visibilitychange',()=>{ if (!document.hidden) sync(); }); window.addEventListener('online',sync); }
+  return { now, real:dn, sync, wait:()=>wait, onReady:f=>{ if (wait) cbs.push(f); else f(); }, get ok(){ return okAt>0; } };
+})();
+const TZ7=7*3600e3;   /* เกมยึดเวลาไทย (UTC+7) ทุกเครื่อง ไม่อิงโซนเวลาของเครื่อง */
 /* =========================================================
    ต้นแบบ v0.8 — ทีม 3 คน (วีรชน + เพื่อน AI 2 สาย) และตัวละครคลาส 2
    ตัวเลขอ้างอิงจากเอกสารออกแบบเกม ปรับได้ที่ CONFIG
@@ -1418,7 +1447,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.85 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.86 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1498,7 +1527,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.85 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.86 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -3125,7 +3154,7 @@ function cosReqTxt(f){ return f.md?`ซื้อด้วย 🎖️ ${f.md.toLo
 function cosFontsLoad(){ if (typeof document==='undefined' || document.getElementById('cosfonts')) return; const l=document.createElement('link'); l.id='cosfonts'; l.rel='stylesheet'; l.href=COS_FONT_URL; document.head.appendChild(l); }
 function cosOwn(m,cat,k){ const it=(COS[cat]||[]).find(x=>x.k===k); if (!it) return false; if (it.free) return true; if ((m.cos||{})[cat+':'+k]) return true;
   const a=m.ach||{}; if (it.rq) return !!(a.rq&&a.rq[it.rq]); if (it.dr) return !!(a.dRank&&a.dRank.day===dayKey()&&a.dRank.rank===it.dr); if (it.rk) return (a.rkBest||1e9)<=it.rk; if (it.hof) return (a.hof||99)<=it.hof; if (it.fl) return bestFl(m)>=it.fl; if (it.ar_r) return ((m.arena||{}).rating||0)>=it.ar_r; return false; }
-const wkNow=()=>Math.floor(((Date.now()-new Date().getTimezoneOffset()*60000-5*3600e3)/864e5-4)/7);   // สัปดาห์เริ่มจันทร์ 05:00 (เท่ากับ dhWeek)
+const wkNow=()=>Math.floor(((Date.now()+TZ7-5*3600e3)/864e5-4)/7);   // สัปดาห์เริ่มจันทร์ 05:00 (เท่ากับ dhWeek)
 const isDefName=n=>{ const t=String(n||'').trim(); return !t || /^ผู้กล้า\s*\d*$/.test(t) || /^(player|hero)\d*$/i.test(t); };
 const NAME_BAD=['ควย','เหี้ย','เย็ด','สัส','ไอสัตว์','อีดอก','แม่ง','fuck','shit','bitch','admin','แอดมิน'];
 function nameOk(v){ v=String(v||'').trim(); if (v.length<2) return 'ชื่อต้องยาวอย่างน้อย 2 ตัวอักษร'; if (v.length>16) return 'ชื่อยาวได้ไม่เกิน 16 ตัวอักษร';
@@ -3137,7 +3166,7 @@ function pfStats(m){ const ow=Object.keys(m.chars||{}).filter(id=>ALLCHARS[id]&&
   const a=m.ach||{}; return {bf:bestFl(m), bs:Math.round(m.rankBest||0), wb:Math.round(wb), wk, w:m.wins||0, hc:ow.length, tm, rk:a.rkBest&&a.rkBest<1e9?a.rkBest:0, hof:a.hof||0, ar:(m.arena&&m.arena.rating)||0, ht:(m.ht&&m.ht.best)||0}; }
 function pfOf(m){ const p=m.pf||{}; const ok=(cat,k,def)=>k&&cosOwn(m,cat,k)?k:def; return {nf:ok('font',p.nf,'mitr'), nc:ok('color',p.nc,'white'), bg:ok('bg',p.bg,'none')}; }
 function pfNameCls(p){ return `nf-${p.nf} nc-${p.nc}`; }
-function lbList(m){ const d=new Date(Date.now()-5*3600e3), today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), out=[];
+function lbList(m){ const today=dayKey(), out=[];
   const fill=det=>{ if (det.gear || !det.char || !m.chars || !m.chars[det.char]) return det; const c=m.chars[det.char], rec=c.recs&&(c.recs[c.main]||c.recs[0]); if (!rec) return det;
     const st=rec.st||{}; return Object.assign({}, det, {v:2, fromRec:1, power:rec.power, boss:rec.boss, st:{hp:st.maxhp, atk:st.atk, matk:st.matk, def:st.def, mdef:st.mdef, cri:st.cri, cridmg:st.cridmg, pen:st.pen, spd:st.spd, type:st.type}, gear:gearMini(rec.gear), sk:(rec.skills||[]).map(x=>[x.name,x.lv])}); };
   const cap=(b,v)=>Math.max(0,Math.min(LB_CAP[b],Math.round(v||0)));
@@ -3435,8 +3464,9 @@ const shardWin=(tier,fl)=>(SHARD_WIN[tier]||10)+Math.min(5,Math.floor((fl||0)/10
 const DUST_OF = {n:1, sp:3, hid:5}, DUST_BUY = {n:5, sp:10, hid:15};
 const GACHA = [[['n',3],60],[['n',6],25],[['n',12],8],[['sp',3],5],[['sp',6],1.6],[['sp',12],0.2],[['hid',3],0.15],[['hid',6],0.05]];
 
-let META_MEM = null;
-function dayKey(t){ const d = new Date((t||Date.now()) - 5*3600e3); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+let META_MEM = null, META_BUF = null, DEV_USED = false;
+CLK.onReady(drop=>{ if (META_BUF!=null){ if (!drop){ try{ localStorage.setItem('dq_meta',META_BUF); }catch(e){} } META_BUF=null; } });
+function dayKey(t){ const d = new Date((t||Date.now()) + TZ7 - 5*3600e3); return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate(); }
 /* ---------- เรลิก (สมบัติแห่งความทรงจำ) ---------- */
 const RELIC_DEF = {
   leo:['แผงคอสิงห์ทองคำ','🦁'], marine:['เปลือกหอยคลื่นคราม','🐚'], elena:['พิณจันทร์เสี้ยว','🌙'], panpan:['ลูกน้ำเต้ายาวิเศษ','🍶'], seris:['ขนนกขาวนิรันดร์','🪶'], scorp:['เหล็กในแมงป่องทอง','🦂'],
@@ -3526,7 +3556,7 @@ function normMeta(m){
   return m;
 }
 function loadMeta(){
-  try{ if (typeof localStorage==='undefined') return normMeta(META_MEM); return normMeta(JSON.parse(localStorage.getItem('dq_meta')||'null')); }catch(e){ return normMeta(META_MEM); } }
+  try{ if (typeof localStorage==='undefined') return normMeta(META_MEM); if (META_BUF!=null && CLK.wait()) return normMeta(JSON.parse(META_BUF)); return normMeta(JSON.parse(localStorage.getItem('dq_meta')||'null')); }catch(e){ return normMeta(META_MEM); } }
 const SAVE_TAG='DQS';
 function b64e(u8){ let s=''; for (let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s); }
 function b64d(t){ const s=atob(t), u=new Uint8Array(s.length); for (let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
@@ -3541,7 +3571,7 @@ async function saveDecode(code){ const c=(code||'').replace(/\s+/g,''); if (!c) 
   let u8=b64d(mt[3]); if (mt[1]==='1'){ if (typeof DecompressionStream==='undefined') throw new Error('เบราว์เซอร์นี้เปิดรหัสแบบย่อไม่ได้ ลองอัปเดตเบราว์เซอร์'); u8=await zpipe(u8,DecompressionStream,'deflate'); }
   let d; try{ d=JSON.parse(new TextDecoder().decode(u8)); }catch(e){ throw new Error('อ่านข้อมูลในรหัสไม่ได้'); }
   if (!d||!d.m||typeof d.m!=='object'||!d.m.chars) throw new Error('รหัสนี้ไม่ใช่เซฟของเกมนี้'); return d.m; }
-function storeMeta(m){ META_MEM=m; try{ if (typeof localStorage!=='undefined') localStorage.setItem('dq_meta',JSON.stringify(m)); }catch(e){} }
+function storeMeta(m){ if (DEV_USED) m.dev=1; META_MEM=m; try{ if (typeof localStorage!=='undefined'){ const s=JSON.stringify(m); if (CLK.wait()){ META_BUF=s; return; } localStorage.setItem('dq_meta',s); } }catch(e){} }
 
 /* ค่าที่ใช้ในรอบ (คิดครั้งเดียวตอนเริ่มรอบ) */
 function permVal(m, k){ return (m.perm[k]||0)*PERM_KEYS[k].v; }
@@ -3605,8 +3635,8 @@ function dustExcess(m){ let g=0; Object.keys(m.shards).forEach(id=>{ if (!owned(
 function dustBuyShard(m,id){ const p=DUST_BUY[ALLCHARS[id].tier]; if (!owned(m,id) || m.dust<p) return false; m.dust-=p; m.shards[id]=(m.shards[id]||0)+1; return true; }
 function dustBuy(m, what){ if (what==='ticket'&&m.dust>=20){ m.dust-=20; m.tickets++; return true; } if (what==='medal'&&m.dust>=10){ m.dust-=10; m.medals+=5; return true; } return false; }
 /* ตู้พิเศษ: เปลี่ยนทุก 4 ชั่วโมง (นับจาก 05:00) เพิ่มอัตราวีรชนธรรมดา 4 ตัว + พิเศษหรือลับ 1 ตัว */
-function bannerSlot(){ const t=new Date(), h=(t.getTime()-t.getTimezoneOffset()*60000)/3600000; return Math.floor((h-5)/4); }
-function bannerEnds(){ const t=new Date(), h=(t.getTime()-t.getTimezoneOffset()*60000)/3600000; return Math.round(((bannerSlot()+1)*4+5-h)*60); }  // นาทีที่เหลือ
+function bannerSlot(){ const h=(Date.now()+TZ7)/3600000; return Math.floor((h-5)/4); }
+function bannerEnds(){ const h=(Date.now()+TZ7)/3600000; return Math.round(((bannerSlot()+1)*4+5-h)*60); }  // นาทีที่เหลือ
 function nhSet(){ return Math.max(0,Math.floor((Date.now()-NEW_HERO_TS)/(2*864e5))); }   /* ตู้เปิดตัว: เปลี่ยนชุดทุก 2 วัน (7 ชุด) */
 function nhSetLeft(){ return Math.max(0,Math.round((NEW_HERO_TS+(nhSet()+1)*2*864e5-Date.now())/60000)); }
 function bannerOf(slot){ const r=seedRng('banner-'+slot), ids=Object.keys(ALLCHARS), sh=a=>a.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -3724,7 +3754,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.85</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.86</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -3985,7 +4015,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.85'; let updSkip='', updT=0;
+  const GAME_VER='v3.86'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4075,7 +4105,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.85<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.86<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4207,7 +4237,7 @@ if (typeof document !== 'undefined') (function(){
   // ชิ้นส่วนขยับได้ของกำแพง (ตัดจากภาพเดิม) [sx,sy,w,h,ox,oy] พิกัดภาพกว้าง 1200 · f=ธง g=ยาม b=ป้ายธงแขวน
   const PLZ_FX={f1:[0,0,107,68,93,18],f2:[109,0,85,68,1115,18],g1:[196,0,57,97,190,150],g2:[255,0,56,94,343,150],g3:[313,0,56,94,801,150],g4:[371,0,58,97,953,150],b1:[431,0,65,164,56,188],b2:[498,0,53,144,197,270],b3:[553,0,47,150,465,230],b4:[602,0,59,84,571,190],b5:[663,0,48,150,688,230],b6:[713,0,54,144,950,270],b7:[769,0,65,164,1080,188]};
   const PLZ_FIRE=[[452,150,1],[752,150,1],[181,230,.62],[1021,230,.62]];
-  const isNight=()=>{ const h=new Date().getHours(); return h>=19||h<6; };
+  const isNight=()=>{ const h=new Date(Date.now()).getHours(); return h>=19||h<6; };
   function plazaPieces(x,PG,W,t,alert){ const fx=img(iArt('idle_plaza_fx2.webp')), k=W/1200, Y=oy=>PG.y0+oy*k; if (!(fx&&fx.complete&&fx.naturalWidth)) return;
     ['b1','b2','b3','b4','b5','b6','b7'].forEach((f,j)=>{ const [sx,sy,w,h,ox,oy]=PLZ_FX[f]; for (let i=0;i<h;i+=2){ const q=i/h, dx=(Math.sin(t*1.6+j*1.3-i*0.03)*2.6+Math.sin(t*3.1+j)*0.6)*Math.pow(q,1.4); x.drawImage(fx,sx,sy+i,w,2,(ox+dx)*k,Y(oy+i),w*k,2*k+0.6); } });
     ['f1','f2'].forEach((f,j)=>{ const [sx,sy,w,h,ox,oy]=PLZ_FX[f]; for (let i=0;i<w;i+=2){ const dy=Math.sin(t*5.2-i*0.11+j)*(i/w)*4.5+Math.sin(t*2.3-i*0.05)*(i/w)*1.5; x.drawImage(fx,sx+i,sy,2,h,(ox+i)*k,Y(oy+dy),2*k+0.6,h*k); } });
@@ -4956,10 +4986,10 @@ if (typeof document !== 'undefined') (function(){
   const dhHpLv = lv => Math.round(DH_HP*Math.pow(1.8,(lv||1)-1)), dhAtkLv = lv => Math.pow(1.3,(lv||1)-1);
   const DH_TIERS = [{n:'ทองแดง',v:100000,r:20,c:'#c98a5a'},{n:'เงิน',v:400000,r:40,c:'#cfd6e0'},{n:'ทอง',v:1200000,r:60,c:'#ffd34d'},{n:'แพลทินัม',v:3000000,r:100,c:'#8fe8ff'},{n:'ตำนาน',v:6000000,r:150,c:'#ff8cf0'}];
   const DRAGON_READY = new Set(['dragon_fire.webp','dragon_water.webp','dragon_wood.webp','dragon_earth.webp','dragon_light.webp','dragon_dark.webp','bg_dragonlair.jpg']);
-  const dhWeek = () => Math.floor(((Date.now() - new Date().getTimezoneOffset()*60000 - 5*3600e3)/864e5 - 4)/7);
+  const dhWeek = () => Math.floor(((Date.now()+TZ7-5*3600e3)/864e5 - 4)/7);
   const dhDragon = () => DRAGONS[((dhWeek()%6)+6)%6];
   const dhWeak = el => Object.keys(BEATS).find(k=>BEATS[k]===el);
-  function dhLeft(){ const W=7*864e5, now=Date.now()-new Date().getTimezoneOffset()*60000-5*3600e3, start=(dhWeek()*7+4)*864e5; return Math.max(0, start+W-now); }
+  function dhLeft(){ const W=7*864e5, now=Date.now()+TZ7-5*3600e3, start=(dhWeek()*7+4)*864e5; return Math.max(0, start+W-now); }
   function dhState(m){ const w=dhWeek(); if (!m.dh) m.dh={kills:{},scales:0,team:[]}; if (m.dh.wk!==w){ m.dh.wk=w; m.dh.dmg=0; m.dh.claimed=[]; m.dh.best=0; m.dh.slain=false; m.dh.lv=1; } if (!m.dh.lv) m.dh.lv=1;
     const d=dayKey(); if (!m.dh.tries||m.dh.tries.d!==d) m.dh.tries={d,n:0}; m.dh.team=(m.dh.team||[]).filter(id=>m.chars[id]); return m.dh; }
   function dhHero(m,id,D){ const a=ALLCHARS[id], ch=m.chars[id], cls=heroIdleCls(id), el=a.c.el;
@@ -5898,7 +5928,7 @@ if (typeof document !== 'undefined') (function(){
   const rkTier=(k,rank)=>(RK_RW[k]||[]).find(([a,b])=>rank>=a&&rank<=b);
   const rkRwTxt=r=>[r.ge?`💎 ${r.ge}`:'', r.t?`🎟️ ${r.t}`:'', r.md?`🎖️ ${fmt(r.md)}`:'', r.du?`✨ ${r.du}`:''].filter(Boolean).join(' ');
   /* ---------- ⏳ นับถอยหลังรีเซ็ต (รายวัน ตี 5 · รายสัปดาห์ จันทร์ ตี 5 ตามเวลาเครื่อง) ---------- */
-  function nextReset(kind){ const now=Date.now(), d=new Date(now-5*3600e3); d.setHours(0,0,0,0); let days=1; if (kind==='week'){ const wd=d.getDay(); days=((8-wd)%7)||7; } d.setDate(d.getDate()+days); return d.getTime()+5*3600e3-now; }
+  function nextReset(kind){ const now=Date.now(), sh=TZ7-5*3600e3, d=new Date(now+sh); d.setUTCHours(0,0,0,0); let days=1; if (kind==='week'){ const wd=d.getUTCDay(); days=((8-wd)%7)||7; } d.setUTCDate(d.getUTCDate()+days); return d.getTime()-sh-now; }
   function cdFmt(ms){ const t=Math.max(0,Math.floor(ms/1000)), dd=Math.floor(t/86400), h=Math.floor(t%86400/3600), mi=Math.floor(t%3600/60), se=t%60, p=n=>String(n).padStart(2,'0'); return (dd?dd+' วัน ':'')+p(h)+':'+p(mi)+':'+p(se); }
   function rkCdHtml(k){ const C={daily:['day','⏳ อันดับรายวันรีเซ็ตใน'],dragon:['week','⏳ อันดับล่ามังกรรีเซ็ตใน'],endlessw:['week','⏳ อันดับรายสัปดาห์รีเซ็ตใน'],hundred:['week','🎁 รางวัลประจำสัปดาห์รอบใหม่ใน'],arena:['week','🛒 ร้านประลองรีเซ็ตใน']}[k]; if (!C) return '';
     return `<div class="rkcd">${C[1]} <b data-cd="${C[0]}">${cdFmt(nextReset(C[0]))}</b> <small>(${C[0]==='day'?'ทุกวัน 05:00':'ทุกวันจันทร์ 05:00'})</small></div>`; }
@@ -6174,7 +6204,7 @@ if (typeof document !== 'undefined') (function(){
     if (act==='avpick'){ avPop=true; render(); return true; }
     if (act==='avclose'){ avPop=false; render(); return true; }
     if (act==='avset'){ const k=b.dataset.k; m.show.main=k; if (!k.startsWith('cls:')) m.show.team=(m.show.team||[]).filter(x=>x!==k); avPop=false; return done(); }
-    if (/^dev/.test(act) && !DEV_ON) return true;
+    if (/^dev/.test(act) && !DEV_ON) return true; if (/^dev/.test(act) && act!=='devopen') DEV_USED=true;
     if (act==='devopen'){ devOpen=true; render(); return true; }
     if (act==='devgive'){ const k=b.dataset.k; idleFlush(); if (k==='dh'){ const m2=loadMeta(); dhState(m2); m2.dh.scales+=1000; m2.dh.tries.n=0; storeMeta(m2); render(); return true; }
       if (k==='gold'||k==='eqtix'){ const m2=loadMeta(); if (k==='gold') m2.idle.gold+=(+b.dataset.n); else m2.eq.tix+=(+b.dataset.n); storeMeta(m2); render(); return true; } m[k]=(m[k]||0)+(+b.dataset.n); hubMsg='เสกแล้ว'; storeMeta(m); render(); return true; }
@@ -6189,7 +6219,7 @@ if (typeof document !== 'undefined') (function(){
     if (act==='lgclose'){ loginPop=false; render(); return true; }
     if (act==='tutreset'){ const m=loadMeta(); m.tut={}; storeMeta(m); setPop=false; render(); return true; }
     if (act==='settings'){ setPop=true; resetAsk=false; savePop=null; saveMsg=''; render(); return true; }
-    if (act==='vertap'){ if (/github\.io$/.test(location.hostname)) return true; if (++devTap>=7 && !DEV_ON){ DEV_ON=true; render(); } return true; }
+    if (act==='vertap'){ if (location.protocol!=='file:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return true; if (++devTap>=7 && !DEV_ON){ DEV_ON=true; render(); } return true; }
     if (act==='svex'){ idleFlush(); saveMsg=''; saveCode='กำลังสร้างรหัส...'; savePop='ex'; render(); saveEncode(loadMeta()).then(c=>{ saveCode=c; if (savePop==='ex') render(); }); return true; }
     if (act==='svim'){ savePop='im'; saveMsg=''; render(); return true; }
     if (act==='svclose'){ savePop=null; saveMsg=''; render(); return true; }
@@ -6628,10 +6658,30 @@ if (typeof document !== 'undefined') (function(){
   async function userReq(path,opt){ if (!await fresh()) throw new Error('หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่');
     try{ return await req(path,opt,true); }catch(e){ if (e.status===401){ auth.expires_at=0; if (await fresh()) return await req(path,opt,true); } throw e; } }
   const pull=async()=>{ const r=await userReq(`/rest/v1/saves?select=data,updated_at&user_id=eq.${auth.user.id}`,{method:'GET'}); return r&&r[0]||null; };
-  async function push(force){ if (!auth||busy) return; if (!force&&get(K_DIRTY)!=='1') return; busy=true;
-    try{ const raw=get('dq_meta'); if (!raw){ busy=false; return; } const ts=new Date().toISOString();
-      await userReq('/rest/v1/saves?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:auth.user.id,data:JSON.parse(raw),updated_at:ts})});
-      set(K_TS,ts); set(K_UID,auth.user.id); set(K_DIRTY,null); status='☁️ เซฟขึ้นบัญชีแล้ว '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}); }
+  /* กันเซฟทับกัน (v3.86): ก่อนส่งเซฟ เช็กว่าเซฟบนบัญชีถูกเครื่องอื่นเขียนหลังจากที่เครื่องนี้ซิงก์ครั้งล่าสุดหรือไม่ */
+  const K_TRY='dq_cloud_try'; let stale=false, chkAt=0;
+  const tsOf=k=>Date.parse(get(k)||0)||0;
+  const mineTs=ct=>{ const near=k=>{ const v=tsOf(k); return v>0&&Math.abs(ct-v)<=1000; }; return near(K_TS)||near(K_TRY); };
+  async function cloudCheck(){ if (!auth||stale||get(K_UID)!==auth.user.id) return true;
+    const r=await userReq(`/rest/v1/saves?select=updated_at&user_id=eq.${auth.user.id}`,{method:'GET'}); const row=r&&r[0];
+    if (!row){ chkAt=performance.now(); return true; } const ct=Date.parse(row.updated_at)||0;
+    if (mineTs(ct)){ if (get(K_TS)!==row.updated_at) set(K_TS,row.updated_at); chkAt=performance.now(); return true; }
+    stale=true; conflictBox(); return false; }
+  async function conflictBox(){ let row=null; try{ row=await pull(); }catch(e){} let lm={}; try{ lm=JSON.parse(get('dq_meta')||'{}'); }catch(e){}
+    if (!row){ stale=false; return; }
+    const d=box(`<h2>พบเซฟจากเครื่องอื่น</h2><div class="sub">บัญชีนี้ถูกเล่นจากอีกเครื่องหลังจากที่เครื่องนี้เซฟครั้งล่าสุด เลือกเซฟที่จะใช้ต่อ</div>
+      <div class="ch"><button id="dqc"><b>☁️ เซฟล่าสุดในบัญชี (แนะนำ)</b><small>${esc(summ(row.data))}<br>อัปเดตล่าสุด ${new Date(row.updated_at).toLocaleString('th-TH')}</small></button>
+      <button id="dql"><b>📱 เซฟในเครื่องนี้</b><small>${esc(summ(lm))}</small></button></div>
+      <div class="note">อันที่ไม่ได้เลือกจะถูกเขียนทับ</div>`);
+    d.querySelector('#dqc').onclick=()=>useCloud(row);
+    d.querySelector('#dql').onclick=async()=>{ stale=false; set(K_DIRTY,'1'); await push('over'); close(); }; }
+  async function push(force){ if (!auth||busy||(stale&&force!=='over')) return; if (!force&&get(K_DIRTY)!=='1') return; busy=true;
+    try{ const raw=get('dq_meta'); if (!raw){ busy=false; return; } const mm=JSON.parse(raw);
+      if (mm.dev){ busy=false; status='⚠️ เซฟนี้ใช้โหมดทดสอบ จึงไม่ส่งขึ้นบัญชี'; paintStatus(); return; }
+      if (force!=='over' && !(chkAt && performance.now()-chkAt<120000) && !(await cloudCheck())){ busy=false; return; }
+      const ts=new Date(Date.now()).toISOString(); set(K_TRY,ts);
+      await userReq('/rest/v1/saves?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:auth.user.id,data:mm,updated_at:ts})});
+      set(K_TS,ts); set(K_UID,auth.user.id); set(K_DIRTY,null); chkAt=performance.now(); status='☁️ เซฟขึ้นบัญชีแล้ว '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}); }
     catch(e){ status='⚠️ ยังเซฟขึ้นบัญชีไม่ได้ ('+thErr(e)+') จะลองใหม่อัตโนมัติ'; }
     busy=false; paintStatus(); }
   function schedule(){ if (!auth||pushT) return; pushT=setTimeout(()=>{ pushT=null; push(); },8000); }
@@ -6639,6 +6689,9 @@ if (typeof document !== 'undefined') (function(){
   const _store=window.storeMeta; window.storeMeta=function(m){ _store(m); set(K_DIRTY,'1'); schedule(); };
   document.addEventListener('visibilitychange',()=>{ if (document.visibilityState==='hidden') push(); });
   setInterval(()=>push(),60000);
+  /* กลับมาที่แท็บ หรือทุก 60 วินาที: เช็กว่ามีเครื่องอื่นเซฟทับหรือยัง จะได้เตือนก่อนเล่นต่อ */
+  const bgCheck=()=>{ if (!auth||busy||stale||document.hidden) return; cloudCheck().catch(()=>{}); };
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) bgCheck(); }); setInterval(bgCheck,60000);
 
   /* ---------- หน้าต่าง ---------- */
   const css=`#dqa{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 20%,#3a2560,#120c1c 70%);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit;color:#fff3d6;overflow:auto}
@@ -6714,13 +6767,13 @@ if (typeof document !== 'undefined') (function(){
     return true; }
   const summ=m=>{ try{ const n=Object.keys(m.chars||{}).length; return `วีรชน ${n} ตัว · เหรียญตรา ${m.medals||0} · ชั้นสูงสุด ${m.best||0}`; }catch(e){ return ''; } };
   const hasProg=raw=>{ try{ const m=JSON.parse(raw); return Object.keys(m.chars||{}).length>0||(m.best||0)>0||(m.runs||0)>0; }catch(e){ return false; } };
-  function useCloud(row){ set('dq_meta',JSON.stringify(row.data)); set(K_TS,row.updated_at); set(K_UID,auth.user.id); set(K_DIRTY,null); location.reload(); }
+  function useCloud(row){ if (row.data&&row.data.dev) delete row.data.dev; set('dq_meta',JSON.stringify(row.data)); set(K_TS,row.updated_at); set(K_UID,auth.user.id); set(K_DIRTY,null); location.reload(); }
   async function afterLogin(fromForm){ let row;
     try{ row=await pull(); }catch(e){ if (fromForm){ box(`<h2>เข้าสู่ระบบแล้ว</h2><div class="msg err">โหลดเซฟจากบัญชีไม่ได้: ${esc(thErr(e))}</div><button class="go" id="dqok">เล่นต่อด้วยเซฟในเครื่อง</button>`).querySelector('#dqok').onclick=close; } return; }
     const raw=get('dq_meta'), sameAcc=get(K_UID)===auth.user.id;
-    if (!row){ set(K_DIRTY,'1'); await push(true); close(); return; }
+    if (!row){ set(K_DIRTY,'1'); await push('over'); close(); return; }
     if (sameAcc){ const lt=Date.parse(get(K_TS)||0)||0, ct=Date.parse(row.updated_at)||0;
-      if (ct>lt+1000) return useCloud(row);                 // มีเซฟใหม่กว่าจากเครื่องอื่น
+      if (Math.abs(ct-lt)>1000 && !mineTs(ct)) return useCloud(row);                 // มีเซฟใหม่กว่าจากเครื่องอื่น
       close(); push(); return; }
     if (!raw||!hasProg(raw)) return useCloud(row);          // เครื่องนี้ยังไม่มีความคืบหน้า → ใช้เซฟในบัญชีเลย
     let lm={}; try{ lm=JSON.parse(raw); }catch(e){}
@@ -6729,10 +6782,10 @@ if (typeof document !== 'undefined') (function(){
       <button id="dql"><b>📱 เซฟในเครื่องนี้</b><small>${esc(summ(lm))}</small></button></div>
       <div class="note">อันที่ไม่ได้เลือกจะถูกเขียนทับ</div>`);
     d.querySelector('#dqc').onclick=()=>useCloud(row);
-    d.querySelector('#dql').onclick=async()=>{ set(K_DIRTY,'1'); await push(true); close(); };
+    d.querySelector('#dql').onclick=async()=>{ set(K_DIRTY,'1'); await push('over'); close(); };
   }
   async function logout(){ await push(true); try{ await req('/auth/v1/logout',{method:'POST'},true); }catch(e){}
-    auth=null; [K_AUTH,K_TS,K_UID,K_DIRTY,K_GUEST,'dq_meta','dq_lb_sent'].forEach(k=>set(k,null)); location.reload(); }
+    auth=null; [K_AUTH,K_TS,K_UID,K_DIRTY,K_GUEST,K_TRY,'dq_meta','dq_lb_sent'].forEach(k=>set(k,null)); location.reload(); }
   // ส่วนบัญชีในหน้าตั้งค่า (เกมเรียกผ่าน window.cloudHtml)
   function paintStatus(){ const e=document.querySelector('.cloudbox .cst'); if (e&&auth) e.textContent=status||'☁️ เซฟจะขึ้นบัญชีอัตโนมัติ'; }
   window.cloudHtml=function(){ return auth
@@ -6758,9 +6811,9 @@ if (typeof document !== 'undefined') (function(){
   const lbSet=v=>{ LB=Object.assign({t:Date.now()},v); window.__dqLB=LB; try{ document.dispatchEvent(new CustomEvent('dqlb')); }catch(e){} };
   async function lbSync(force){ if (!auth){ lbSet({state:'guest'}); return LB; } if (lbBusy) return LB; lbBusy=true; lbSet({state:'sending'});
     let ok=0, fail=null;
-    try{ let m; try{ m=JSON.parse(get('dq_meta')||'null'); }catch(e){} if (!m){ lbBusy=false; lbSet({state:'idle'}); return LB; }
+    try{ let m; try{ m=JSON.parse(get('dq_meta')||'null'); }catch(e){} if (!m||m.dev){ lbBusy=false; lbSet({state:'idle'}); return LB; }
       let sent={}; try{ sent=JSON.parse(get('dq_lb_sent')||'{}'); }catch(e){}
-      const name=(m.name||'ผู้กล้า').slice(0,20), d=new Date(Date.now()-5*3600e3), today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+      const name=(m.name||'ผู้กล้า').slice(0,20), today=dayKey();
       const list=typeof lbList==='function'?lbList(m):[];
       for (const [b,per,sc,det,hero] of list){ const k=b+'|'+per; if (!sc) continue; const pfh=JSON.stringify((det&&det.pf)||{}); if (!force&&sent[k]&&sent[k].s>=sc&&sent[k].n===name&&sent[k].h===hero&&sent[k].v===2&&sent[k].p===pfh) { ok++; continue; }
         try{ await rpc('submit_score',{p_board:b,p_period:per,p_score:sc,p_name:name,p_hero:hero,p_detail:det}); sent[k]={s:sc,n:name,h:hero,v:2,p:JSON.stringify((det&&det.pf)||{})}; ok++; }catch(e){ fail=e; } }
