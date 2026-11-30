@@ -576,7 +576,14 @@ img.uiico{height:1.4em;width:auto;vertical-align:middle}
 @keyframes wsp{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
 .skcur{display:flex;gap:10px;justify-content:center;font-size:13px}.skcur span{background:rgba(20,14,40,.75);border:1px solid rgba(255,190,240,.5);border-radius:999px;padding:4px 10px}
 .hstrip{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}.hst{flex:0 0 auto;background:rgba(255,255,255,.05);border:1.5px solid transparent;border-radius:8px;padding:2px;cursor:pointer}.hst img.art{height:40px}.hst.on{border-color:#ff9ad5}.hst.dim img{filter:grayscale(.7) brightness(.7)}
-.skgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.skshop{background:rgba(255,255,255,.05);border-radius:10px;padding:5px 3px;text-align:center;border:1.5px solid rgba(255,255,255,.1)}
+.skgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.skcls{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:2px 0 8px}.skcl{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 1px 4px;border-radius:10px;border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--muted);font:inherit;min-width:0}
+.skcl i{font-style:normal;font-size:18px;height:24px;display:flex;align-items:center}.skcl i img{height:22px;width:auto}.skcl span{font-size:10px;line-height:1.15;white-space:nowrap}.skcl.on{border-color:#ff9ad5;background:rgba(255,154,213,.16);color:#fff}
+.skhg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.skh2{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 2px 3px;border-radius:10px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;min-width:0;cursor:pointer}
+.skh2 img.art{height:46px;width:auto;max-width:100%}.skh2 b{font-size:10.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.skh2 small{font-size:9.5px;color:var(--muted)}.skh2 small.full{color:#ffd34d;font-weight:700}
+.skh2.on{border-color:#ff9ad5;background:rgba(255,154,213,.16);box-shadow:0 0 8px rgba(255,154,213,.45)}.skh2.dim img{filter:grayscale(.7) brightness(.7)}.skh2.dim b{color:var(--muted)}
+.skhd{text-align:left;margin-bottom:6px}.skhd b{display:block;font-size:15px}.skhd small{font-size:11.5px;color:var(--muted)}
+.skshop{display:flex;flex-direction:column;align-items:center}.skshop .skn{flex:1}.skbt{display:flex;flex-direction:column;gap:4px;width:100%;padding:0 4px;margin-top:4px}.skbt .mini{width:100%;margin:0}.skbt .skown{display:block;text-align:center;padding:5px 0;color:#5fe0b0}.skshop{background:rgba(255,255,255,.05);border-radius:10px;padding:5px 3px;text-align:center;border:1.5px solid rgba(255,255,255,.1)}
 .skshop .ski img.art{height:84px}.skshop .skn{font-size:10.5px;min-height:28px}.tb-b-r{border-color:#9b6bd6}.tb-b-l{border-color:#ffd34d;box-shadow:0 0 10px rgba(255,211,77,.35)}
 .row2.tight{gap:4px;margin-top:4px;justify-content:center;flex-wrap:wrap}
 img.art.sk{filter:var(--skf,brightness(1))}
@@ -1132,13 +1139,13 @@ h3 img.uiico{height:24px;width:auto;vertical-align:middle}
 .pbg-royal{background:linear-gradient(135deg,rgba(255,215,90,.25),rgba(120,70,0,.2)),repeating-linear-gradient(45deg,rgba(255,220,120,.12) 0 6px,transparent 6px 14px),linear-gradient(135deg,#3a2400,#7a4a00)!important;box-shadow:inset 0 0 0 1.5px #ffd34d,0 0 12px rgba(255,200,60,.4)!important}
 @keyframes pbgmv{50%{background-position:100% 50%}}@keyframes pbgst{to{background-position:380px 340px,520px 460px,0 0,0 0}}
 .avatar.mini{width:38px!important;min-width:38px;max-width:38px;height:38px!important;flex:0 0 38px;border-radius:10px;border-width:2px;font-size:20px;cursor:default}.avatar.mini img.art,.avatar.mini img{height:32px!important;width:32px!important;object-fit:contain}
-.avatar.fr-dragonk,.avatar.fr-cosmic,.avatar.fr-champ2,.avatar.fr-hellfire,.avatar.fr-demon,.avatar.fr-angel,.avatar.fr-kranok,.avatar.fr-icecrown,.avatar.fr-thunder,.avatar.fr-rq_caravan,.avatar.fr-rq_sacred,.avatar.fr-rq_cursed,.avatar.fr-rq_wild,.avatar.fr-rq_warrior,.avatar.fr-rq_frost,.avatar.fr-rq_arcane,.avatar.fr-krathong,.avatar.fr-day1,.avatar.fr-day2,.avatar.fr-day3,.avatar.fr-day4,.avatar.fr-day5,.avatar.fr-wood,.avatar.fr-jade,.avatar.fr-neon,.avatar.fr-sakuraf,.avatar.fr-voidf{border-color:transparent!important;box-shadow:none!important;border-radius:50%!important;background:radial-gradient(circle,#3a2d5c,#1a1230)!important;overflow:visible!important;position:relative;animation:none!important}
-.avatar.fr-dragonk::after,.avatar.fr-cosmic::after,.avatar.fr-champ2::after,.avatar.fr-hellfire::after,.avatar.fr-demon::after,.avatar.fr-angel::after,.avatar.fr-kranok::after,.avatar.fr-icecrown::after,.avatar.fr-thunder::after,.avatar.fr-rq_caravan::after,.avatar.fr-rq_sacred::after,.avatar.fr-rq_cursed::after,.avatar.fr-rq_wild::after,.avatar.fr-rq_warrior::after,.avatar.fr-rq_frost::after,.avatar.fr-rq_arcane::after,.avatar.fr-krathong::after,.avatar.fr-day1::after,.avatar.fr-day2::after,.avatar.fr-day3::after,.avatar.fr-day4::after,.avatar.fr-day5::after,.avatar.fr-wood::after,.avatar.fr-jade::after,.avatar.fr-neon::after,.avatar.fr-sakuraf::after,.avatar.fr-voidf::after{content:''!important;position:absolute!important;inset:-72%!important;top:-72%!important;left:-72%!important;right:-72%!important;bottom:-72%!important;width:auto!important;height:auto!important;font-size:0!important;background:center/contain no-repeat;pointer-events:none;z-index:3;animation:frimg 2.6s ease-in-out infinite!important;transform:none!important;border:0!important;box-shadow:none!important}
-.avatar.fr-dragonk::before,.avatar.fr-cosmic::before,.avatar.fr-champ2::before,.avatar.fr-hellfire::before,.avatar.fr-demon::before,.avatar.fr-angel::before,.avatar.fr-kranok::before,.avatar.fr-icecrown::before,.avatar.fr-thunder::before,.avatar.fr-rq_caravan::before,.avatar.fr-rq_sacred::before,.avatar.fr-rq_cursed::before,.avatar.fr-rq_wild::before,.avatar.fr-rq_warrior::before,.avatar.fr-rq_frost::before,.avatar.fr-rq_arcane::before,.avatar.fr-krathong::before,.avatar.fr-day1::before,.avatar.fr-day2::before,.avatar.fr-day3::before,.avatar.fr-day4::before,.avatar.fr-day5::before,.avatar.fr-wood::before,.avatar.fr-jade::before,.avatar.fr-neon::before,.avatar.fr-sakuraf::before,.avatar.fr-voidf::before{content:none!important;display:none!important}
-.avatar.fr-dragonk>*,.avatar.fr-cosmic>*,.avatar.fr-champ2>*,.avatar.fr-hellfire>*,.avatar.fr-demon>*,.avatar.fr-angel>*,.avatar.fr-kranok>*,.avatar.fr-icecrown>*,.avatar.fr-thunder>*,.avatar.fr-rq_caravan>*,.avatar.fr-rq_sacred>*,.avatar.fr-rq_cursed>*,.avatar.fr-rq_wild>*,.avatar.fr-rq_warrior>*,.avatar.fr-rq_frost>*,.avatar.fr-rq_arcane>*,.avatar.fr-krathong>*,.avatar.fr-day1>*,.avatar.fr-day2>*,.avatar.fr-day3>*,.avatar.fr-day4>*,.avatar.fr-day5>*,.avatar.fr-wood>*,.avatar.fr-jade>*,.avatar.fr-neon>*,.avatar.fr-sakuraf>*,.avatar.fr-voidf>*{clip-path:circle(48%);border-radius:50%}
-.avatar.fr-dragonk::after{background-image:url(art/frm_dragonk.webp)}.avatar.fr-cosmic::after{background-image:url(art/frm_cosmic.webp)}.avatar.fr-champ2::after{background-image:url(art/frm_champ2.webp)}.avatar.fr-hellfire::after{background-image:url(art/frm_hellfire.webp)}.avatar.fr-demon::after{background-image:url(art/frm_demon.webp)}.avatar.fr-angel::after{background-image:url(art/frm_angel.webp)}.avatar.fr-kranok::after{background-image:url(art/frm_kranok.webp)}.avatar.fr-icecrown::after{background-image:url(art/frm_icecrown.webp)}.avatar.fr-thunder::after{background-image:url(art/frm_thunder.webp)}.avatar.fr-rq_caravan::after{background-image:url(art/frm_rq_caravan.webp)}.avatar.fr-rq_sacred::after{background-image:url(art/frm_rq_sacred.webp)}.avatar.fr-rq_cursed::after{background-image:url(art/frm_rq_cursed.webp)}.avatar.fr-rq_wild::after{background-image:url(art/frm_rq_wild.webp)}.avatar.fr-rq_warrior::after{background-image:url(art/frm_rq_warrior.webp)}.avatar.fr-rq_frost::after{background-image:url(art/frm_rq_frost.webp)}.avatar.fr-rq_arcane::after{background-image:url(art/frm_rq_arcane.webp)}.avatar.fr-krathong::after{background-image:url(art/frm_krathong.webp)}.avatar.fr-day1::after{background-image:url(art/frm_day1.webp)}.avatar.fr-day2::after{background-image:url(art/frm_day2.webp)}.avatar.fr-day3::after{background-image:url(art/frm_day3.webp)}.avatar.fr-day4::after{background-image:url(art/frm_day4.webp)}.avatar.fr-day5::after{background-image:url(art/frm_day5.webp)}.avatar.fr-wood::after{background-image:url(art/frm_wood.webp)}.avatar.fr-jade::after{background-image:url(art/frm_jade.webp)}.avatar.fr-neon::after{background-image:url(art/frm_neon.webp)}.avatar.fr-sakuraf::after{background-image:url(art/frm_sakuraf.webp)}.avatar.fr-voidf::after{background-image:url(art/frm_voidf.webp)}
+.avatar.fr-dragonk,.avatar.fr-cosmic,.avatar.fr-champ2,.avatar.fr-hellfire,.avatar.fr-demon,.avatar.fr-angel,.avatar.fr-kranok,.avatar.fr-arena,.avatar.fr-icecrown,.avatar.fr-thunder,.avatar.fr-rq_caravan,.avatar.fr-rq_sacred,.avatar.fr-rq_cursed,.avatar.fr-rq_wild,.avatar.fr-rq_warrior,.avatar.fr-rq_frost,.avatar.fr-rq_arcane,.avatar.fr-krathong,.avatar.fr-day1,.avatar.fr-day2,.avatar.fr-day3,.avatar.fr-day4,.avatar.fr-day5,.avatar.fr-wood,.avatar.fr-jade,.avatar.fr-neon,.avatar.fr-sakuraf,.avatar.fr-voidf{border-color:transparent!important;box-shadow:none!important;border-radius:50%!important;background:radial-gradient(circle,#3a2d5c,#1a1230)!important;overflow:visible!important;position:relative;animation:none!important}
+.avatar.fr-dragonk::after,.avatar.fr-cosmic::after,.avatar.fr-champ2::after,.avatar.fr-hellfire::after,.avatar.fr-demon::after,.avatar.fr-angel::after,.avatar.fr-kranok::after,.avatar.fr-arena::after,.avatar.fr-icecrown::after,.avatar.fr-thunder::after,.avatar.fr-rq_caravan::after,.avatar.fr-rq_sacred::after,.avatar.fr-rq_cursed::after,.avatar.fr-rq_wild::after,.avatar.fr-rq_warrior::after,.avatar.fr-rq_frost::after,.avatar.fr-rq_arcane::after,.avatar.fr-krathong::after,.avatar.fr-day1::after,.avatar.fr-day2::after,.avatar.fr-day3::after,.avatar.fr-day4::after,.avatar.fr-day5::after,.avatar.fr-wood::after,.avatar.fr-jade::after,.avatar.fr-neon::after,.avatar.fr-sakuraf::after,.avatar.fr-voidf::after{content:''!important;position:absolute!important;inset:-72%!important;top:-72%!important;left:-72%!important;right:-72%!important;bottom:-72%!important;width:auto!important;height:auto!important;font-size:0!important;background:center/contain no-repeat;pointer-events:none;z-index:3;animation:frimg 2.6s ease-in-out infinite!important;transform:none!important;border:0!important;box-shadow:none!important}
+.avatar.fr-dragonk::before,.avatar.fr-cosmic::before,.avatar.fr-champ2::before,.avatar.fr-hellfire::before,.avatar.fr-demon::before,.avatar.fr-angel::before,.avatar.fr-kranok::before,.avatar.fr-arena::before,.avatar.fr-icecrown::before,.avatar.fr-thunder::before,.avatar.fr-rq_caravan::before,.avatar.fr-rq_sacred::before,.avatar.fr-rq_cursed::before,.avatar.fr-rq_wild::before,.avatar.fr-rq_warrior::before,.avatar.fr-rq_frost::before,.avatar.fr-rq_arcane::before,.avatar.fr-krathong::before,.avatar.fr-day1::before,.avatar.fr-day2::before,.avatar.fr-day3::before,.avatar.fr-day4::before,.avatar.fr-day5::before,.avatar.fr-wood::before,.avatar.fr-jade::before,.avatar.fr-neon::before,.avatar.fr-sakuraf::before,.avatar.fr-voidf::before{content:none!important;display:none!important}
+.avatar.fr-dragonk>*,.avatar.fr-cosmic>*,.avatar.fr-champ2>*,.avatar.fr-hellfire>*,.avatar.fr-demon>*,.avatar.fr-angel>*,.avatar.fr-kranok>*,.avatar.fr-arena>*,.avatar.fr-icecrown>*,.avatar.fr-thunder>*,.avatar.fr-rq_caravan>*,.avatar.fr-rq_sacred>*,.avatar.fr-rq_cursed>*,.avatar.fr-rq_wild>*,.avatar.fr-rq_warrior>*,.avatar.fr-rq_frost>*,.avatar.fr-rq_arcane>*,.avatar.fr-krathong>*,.avatar.fr-day1>*,.avatar.fr-day2>*,.avatar.fr-day3>*,.avatar.fr-day4>*,.avatar.fr-day5>*,.avatar.fr-wood>*,.avatar.fr-jade>*,.avatar.fr-neon>*,.avatar.fr-sakuraf>*,.avatar.fr-voidf>*{clip-path:circle(48%);border-radius:50%}
+.avatar.fr-dragonk::after{background-image:url(art/frm_dragonk.webp)}.avatar.fr-cosmic::after{background-image:url(art/frm_cosmic.webp)}.avatar.fr-champ2::after{background-image:url(art/frm_champ2.webp)}.avatar.fr-hellfire::after{background-image:url(art/frm_hellfire.webp)}.avatar.fr-demon::after{background-image:url(art/frm_demon.webp)}.avatar.fr-angel::after{background-image:url(art/frm_angel.webp)}.avatar.fr-kranok::after{background-image:url(art/frm_kranok.webp)}.avatar.fr-arena::after{background-image:url(art/frm_arena.webp)}.avatar.fr-arena::after{inset:-30%!important;top:-30%!important;left:-30%!important;right:-30%!important;bottom:-30%!important}.avatar.fr-arena>*{clip-path:inset(6% round 14%)!important;border-radius:14%!important}.avatar.fr-icecrown::after{background-image:url(art/frm_icecrown.webp)}.avatar.fr-thunder::after{background-image:url(art/frm_thunder.webp)}.avatar.fr-rq_caravan::after{background-image:url(art/frm_rq_caravan.webp)}.avatar.fr-rq_sacred::after{background-image:url(art/frm_rq_sacred.webp)}.avatar.fr-rq_cursed::after{background-image:url(art/frm_rq_cursed.webp)}.avatar.fr-rq_wild::after{background-image:url(art/frm_rq_wild.webp)}.avatar.fr-rq_warrior::after{background-image:url(art/frm_rq_warrior.webp)}.avatar.fr-rq_frost::after{background-image:url(art/frm_rq_frost.webp)}.avatar.fr-rq_arcane::after{background-image:url(art/frm_rq_arcane.webp)}.avatar.fr-krathong::after{background-image:url(art/frm_krathong.webp)}.avatar.fr-day1::after{background-image:url(art/frm_day1.webp)}.avatar.fr-day2::after{background-image:url(art/frm_day2.webp)}.avatar.fr-day3::after{background-image:url(art/frm_day3.webp)}.avatar.fr-day4::after{background-image:url(art/frm_day4.webp)}.avatar.fr-day5::after{background-image:url(art/frm_day5.webp)}.avatar.fr-wood::after{background-image:url(art/frm_wood.webp)}.avatar.fr-jade::after{background-image:url(art/frm_jade.webp)}.avatar.fr-neon::after{background-image:url(art/frm_neon.webp)}.avatar.fr-sakuraf::after{background-image:url(art/frm_sakuraf.webp)}.avatar.fr-voidf::after{background-image:url(art/frm_voidf.webp)}
 @keyframes frimg{0%,100%{filter:brightness(1) drop-shadow(0 0 2px rgba(255,220,140,.35))}50%{filter:brightness(1.18) drop-shadow(0 0 6px rgba(255,220,140,.7))}}
-.avatar.mini.fr-dragonk::after,.avatar.mini.fr-cosmic::after,.avatar.mini.fr-champ2::after,.avatar.mini.fr-hellfire::after,.avatar.mini.fr-demon::after,.avatar.mini.fr-angel::after,.avatar.mini.fr-kranok::after,.avatar.mini.fr-icecrown::after,.avatar.mini.fr-thunder::after,.avatar.mini.fr-rq_caravan::after,.avatar.mini.fr-rq_sacred::after,.avatar.mini.fr-rq_cursed::after,.avatar.mini.fr-rq_wild::after,.avatar.mini.fr-rq_warrior::after,.avatar.mini.fr-rq_frost::after,.avatar.mini.fr-rq_arcane::after,.avatar.mini.fr-krathong::after,.avatar.mini.fr-day1::after,.avatar.mini.fr-day2::after,.avatar.mini.fr-day3::after,.avatar.mini.fr-day4::after,.avatar.mini.fr-day5::after,.avatar.mini.fr-wood::after,.avatar.mini.fr-jade::after,.avatar.mini.fr-neon::after,.avatar.mini.fr-sakuraf::after,.avatar.mini.fr-voidf::after{inset:-60%!important;top:-60%!important;left:-60%!important;right:-60%!important;bottom:-60%!important}.avatar.fr-krathong::after{inset:-60%!important;top:-60%!important;left:-60%!important;right:-60%!important;bottom:-60%!important}.avatar.mini.fr-krathong::after{inset:-50%!important;top:-50%!important;left:-50%!important;right:-50%!important;bottom:-50%!important}.rka:has(.fr-dragonk,.fr-cosmic,.fr-champ2,.fr-hellfire,.fr-demon,.fr-angel,.fr-kranok,.fr-icecrown,.fr-thunder,.fr-rq_caravan,.fr-rq_sacred,.fr-rq_cursed,.fr-rq_wild,.fr-rq_warrior,.fr-rq_frost,.fr-rq_arcane,.fr-krathong,.fr-day1,.fr-day2,.fr-day3,.fr-day4,.fr-day5,.fr-wood,.fr-jade,.fr-neon,.fr-sakuraf,.fr-voidf){width:64px;margin-right:6px}
+.avatar.mini.fr-dragonk::after,.avatar.mini.fr-cosmic::after,.avatar.mini.fr-champ2::after,.avatar.mini.fr-hellfire::after,.avatar.mini.fr-demon::after,.avatar.mini.fr-angel::after,.avatar.mini.fr-kranok::after,.avatar.mini.fr-arena::after,.avatar.mini.fr-icecrown::after,.avatar.mini.fr-thunder::after,.avatar.mini.fr-rq_caravan::after,.avatar.mini.fr-rq_sacred::after,.avatar.mini.fr-rq_cursed::after,.avatar.mini.fr-rq_wild::after,.avatar.mini.fr-rq_warrior::after,.avatar.mini.fr-rq_frost::after,.avatar.mini.fr-rq_arcane::after,.avatar.mini.fr-krathong::after,.avatar.mini.fr-day1::after,.avatar.mini.fr-day2::after,.avatar.mini.fr-day3::after,.avatar.mini.fr-day4::after,.avatar.mini.fr-day5::after,.avatar.mini.fr-wood::after,.avatar.mini.fr-jade::after,.avatar.mini.fr-neon::after,.avatar.mini.fr-sakuraf::after,.avatar.mini.fr-voidf::after{inset:-60%!important;top:-60%!important;left:-60%!important;right:-60%!important;bottom:-60%!important}.avatar.fr-krathong::after{inset:-60%!important;top:-60%!important;left:-60%!important;right:-60%!important;bottom:-60%!important}.avatar.mini.fr-krathong::after{inset:-50%!important;top:-50%!important;left:-50%!important;right:-50%!important;bottom:-50%!important}.avatar.mini.fr-arena::after{inset:-26%!important;top:-26%!important;left:-26%!important;right:-26%!important;bottom:-26%!important}.rka:has(.fr-dragonk,.fr-cosmic,.fr-champ2,.fr-hellfire,.fr-demon,.fr-angel,.fr-kranok,.fr-arena,.fr-icecrown,.fr-thunder,.fr-rq_caravan,.fr-rq_sacred,.fr-rq_cursed,.fr-rq_wild,.fr-rq_warrior,.fr-rq_frost,.fr-rq_arcane,.fr-krathong,.fr-day1,.fr-day2,.fr-day3,.fr-day4,.fr-day5,.fr-wood,.fr-jade,.fr-neon,.fr-sakuraf,.fr-voidf){width:64px;margin-right:6px}
 .avatar.fr-wood{border-color:#a8763e;box-shadow:0 0 0 2px #5a3a17,inset 0 0 0 2px #7a5228}
 .avatar.fr-jade{border-color:#5fe0a0;box-shadow:0 0 0 2px #0d5a3a,0 0 10px rgba(95,224,160,.6)}
 .avatar.fr-neon{border-color:#ff3bd4;box-shadow:0 0 0 2px #2bf2ff,0 0 12px #ff3bd4,0 0 18px #2bf2ff;animation:frneon 1.5s ease-in-out infinite alternate}
@@ -1334,7 +1341,7 @@ button.ntm{font:inherit;color:inherit;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.95</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.96</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1387,7 +1394,7 @@ button.ntm{font:inherit;color:inherit;cursor:pointer;padding:0}
 <script>
 'use strict';
 
-/* ---------- ⏰ เวลาที่เชื่อถือได้: ยึดเวลาเซิร์ฟเวอร์ + performance.now กันเลื่อนนาฬิกา/เปลี่ยนโซนเวลา (v3.95) ---------- */
+/* ---------- ⏰ เวลาที่เชื่อถือได้: ยึดเวลาเซิร์ฟเวอร์ + performance.now กันเลื่อนนาฬิกา/เปลี่ยนโซนเวลา (v3.96) ---------- */
 const CLK=(function(){
   const dn=Date.now.bind(Date), pn=()=>performance.now(), TOL=15*60000, K='dq_clk_off', KR='dq_clk_rl';
   const web=typeof location!=='undefined' && /^https?:$/.test(location.protocol) && typeof fetch==='function';
@@ -1467,7 +1474,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.95 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.96 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1547,7 +1554,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.95 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.96 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -1893,7 +1900,7 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, mOut, vdk, revIn, mus
     else if (D==='march'){ if (s===0||s===4) DR.kick(t,0.8); if (s===2||s===6) DR.snare(t,0.6); if (fill) DR.snare(t,0.5+0.1*(s-4)); }
     else if (D==='drive'){ if (s%2===0) DR.kick(t); if (s===2||s===6) DR.snare(t); DR.hat(t,s%2?0.9:0.5,s%2?0.3:-0.3); if (s%4===1) DR.ohat(t,0.6); if (fill) DR.snare(t,0.6); }
     else if (D==='boss'){ if (s%2===0||s===3||s===7) DR.kick(t,s%2?0.7:1); if (s===2||s===6){ DR.snare(t); DR.clap(t,0.6); } DR.hat(t,0.8,s%2?0.35:-0.35); if (fill){ DR.tom(t,52-(s-4)*3,0.9); } } }
-  /* ระดับความดังต่อเพลง (v3.95): เพลงเดิน/เมืองดังขึ้น เพลงสู้/บอสเบาลง ให้ต่างกันราว 2 เท่าแทน 3.5 เท่า */
+  /* ระดับความดังต่อเพลง (v3.96): เพลงเดิน/เมืองดังขึ้น เพลงสู้/บอสเบาลง ให้ต่างกันราว 2 เท่าแทน 3.5 เท่า */
   const LEVZ={lava:0.5,desert:0.85,castle:0.8,abyss:0.85}, pos={};
   const LEV=k=>{ const [kind,z]=String(k||'').split(':'); return kind==='boss'?0.7:(kind==='battle'||kind==='arena'||kind==='dragon')?0.72:kind==='adv'?(LEVZ[z]||1.35):kind==='gacha'?2:1.4; };
   /* เปลี่ยนเพลง: เฟดเพลงเก่าออก เฟดเพลงใหม่เข้า และเล่นต่อจากห้องที่ค้างไว้ของเพลงนั้น (ไม่เริ่มใหม่ทุกครั้ง) */
@@ -1947,7 +1954,7 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, mOut, vdk, revIn, mus
     open:(t,d)=>{ tone(523,t,0.08,'triangle',0.07,d); tone(784,t+0.06,0.14,'triangle',0.07,d); },
   };
   function DRX(t,d){ noise(t,1.3,0.12,d,7000,0.4,3000,'highpass'); noise(t,1.5,0.06,rv(),6000,0.5); }
-  /* ความดังต่อเอฟเฟกต์ (v3.95): เสียงรางวัล/ฮีล/คอมโบ เดิมเบากว่าเสียงตีมาก จึงดันขึ้น · SFXDIP = หรี่เพลง [วินาที, ระดับ] ตอนเสียงสำคัญ */
+  /* ความดังต่อเอฟเฟกต์ (v3.96): เสียงรางวัล/ฮีล/คอมโบ เดิมเบากว่าเสียงตีมาก จึงดันขึ้น · SFXDIP = หรี่เพลง [วินาที, ระดับ] ตอนเสียงสำคัญ */
   const SFXV={legend:1.9,win:1.7,levelup:2.6,combo:4,heal:2.5,revive:2.8,reveal:2.6,magic:2.2,upgrade:2.8,lose:3,coin:3,kill:1.5,dodge:2.5,charge:2,open:2,start:2,error:2.5,click:1.5,pull:1.3,ult:1.5};
   const SFXDIP={legend:[1.4,0.4],win:[1.4,0.4],lose:[1.1,0.4],levelup:[0.8,0.5],reveal:[0.7,0.55],revive:[1,0.55]};
   function dip(sec,depth){ if (!ctx||!vdk||vdOn) return; const t=ctx.currentTime; try{ vdk.gain.cancelScheduledValues(t); vdk.gain.setTargetAtTime(depth,t,0.04); vdk.gain.setTargetAtTime(1,t+sec,0.2); }catch(e){} }
@@ -3175,7 +3182,7 @@ const COS = {
     {k:'dragonk',n:'ราชามังกรทอง',t:'l',rk:1,img:1,d:'ติดอันดับ 1 ตารางใดก็ได้'},{k:'cosmic',n:'ห้วงจักรวาล',t:'l',rk:3,img:1,d:'ติดอันดับ 1–3 ตารางใดก็ได้'},
     {k:'champ2',n:'ดาบไขว้แชมป์',t:'l',ar_r:1400,img:1,d:'คะแนนประลองถึง 1,400'},{k:'hellfire',n:'เพลิงนรกกะโหลก',t:'l',fl:350,img:1,d:'ไต่หอคอยไร้สิ้นสุดถึงชั้น 350'},
     {k:'demon',n:'ปีกจอมมาร',t:'l',md:60000,img:1},{k:'angel',n:'ปีกเทวทูต',t:'l',md:60000,img:1},
-    {k:'kranok',n:'กนกไทยทองคำ',t:'e',md:40000,img:1},{k:'icecrown',n:'มงกุฎน้ำแข็ง',t:'e',md:35000,img:1},{k:'thunder',n:'อัสนีบาต',t:'e',ar:1200,img:1},
+    {k:'kranok',n:'กนกไทยทองคำ',t:'e',md:40000,img:1},{k:'arena',n:'ผู้ชนะแห่งสังเวียน',t:'e',img:1,d:'แลกที่ร้านประลอง 1,500 เหรียญประลอง'},{k:'icecrown',n:'มงกุฎน้ำแข็ง',t:'e',md:35000,img:1},{k:'thunder',n:'อัสนีบาต',t:'e',ar:1200,img:1},
     {k:'wood',n:'ไม้แกะสลัก',t:'c',md:2500},{k:'jade',n:'หยกมรกต',t:'r',md:9000},{k:'neon',n:'นีออนไซเบอร์',t:'r',ar:300},
     {k:'sakuraf',n:'ซากุระบาน',t:'e',md:25000},{k:'flamef',n:'เพลิงนรก',t:'e',md:32000},{k:'voidf',n:'ห้วงมิติ',t:'e',ar:900},
     {k:'hofk',n:'ราชันหอคอย',t:'l',hof:1,d:'ขึ้นอันดับ 1 หอเกียรติยศหอคอยไร้สิ้นสุด (ตลอดกาล)'},{k:'hofl',n:'ตำนานหอคอย',t:'l',hof:3,d:'ขึ้นอันดับ 1–3 หอเกียรติยศหอคอยไร้สิ้นสุด (ตลอดกาล)'},
@@ -3596,7 +3603,7 @@ function normMeta(m){
   if (!m.idle) m.idle={st:1,sub:1,best:0,farm:false,gold:0,chestT:Date.now(),alt:{},hero:{}};
   if (!m.idle.hero2) m.idle.hero2={}; if (!m.eq) m.eq=eqDefault(); if (!m.skin) m.skin={}; if (!m.skins) m.skins={}; if (m.skinSh==null) m.skinSh=0; if (m.sktix==null) m.sktix=10; SKIN_EQ=m.skin;
   if (m.reroll){ m.medals+=20; m.reroll=false; }   // หินสุ่มวีรชนแบบเก่า (ซื้อล่วงหน้า) → คืนเหรียญตรา
-  if (!m.relics) m.relics=[]; { const seen=new Set(), worn=new Set(); m.relics.forEach((r,i)=>{ if (!r.uid||seen.has(r.uid)) r.uid=(r.uid||'r')+'_'+i; seen.add(r.uid); if (r.on){ if (worn.has(r.on)) r.on=null; else worn.add(r.on); } }); } if (m.rc==null) m.rc=30; if (m.ro==null) m.ro=5; if (m.rtix==null) m.rtix=5; if (m.rsh==null) m.rsh=0; if (m.rpity==null) m.rpity=0; if (m.gsh==null) m.gsh=0;   /* gsh = เศษวีรชนสีทอง (v3.95) ใช้แทนเศษของวีรชนตัวไหนก็ได้ตอนอัปดาว */
+  if (!m.relics) m.relics=[]; { const seen=new Set(), worn=new Set(); m.relics.forEach((r,i)=>{ if (!r.uid||seen.has(r.uid)) r.uid=(r.uid||'r')+'_'+i; seen.add(r.uid); if (r.on){ if (worn.has(r.on)) r.on=null; else worn.add(r.on); } }); } if (m.rc==null) m.rc=30; if (m.ro==null) m.ro=5; if (m.rtix==null) m.rtix=5; if (m.rsh==null) m.rsh=0; if (m.rpity==null) m.rpity=0; if (m.gsh==null) m.gsh=0;   /* gsh = เศษวีรชนสีทอง (v3.96) ใช้แทนเศษของวีรชนตัวไหนก็ได้ตอนอัปดาว */
   IDLE_CLS.forEach(c=>{ if (!m.idle.alt[c]) m.idle.alt[c]={atk:0,hp:0,spd:0,cnt:0}; });
   if (!m.idle.v2){ if ((m.idle.best||0)>0) IDLE_CLS.forEach(c=>{ if (m.idle.best>=IDLE_UNLOCK[c] && !m.idle.hero[c]) m.idle.hero[c]='_c1'; }); m.idle.v2=1; }
   return m;
@@ -3730,7 +3737,7 @@ function gshopStock(m){ const G=gemDay(m), r=seedRng('gshop-'+G.d+'-'+(m.name||'
   const nd=1+(r()<0.5?1:0); for (let j=0;j<nd;j++){ const i=Math.floor(r()*out.length); out[i]=Object.assign({},out[i],{off:10*(1+Math.floor(r()*5))}); }
   return out.map(x=>Object.assign({},x,{price:Math.round(x.p*(1-(x.off||0)/100))})); }
 const GSHOP_RR = n => 20+10*n;
-/* ===== v3.95 ภารกิจรายวัน/รายสัปดาห์ + สมุดสะสม (ส่วนข้อมูล) ===== */
+/* ===== v3.96 ภารกิจรายวัน/รายสัปดาห์ + สมุดสะสม (ส่วนข้อมูล) ===== */
 const MIS = [
   {id:'login', k:'login', need:1, pts:10, n:'เข้าเกม', ic:'📅', art:'ui_weekly'},
   {id:'chest', k:'chest', need:1, pts:10, n:'รับหีบออฟไลน์', ic:'🎁', art:'ui_chest', go:['ichest','']},
@@ -3832,7 +3839,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.95</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.96</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -4093,7 +4100,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.95'; let updSkip='', updT=0;
+  const GAME_VER='v3.96'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4191,7 +4198,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.95<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.96<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4816,16 +4823,27 @@ if (typeof document !== 'undefined') (function(){
       <div class="sumbox"><h3>📊 อัตราออกตู้สกิน</h3>${SKIN_RATE.map(([k,n,p])=>`<div class="sumr"><span>${k==='sh'?`เศษสกิน x${n}`:`สกิน${SKIN_T[k].name} (สุ่มจากทุกวีรชน)`}</span><b>${p}%</b></div>`).join('')}
         <div class="sumr"><span>ได้สกินซ้ำ</span><b style="font-weight:500">คืนเศษ ${SKIN_T.n.refund}/${SKIN_T.r.refund}/${SKIN_T.l.refund}</b></div>
         <div class="sumr"><span>ได้ตั๋วสกินจาก</span><b style="font-weight:500;text-align:right">ชนะบอสเฝ้าเมือง ครั้งละ 2 ใบ</b></div></div>`; }
-  function skinShopHtml(m){ if (!skSel) skSel = SKIN_IDS.find(id=>m.chars[id]) || SKIN_IDS[0]; const S=skinsOf(skSel);
-    const strip=SKIN_IDS.map(id=>`<button class="hst ${id===skSel?'on':''} ${m.chars[id]?'':'dim'}" data-act="sksel" data-k="${id}">${charArt(ALLCHARS[id].c,false,true)}</button>`).join('');
+  /* ร้านแลกสกิน (v3.96): เลือกอาชีพ → ตารางวีรชนของอาชีพนั้น (ไม่มีแถบเลื่อนข้าง จึงไม่เด้งกลับตัวแรก) → สกิน 3 ชุด */
+  let skCls=null;
+  const SK_CLS=['tank','warrior','mage','support','archer','assassin'];
+  function skinShopHtml(m){ if (!skSel||!ALLCHARS[skSel]) skSel = SKIN_IDS.find(id=>m.chars[id]) || SKIN_IDS[0];
+    if (!skCls||!SK_CLS.includes(skCls)) skCls=heroIdleCls(skSel)||'tank';
+    const inCls=SKIN_IDS.filter(id=>heroIdleCls(id)===skCls).sort((x,y)=>(!!m.chars[y]-!!m.chars[x]));
+    if (!inCls.includes(skSel)&&inCls.length) skSel=inCls[0];
+    const S=skinsOf(skSel), cnt=id=>['n','r','l'].filter(t=>m.skins[id+'_'+t]).length;
+    const chips=SK_CLS.map(c=>`<button class="skcl ${c===skCls?'on':''}" data-act="skcls" data-k="${c}"><i>${clsIco(c)}</i><span>${CLASSES[c].name}</span></button>`).join('');
+    const grid=inCls.map(id=>{ const n=cnt(id); return `<button class="skh2 ${id===skSel?'on':''} ${m.chars[id]?'':'dim'}" data-act="sksel" data-k="${id}">${charArt(ALLCHARS[id].c,false,true)}<b>${cName(m,id).split(' ')[0]}</b><small class="${n===3?'full':''}">${n}/3</small></button>`; }).join('');
     const card=t=>{ const own=!!m.skins[skSel+'_'+t], pr=SKIN_T[t].price;
       return `<div class="skshop tb-b-${t}"><div class="ski">${skinImg(skSel,t)}</div><div class="skn">${S[t].name}</div>${tBadge(t)}
-        <div class="row2 tight"><button class="mini" data-act="sktry" data-k="${skSel}" data-t="${t}">👁 ลอง</button>
-        ${own?'<span class="tag">มีแล้ว</span>':`<button class="mini ${m.skinSh>=pr?'':'off'}" data-act="skbuy" data-k="${skSel}" data-t="${t}">🧵 ${pr}</button>`}</div></div>`; };
+        <div class="skbt"><button class="mini" data-act="sktry" data-k="${skSel}" data-t="${t}">👁 ลอง</button>
+        ${own?'<span class="tag skown">✔ มีแล้ว</span>':`<button class="mini ${m.skinSh>=pr?'':'off'}" data-act="skbuy" data-k="${skSel}" data-t="${t}">🧵 ${pr}</button>`}</div></div>`; };
+    const a=ALLCHARS[skSel];
     return `<div class="skcur"><span>🧵 เศษสกิน <b>${m.skinSh}</b></span><span>🎀 ตั๋วสกิน <b>${m.sktix}</b></span></div>
-      <div class="sumbox"><h3>🧵 ร้านแลกสกิน</h3><div class="hstrip">${strip}</div>
-      <div class="csd" style="margin:4px 0">${ALLCHARS[skSel].c.name}${m.chars[skSel]?'':' · ยังไม่มีวีรชนตัวนี้ (แลกเก็บไว้ได้)'}</div>
-      <div class="skgrid">${['n','r','l'].map(card).join('')}</div></div>
+      <div class="sumbox"><h3>🧵 ร้านแลกสกิน</h3>
+        <div class="skcls">${chips}</div>
+        <div class="skhg">${grid}</div></div>
+      <div class="sumbox"><div class="skhd"><b>${cName(m,skSel)}</b><small>${elIcon(a.c.el)} ธาตุ${ELEMENTS[a.c.el].name} · มีสกิน ${cnt(skSel)}/3${m.chars[skSel]?'':' · ยังไม่มีวีรชนตัวนี้ (แลกเก็บไว้ได้)'}</small></div>
+        <div class="skgrid">${['n','r','l'].map(card).join('')}</div></div>
       <div class="srow" style="justify-content:center"><button class="mini" data-act="hub" data-k="gacha">🎀 ไปอัญเชิญสกิน</button></div>`; }
   function skinSumHtml(){ const best=lastSkin.some(r=>r.t==='l')?'l':lastSkin.some(r=>r.t==='r')?'r':lastSkin.some(r=>r.t==='n')?'n':'sh';
     return `<div class="ssum b-${best}" data-act="skclose"><div class="swd"><div class="wglow"></div><div class="wcab"><div class="wcrown">✦</div><div class="wd l"></div><div class="wd r"></div></div><div class="sburst"></div></div>
@@ -4844,6 +4862,7 @@ if (typeof document !== 'undefined') (function(){
   function skinAct(act,b){ const m=loadMeta();
     if (act==='goskin'){ hub='gacha'; gTab='sk'; render(); return true; }
     if (act==='sksel'){ skSel=b.dataset.k; render(); return true; }
+    if (act==='skcls'){ skCls=b.dataset.k; const L=SKIN_IDS.filter(id=>heroIdleCls(id)===skCls); skSel=L.find(id=>m.chars[id])||L[0]||skSel; render(); return true; }
     if (act==='sktry'){ tryPop={id:b.dataset.k,t:b.dataset.t}; render(); return true; }
     if (act==='trclose'){ tryPop=null; render(); return true; }
     if (act==='skclose'){ skSum=false; render(); return true; }
@@ -5799,17 +5818,18 @@ if (typeof document !== 'undefined') (function(){
     {id:'gsh',ic:uiIco('gsh','🌟'),n:'เศษวีรชนสีทอง ×1',d:'ใช้แทนเศษวีรชนตัวไหนก็ได้',p:150,lim:5,give:m=>{ m.gsh=(m.gsh||0)+1; }},
     {id:'sktix',ic:'🎀',n:'ตั๋วสกิน ×1',p:120,lim:3,give:m=>{ m.sktix=(m.sktix||0)+1; }},
     {id:'rtix',ic:'🏺',n:'ตั๋วเรลิก ×1',p:140,lim:3,give:m=>{ m.rtix=(m.rtix||0)+1; }},
+    {id:'frame',ic:'<img class="uiico" src="art/frm_arena.webp" alt="">',n:'กรอบโปรไฟล์ ผู้ชนะแห่งสังเวียน',d:'ซื้อได้ครั้งเดียว · ใส่ได้ที่หน้าตกแต่งโปรไฟล์',p:1500,lim:1,once:m=>!!((m.cos||{})['frame:arena']),give:m=>{ (m.cos=m.cos||{})['frame:arena']=1; return 'ได้กรอบโปรไฟล์ ผู้ชนะแห่งสังเวียน แล้ว! แตะรูปโปรไฟล์ที่หน้าเมืองเพื่อเปลี่ยนกรอบ'; }},
   ];
   /* เนื้อหาร้านประลอง (ใช้ในแท็บ PvP ของหน้าร้านค้า) */
   function arShopInner(m){ const A=arState(m);
     return `<div class="sumbox arshop"><div class="arcoin">⚜️ เหรียญประลอง <b>${fmt(A.coin||0)}</b></div>${AR.shopMsg?`<div class="hubmsg">${AR.shopMsg}</div>`:''}
-      <div class="arsgrid">${AR_SHOP.map(x=>{ const used=A.shop.b[x.id]||0, left=x.lim-used, ok=left>0&&(A.coin||0)>=x.p; return `<button class="arsit ${left<=0?'sold':''}" data-act="${ok?'arnbuy':'noop'}" data-k="${x.id}" ${ok?'':'style="opacity:.55"'}><i>${x.ic}</i><b>${x.n}</b>${x.d?`<small>${x.d}</small>`:''}<span class="arsp">⚜️ ${fmt(x.p)}</span><small>${left>0?`เหลือ ${left}/${x.lim} สัปดาห์นี้`:'หมดแล้ว รีเซ็ตสัปดาห์หน้า'}</small></button>`; }).join('')}</div>
+      <div class="arsgrid">${AR_SHOP.map(x=>{ const used=A.shop.b[x.id]||0, own=!!(x.once&&x.once(m)), left=own?0:x.lim-used, ok=left>0&&(A.coin||0)>=x.p; return `<button class="arsit ${left<=0?'sold':''}" data-act="${ok?'arnbuy':'noop'}" data-k="${x.id}" ${ok?'':'style="opacity:.55"'}><i>${x.ic}</i><b>${x.n}</b>${x.d?`<small>${x.d}</small>`:''}<span class="arsp">⚜️ ${fmt(x.p)}</span><small>${x.once?(own?'มีแล้ว':'ซื้อได้ครั้งเดียว'):left>0?`เหลือ ${left}/${x.lim} สัปดาห์นี้`:'หมดแล้ว รีเซ็ตสัปดาห์หน้า'}</small></button>`; }).join('')}</div>
       <div class="csd">ได้เหรียญจากสนามประลอง: ชนะ ⚜️${AR_COIN.win} · แพ้ ⚜️${AR_COIN.lose} · ชนะครั้งแรกของวัน +⚜️${AR_COIN.first} · จำกัดจำนวนซื้อรีเซ็ตทุกวันจันทร์</div>
       <button class="choice alt wide" data-act="sysgo" data-a="arnopen" data-k="" style="width:100%"><span>🏟️ ไปสนามประลอง ▶</span></button></div>`; }
   function arShopHtml(m){ const A=arState(m);
     return `<div class="pop-bg" data-act="arnshopc"><div class="pop altpop arshop" data-act="noop"><div class="pop-h">🛒 <b>ร้านประลอง</b></div>
       <div class="arcoin">⚜️ เหรียญประลอง <b>${fmt(A.coin||0)}</b></div>${AR.shopMsg?`<div class="hubmsg">${AR.shopMsg}</div>`:''}
-      <div class="arsgrid">${AR_SHOP.map(x=>{ const used=A.shop.b[x.id]||0, left=x.lim-used, ok=left>0&&(A.coin||0)>=x.p; return `<button class="arsit ${left<=0?'sold':''}" data-act="${ok?'arnbuy':'noop'}" data-k="${x.id}" ${ok?'':'style="opacity:.55"'}><i>${x.ic}</i><b>${x.n}</b>${x.d?`<small>${x.d}</small>`:''}<span class="arsp">⚜️ ${fmt(x.p)}</span><small>${left>0?`เหลือ ${left}/${x.lim} สัปดาห์นี้`:'หมดแล้ว รีเซ็ตสัปดาห์หน้า'}</small></button>`; }).join('')}</div>
+      <div class="arsgrid">${AR_SHOP.map(x=>{ const used=A.shop.b[x.id]||0, own=!!(x.once&&x.once(m)), left=own?0:x.lim-used, ok=left>0&&(A.coin||0)>=x.p; return `<button class="arsit ${left<=0?'sold':''}" data-act="${ok?'arnbuy':'noop'}" data-k="${x.id}" ${ok?'':'style="opacity:.55"'}><i>${x.ic}</i><b>${x.n}</b>${x.d?`<small>${x.d}</small>`:''}<span class="arsp">⚜️ ${fmt(x.p)}</span><small>${x.once?(own?'มีแล้ว':'ซื้อได้ครั้งเดียว'):left>0?`เหลือ ${left}/${x.lim} สัปดาห์นี้`:'หมดแล้ว รีเซ็ตสัปดาห์หน้า'}</small></button>`; }).join('')}</div>
       <div class="csd">ได้เหรียญจากการประลอง: ชนะ ⚜️${AR_COIN.win} · แพ้ ⚜️${AR_COIN.lose} · ชนะครั้งแรกของวัน +⚜️${AR_COIN.first} · จำกัดจำนวนซื้อรีเซ็ตทุกวันจันทร์</div>
       <button class="choice alt" data-act="arnshopc"><span>ปิด</span></button></div></div>`; }
   function hubArena(m){ const A=arState(m), own=arOwn(m), C=window.__dqCloud, li=!!(C&&C.auth);
@@ -5853,12 +5873,12 @@ if (typeof document !== 'undefined') (function(){
     if (act==='arnshop'){ AR.shop=true; AR.shopMsg=''; render(); return true; }
     if (act==='arnshopc'){ AR.shop=false; AR.shopMsg=''; render(); return true; }
     if (act==='arnrank'){ hub='rank'; rkTab='arena'; rkSel=null; render(); window.scrollTo(0,0); return true; }
-    if (act==='arnbuy'){ const x=AR_SHOP.find(y=>y.id===b.dataset.k); if (!x) return true; const used=A.shop.b[x.id]||0; if (used>=x.lim||(A.coin||0)<x.p) return true;
+    if (act==='arnbuy'){ const x=AR_SHOP.find(y=>y.id===b.dataset.k); if (!x) return true; const used=A.shop.b[x.id]||0; if (used>=x.lim||(A.coin||0)<x.p||(x.once&&x.once(m))) return true;
       A.coin-=x.p; A.shop.b[x.id]=used+1; const t=x.give(m); storeMeta(m); AR.shopMsg='✅ '+(t||'ได้ '+x.n); SND.sfx&&SND.sfx('coin'); render(); return true; }
     if (act==='arngo'){ hubMsg=''; arStart(+b.dataset.i); return true; }
     if (act==='arnskip'){ arSkip(); return true; }
     return false; }
-  /* ===== v3.95 หน้าภารกิจ (รายวัน / รายสัปดาห์ / ล็อกอิน 7 วัน) + สมุดสะสม ===== */
+  /* ===== v3.96 หน้าภารกิจ (รายวัน / รายสัปดาห์ / ล็อกอิน 7 วัน) + สมุดสะสม ===== */
   let msTab='day', bkTab='hero', bkPop=null;
   const xGold = m => { try{ return Math.max(5000, Math.round(idleRate(m)*120)); }catch(e){ return 5000; } };   /* ทองเมือง = รายได้หีบ 2 ชั่วโมง */
   /* ให้รางวัลแบบรวม: คืนข้อความสรุป */
@@ -6104,7 +6124,7 @@ if (typeof document !== 'undefined') (function(){
       ['orb',uiIco('orb','🔮'),'ลูกแก้วลึกลับ',m.orbs||0,`พบในหอคอยไร้สิ้นสุด สะสมครบ ${CONFIG.orbNeed} ลูกจะเกิดเรื่องพิเศษ…`,'',''],
       ['prep',uiIco('prep','🎒'),'ถุงเสบียง',m.prep?1:0,m.prep?`ข้างในมี ${m.prep.gold?'ทอง '+fmt(m.prep.gold):RUNE[m.prep.rune].name} ใช้ตอนเริ่มรอบถัดไป`:'ซื้อได้ที่หน้าเตรียมตัวก่อนเข้าหอคอย','adv:prep','หน้าเตรียมตัว'],
     ]; }
-  /* กระเป๋าแท็บไอเทม (v3.95): จัดเป็นหมวด ซ่อนของที่มี 0 และซ่อนหมวดที่ว่าง */
+  /* กระเป๋าแท็บไอเทม (v3.96): จัดเป็นหมวด ซ่อนของที่มี 0 และซ่อนหมวดที่ว่าง */
   const BAG_GROUPS=[['💰 เงิน',['gem','medal','gold','dust','arcoin','scale']],['🎟️ ตั๋ว',['ticket','sktix','rtix','eqtix']],['⭐ วีรชนและสกิน',['gsh','skinsh']],['🏺 เรลิก',['rsh','rc','ro']],['🐾 วิญญาณ',['egg2','egg1','egg0','ess']],['🎒 อื่นๆ',['energy','orb','prep']]];
   function bagItemTab(m){ const L=bagItems(m).filter(x=>x[3]>0), it=L.find(x=>x[0]===bagItem), by={}; L.forEach(x=>by[x[0]]=x);
     const used=new Set(), cell=([k,ic,n,c])=>`<button class="bitem ${bagItem===k?'sel':''}" data-act="bagitem" data-k="${k}"><span class="bic">${ic}</span><b>${fmt(c)}</b><small>${n}</small></button>`;
@@ -6890,7 +6910,7 @@ if (typeof document !== 'undefined') (function(){
   async function userReq(path,opt){ if (!await fresh()) throw new Error('หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่');
     try{ return await req(path,opt,true); }catch(e){ if (e.status===401){ auth.expires_at=0; if (await fresh()) return await req(path,opt,true); } throw e; } }
   const pull=async()=>{ const r=await userReq(`/rest/v1/saves?select=data,updated_at&user_id=eq.${auth.user.id}`,{method:'GET'}); return r&&r[0]||null; };
-  /* กันเซฟทับกัน (v3.95): ก่อนส่งเซฟ เช็กว่าเซฟบนบัญชีถูกเครื่องอื่นเขียนหลังจากที่เครื่องนี้ซิงก์ครั้งล่าสุดหรือไม่ */
+  /* กันเซฟทับกัน (v3.96): ก่อนส่งเซฟ เช็กว่าเซฟบนบัญชีถูกเครื่องอื่นเขียนหลังจากที่เครื่องนี้ซิงก์ครั้งล่าสุดหรือไม่ */
   const K_TRY='dq_cloud_try'; let stale=false, chkAt=0;
   const tsOf=k=>Date.parse(get(k)||0)||0;
   const mineTs=ct=>{ const near=k=>{ const v=tsOf(k); return v>0&&Math.abs(ct-v)<=1000; }; return near(K_TS)||near(K_TRY); };
