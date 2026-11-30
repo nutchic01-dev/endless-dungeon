@@ -1361,7 +1361,7 @@ button.ntm{font:inherit;color:inherit;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
-<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.97</div>
+<div id="dqload"><div class="ldbg"></div><div class="ldsh"></div><div class="ldver">v3.98</div>
 <div class="ldlogo"><div class="l1">ผู้กล้าแห่ง</div><div class="l2"><span data-t="ดันเจี้ยน">ดันเจี้ยน</span><br><span data-t="ไร้สิ้นสุด">ไร้สิ้นสุด</span></div></div>
 <div class="ldbot"><div class="ldbar"><div class="ldfill"></div><img class="ldrun" src="art/char_leo.webp" alt=""></div>
 <div class="ldtxt">กำลังเปิดประตูดันเจี้ยน…</div><div class="ldtap">✦ แตะเพื่อเริ่มผจญภัย ✦</div><div class="ldtip"></div></div></div>
@@ -1414,7 +1414,7 @@ button.ntm{font:inherit;color:inherit;cursor:pointer;padding:0}
 <script>
 'use strict';
 
-/* ---------- ⏰ เวลาที่เชื่อถือได้: ยึดเวลาเซิร์ฟเวอร์ + performance.now กันเลื่อนนาฬิกา/เปลี่ยนโซนเวลา (v3.97) ---------- */
+/* ---------- ⏰ เวลาที่เชื่อถือได้: ยึดเวลาเซิร์ฟเวอร์ + performance.now กันเลื่อนนาฬิกา/เปลี่ยนโซนเวลา (v3.98) ---------- */
 const CLK=(function(){
   const dn=Date.now.bind(Date), pn=()=>performance.now(), TOL=15*60000, K='dq_clk_off', KR='dq_clk_rl';
   const web=typeof location!=='undefined' && /^https?:$/.test(location.protocol) && typeof fetch==='function';
@@ -1494,7 +1494,7 @@ const CLASSES = {
   assassin:{name:'นักฆ่า',icon:'🗡️',type:'phy',m:{hp:0.8,atk:1.3,def:0.75},cri:15,cridmg:30,spd:20,desc:'เร็ว คริแรง หลบด้วยม่านควัน',novice:'เงาฝึกหัด',skills:[
     {name:'แทงข้างหลัง',cd:3,kind:'dmg',mult:2.2},{name:'ม่านควัน',cd:4,kind:'smoke'}]},
 };
-/* v3.97 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
+/* v3.98 วีรชนชุดใหม่ 12 ตัว (ผู้ถูกหอคอยสาป) */
 const NEW_HEROES = ['fern','morgan','ken','rashid','thor','sylvan','ember','gaia','rock','nerea','wesp','kurenai'];
 const NEW_HERO_TS = Date.parse('2026-11-29T05:00:00+07:00');
 /* ตัวละครคลาส 2 (ต้นแบบ: สายละ 2 ปกติ + 1 พิเศษ) */
@@ -1574,7 +1574,7 @@ const HIDDEN = {
   smith:{need:8,by:'pen', cls:{name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',type:'phy',m:{hp:1.3,atk:1.3,def:1.2},skills:[{name:'ค้อนทุบเกราะ',cd:3,kind:'dmg',mult:2.0,shred:0.1},{name:'ตีดาบให้ทีม',cd:5,kind:'buff',atk:0.15,turns:3}]},
     char:{id:'smith',el:'fire',name:'ช่างตีเหล็กตำนาน',icon:'🧑‍🏭',sp:true,hidden:true,s:[{name:'ค้อนเพลิง',cd:4,kind:'dmg',mult:2.8,pen:40,dot:0.3},{name:'ค้อนแห่งตำนาน',cd:6,kind:'dmg',mult:5.0,pen:60,shred:0.25}]}},
 };
-Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.97 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
+Object.entries(HIDDEN).forEach(([k,h])=>{ const mm=h.cls.m; h.cls.m={hp:+(mm.hp*1.05).toFixed(3),atk:+(mm.atk*1.05).toFixed(3),def:+(mm.def*1.05).toFixed(3)}; /* v3.98 ลดจาก ×1.15 (ยังสูงกว่าอาชีพปกติ 8-15%) */ CLASSES[k] = Object.assign({hidden:true, desc:'อาชีพลับ'}, h.cls); });   // อาชีพลับ: ค่าพลังพื้นฐาน +15%
 /* =========================================================
    สกิล v2: คลาส 1 = 2 สกิล (เลเวลเดียวกัน) · คลาส 2 = สกิลอาชีพรวม + พาสซีฟ + สกิล 3 + อัลติเมท
    ค่าในข้อมูลคือค่าที่ Lv.3 · tags: f=ไฟ h=หนัก t=สายฟ้า c=คริ
@@ -1920,7 +1920,7 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, mOut, vdk, revIn, mus
     else if (D==='march'){ if (s===0||s===4) DR.kick(t,0.8); if (s===2||s===6) DR.snare(t,0.6); if (fill) DR.snare(t,0.5+0.1*(s-4)); }
     else if (D==='drive'){ if (s%2===0) DR.kick(t); if (s===2||s===6) DR.snare(t); DR.hat(t,s%2?0.9:0.5,s%2?0.3:-0.3); if (s%4===1) DR.ohat(t,0.6); if (fill) DR.snare(t,0.6); }
     else if (D==='boss'){ if (s%2===0||s===3||s===7) DR.kick(t,s%2?0.7:1); if (s===2||s===6){ DR.snare(t); DR.clap(t,0.6); } DR.hat(t,0.8,s%2?0.35:-0.35); if (fill){ DR.tom(t,52-(s-4)*3,0.9); } } }
-  /* ระดับความดังต่อเพลง (v3.97): เพลงเดิน/เมืองดังขึ้น เพลงสู้/บอสเบาลง ให้ต่างกันราว 2 เท่าแทน 3.5 เท่า */
+  /* ระดับความดังต่อเพลง (v3.98): เพลงเดิน/เมืองดังขึ้น เพลงสู้/บอสเบาลง ให้ต่างกันราว 2 เท่าแทน 3.5 เท่า */
   const LEVZ={lava:0.5,desert:0.85,castle:0.8,abyss:0.85}, pos={};
   const LEV=k=>{ const [kind,z]=String(k||'').split(':'); return kind==='boss'?0.7:(kind==='battle'||kind==='arena'||kind==='dragon')?0.72:kind==='adv'?(LEVZ[z]||1.35):kind==='gacha'?2:1.4; };
   /* เปลี่ยนเพลง: เฟดเพลงเก่าออก เฟดเพลงใหม่เข้า และเล่นต่อจากห้องที่ค้างไว้ของเพลงนั้น (ไม่เริ่มใหม่ทุกครั้ง) */
@@ -1974,7 +1974,7 @@ const SND = (()=>{ let ctx=null, master, musG, sfxG, duck, mOut, vdk, revIn, mus
     open:(t,d)=>{ tone(523,t,0.08,'triangle',0.07,d); tone(784,t+0.06,0.14,'triangle',0.07,d); },
   };
   function DRX(t,d){ noise(t,1.3,0.12,d,7000,0.4,3000,'highpass'); noise(t,1.5,0.06,rv(),6000,0.5); }
-  /* ความดังต่อเอฟเฟกต์ (v3.97): เสียงรางวัล/ฮีล/คอมโบ เดิมเบากว่าเสียงตีมาก จึงดันขึ้น · SFXDIP = หรี่เพลง [วินาที, ระดับ] ตอนเสียงสำคัญ */
+  /* ความดังต่อเอฟเฟกต์ (v3.98): เสียงรางวัล/ฮีล/คอมโบ เดิมเบากว่าเสียงตีมาก จึงดันขึ้น · SFXDIP = หรี่เพลง [วินาที, ระดับ] ตอนเสียงสำคัญ */
   const SFXV={legend:1.9,win:1.7,levelup:2.6,combo:4,heal:2.5,revive:2.8,reveal:2.6,magic:2.2,upgrade:2.8,lose:3,coin:3,kill:1.5,dodge:2.5,charge:2,open:2,start:2,error:2.5,click:1.5,pull:1.3,ult:1.5};
   const SFXDIP={legend:[1.4,0.4],win:[1.4,0.4],lose:[1.1,0.4],levelup:[0.8,0.5],reveal:[0.7,0.55],revive:[1,0.55]};
   function dip(sec,depth){ if (!ctx||!vdk||vdOn) return; const t=ctx.currentTime; try{ vdk.gain.cancelScheduledValues(t); vdk.gain.setTargetAtTime(depth,t,0.04); vdk.gain.setTargetAtTime(1,t+sec,0.2); }catch(e){} }
@@ -2578,7 +2578,28 @@ function battle(mons){
 const Q_GAP = [6,12];   // จำนวนชั้นระหว่างแต่ละตอนของเควส
 function qNext(text, cls='good'){ const q=S.q; q.step++; q.next=S.floor+Q_GAP[0]+Math.floor(rng()*(Q_GAP[1]-Q_GAP[0]+1)); done(`📜 ${text}`, cls); }
 function qEnd(text, cls='good'){ S.qDone=(S.qDone||[]).concat(S.q.id); S.q=null; S.qCool=S.floor+15; done(`📜 ${text}`, cls); }
-const RIDDLES = [['อะไรเอ่ย ยิ่งขุดออก ยิ่งใหญ่ขึ้น','หลุม'],['อะไรเอ่ย มีเข็มแต่เย็บผ้าไม่ได้','นาฬิกา'],['อะไรเอ่ย มีฟันแต่กัดไม่ได้','หวี'],['อะไรเอ่ย ขึ้นแล้วไม่เคยลง','อายุ'],['อะไรเอ่ย มีตาแต่มองไม่เห็น','เข็ม'],['อะไรเอ่ย ยิ่งเช็ดตัวคนอื่นแห้ง ตัวเองยิ่งเปียก','ผ้าเช็ดตัว'],['อะไรเอ่ย มีสี่ขาแต่เดินไม่ได้','โต๊ะ'],['อะไรเอ่ย ยิ่งมีมาก ยิ่งมองไม่เห็น','ความมืด'],['อะไรเอ่ย เป็นของเรา แต่คนอื่นใช้มากกว่า','ชื่อ'],['อะไรเอ่ย ตัวเล็กนิดเดียว แต่ช้างยังกลัว','หนู'],['อะไรเอ่ย ยิ่งแบ่ง ยิ่งเพิ่มขึ้น','ความสุข'],['อะไรเอ่ย มีปีกแต่บินไม่ได้ มีหางแต่ไม่ใช่สัตว์','เครื่องบินกระดาษ']];
+const RIDDLES = [
+  ['พ่อค้าขายยา 3 ขวด 50 ทอง ถ้าจะซื้อ 12 ขวด ต้องจ่ายกี่ทอง','200 ทอง','150 ทอง','250 ทอง'],
+  ['นักรบฟันได้ครั้งละ 15 มอนสเตอร์มีเลือด 100 ต้องฟันอย่างน้อยกี่ครั้งจึงล้ม','7 ครั้ง','6 ครั้ง','8 ครั้ง'],
+  ['ลำดับรูน 3, 6, 11, 18, 27 ตัวถัดไปคือเลขอะไร','38','36','40'],
+  ['ลำดับรูน 1, 1, 2, 3, 5, 8 ตัวถัดไปคือเลขอะไร','13','11','12'],
+  ['ธาตุน้ำชนะธาตุไฟ ธาตุไฟชนะธาตุไม้ แล้วธาตุไม้ชนะธาตุอะไร','ธาตุดิน','ธาตุน้ำ','ธาตุแสง'],
+  ['ศัตรูเป็นธาตุน้ำ ควรส่งวีรชนธาตุใดไปสู้จึงได้เปรียบ','ธาตุดิน','ธาตุไฟ','ธาตุไม้'],
+  ['ข้ามีเมืองแต่ไม่มีบ้าน มีป่าแต่ไม่มีต้นไม้ มีแม่น้ำแต่ไม่มีน้ำ ข้าคืออะไร','แผนที่','กระจกเงา','ทะเลทราย'],
+  ['ยามสองคน คนหนึ่งพูดจริงเสมอ อีกคนโกหกเสมอ ยามคนแรกพูดว่า "เราสองคนเป็นคนโกหกทั้งคู่" ยามคนแรกเป็นคนแบบไหน','คนโกหก','คนพูดจริง','ไม่มีทางรู้ได้'],
+  ['หอยทากปีนกำแพงสูง 10 ศอก กลางวันปีนขึ้น 3 ศอก กลางคืนไถลลง 2 ศอก จะถึงยอดในวันที่เท่าไร','วันที่ 8','วันที่ 10','วันที่ 7'],
+  ['มีเหรียญ 9 เหรียญ ในนั้นมีเหรียญปลอม 1 เหรียญที่เบากว่า ต้องใช้ตาชั่งสองแขนอย่างน้อยกี่ครั้งจึงหาเจอแน่นอน','2 ครั้ง','3 ครั้ง','4 ครั้ง'],
+  ['พ่อของลีโอมีลูก 3 คน คนแรกชื่อหนึ่ง คนที่สองชื่อสอง คนที่สามชื่ออะไร','ลีโอ','สาม','สี่'],
+  ['ข้าเดินหน้าเสมอ ไม่เคยถอยหลัง แม้แต่ราชาก็สั่งให้ข้าหยุดไม่ได้ ข้าคืออะไร','เวลา','แม่น้ำ','กองทัพ'],
+  ['หีบ 3 ใบมีป้ายติดไว้ หีบทอง: "สมบัติอยู่ในนี้" หีบเงิน: "สมบัติไม่อยู่ในนี้" หีบทองแดง: "สมบัติไม่อยู่ในหีบทอง" มีป้ายที่พูดจริงเพียงป้ายเดียว สมบัติอยู่ในหีบใด','หีบเงิน','หีบทอง','หีบทองแดง'],
+  ['อัศวิน 5 คนจับมือทักทายกันครบทุกคู่ คู่ละ 1 ครั้ง รวมจับมือกันกี่ครั้ง','10 ครั้ง','20 ครั้ง','25 ครั้ง'],
+  ['ถ้า "เมื่อวานของวันพรุ่งนี้" คือวันพุธ วันนี้คือวันอะไร','วันพุธ','วันอังคาร','วันพฤหัสบดี'],
+  ['มังกร 3 หัว แต่ละหัวพ่นไฟได้วันละ 4 ครั้ง ภายใน 5 วันมังกรพ่นไฟได้ทั้งหมดกี่ครั้ง','60 ครั้ง','35 ครั้ง','12 ครั้ง'],
+  ['นักเวทร่ายคาถาทุก 3 วินาที นักธนูยิงทุก 4 วินาที ถ้าเริ่มโจมตีพร้อมกัน อีกกี่วินาทีจึงจะโจมตีพร้อมกันอีกครั้ง','12 วินาที','7 วินาที','24 วินาที'],
+  ['สิ่งใดที่ยิ่งแบ่งให้ผู้อื่น ของตัวเองก็ไม่ลดลงเลย','ความรู้','ทองคำ','เสบียง'],
+  ['ผู้กล้ามีทอง 100 ซื้อดาบราคา 60 แล้วขายคืนได้ครึ่งราคา ตอนนี้ผู้กล้ามีทองเท่าไร','70 ทอง','40 ทอง','90 ทอง'],
+  ['บอสมีเลือด 1,000 ทุกเทิร์นโดนตี 150 แล้วฟื้นเลือด 50 (ถ้ายังไม่ล้ม) ต้องตีกี่เทิร์นบอสจึงล้ม','10 เทิร์น','9 เทิร์น','7 เทิร์น'],
+];
 /* มินิเกมตกปลา: เข็มวิ่งไปมา กดตอนอยู่ในช่องเขียว (ตำแหน่งคำนวณจากเวลา ไม่ต้องรอแอนิเมชัน) */
 function fishPos(e){ const t=((typeof performance!=='undefined'?performance.now():Date.now())-(e.t0||0))/1000/e.dur; const p=t%2; return (p<1?p:2-p)*100; }
 function fishEv(q,title,icon,text,dur,zw,after,leave){ const z0=8+Math.floor(rng()*(84-zw)), e={title,icon,text:text+'\n<small class="gs">🎣 แตะ "ดึงเบ็ด!" ตอนเข็มอยู่ในช่องสีเขียว</small>', mini:'fish', dur, z0, zw};
@@ -2666,7 +2687,7 @@ const QUESTS = {
           {label:'คืนทองครึ่งหนึ่ง', sub:`เสีย ${fmt(Math.floor(S.gold/2))} ทอง`, alt:true, fn:()=>{ S.gold-=Math.floor(S.gold/2); qEnd('นักต้มตุ๋นรับทองแล้วหายตัวไป','bad'); }}]}; }
       return {title:'📜 นักต้มตุ๋นถ้วยสามใบ (2/2)', icon:'🎩', text:q.flag==='lost'?'ชายหมวกสูงคนเดิมยิ้มกริ่ม "ขอบใจสำหรับทองคราวก่อน ข้าใจดี ขอแถมคำทำนายให้ฟรี ๆ"':'ชายหมวกสูงคนเดิมถอดหมวกคำนับ "ท่านไม่โลภเข้าบ่อนของข้า เป็นคนรอบคอบ ข้าจะให้คำทำนายฟรี"', choices:
         (()=>{ const all=trainOptions(F,2), lk=all.filter(o=>/คริ|เจาะ/.test(o.label)); return lk.concat(all.filter(o=>!lk.includes(o))).slice(0,2); })().map(o=>({label:`🔮 ${o.label}`, sub:'คำทำนายแห่งโชค', fn:()=>{ applyTrain(o); qEnd(`ได้รับคำทำนาย ${o.label}`); }}))}; }]},
-  sphinx:{name:'ปริศนาสฟิงซ์', steps:[0,1].map(n=>q=>{ if (!q.rd) q.rd=shuffle(RIDDLES.map((_,i)=>i)).slice(0,2); const R=RIDDLES[q.rd[n]], wrong=shuffle(RIDDLES.filter(x=>x[1]!==R[1]).map(x=>x[1])).slice(0,2), opts=shuffle([R[1],...wrong]);
+  sphinx:{name:'ปริศนาสฟิงซ์', steps:[0,1].map(n=>q=>{ if (!q.rd) q.rd=shuffle(RIDDLES.map((_,i)=>i)).slice(0,2); const R=RIDDLES[q.rd[n]], opts=shuffle([R[1],R[2],R[3]]);
     return {title:`📜 ปริศนาสฟิงซ์ (${n+1}/2)`, icon:'🦁', text:`${n?'สฟิงซ์ตัวเดิมปรากฏขวางทางอีกครั้ง':'สฟิงซ์ตัวใหญ่นอนขวางประตู ดวงตาเป็นประกาย'} "ตอบปริศนาของข้าให้ถูก แล้วจะได้รางวัล ถ้าผิด… เจ็บตัว!"\n\n❓ <b>${R[0]}</b>`, choices: opts.map(o=>({label:o, fn:()=>{
       if (o!==R[1]){ S.hp=Math.max(1,S.hp-stats().maxhp*0.2); return qEnd(`ผิด! คำตอบคือ "${R[1]}" สฟิงซ์ตะปบ HP -20%`,'bad'); }
       if (!n) return qNext('ถูกต้อง! สฟิงซ์พยักหน้า "ข้าจะกลับมาพร้อมปริศนาข้อถัดไป"');
@@ -2696,10 +2717,48 @@ const QUESTS = {
     q=>{ const F=S.floor, nm={fire:'มังกรไฟ',gold:'มังกรทอง',rock:'มังกรหิน'}[q.flag]||'มังกรน้อย';
       return {title:'📜 ไข่มังกรปริศนา (3/3)', icon:'🐲', text:`${nm}ของคุณตัวโตขึ้นจนบินได้แล้ว มันคาบของบางอย่างมาวางตรงหน้า แล้วส่งเสียงลา…`, choices:[
         {label:'รับของขวัญจากมังกร', fn:()=>{ const v=gainGold(base2(F)*(q.flag==='gold'?6:3)); gainBook(1); if (q.flag==='fire') S.mods.atk+=4; else if (q.flag==='rock') S.mods.def+=4; else S.mods.cri+=2; qEnd(`${nm}โบกปีกลา ได้ทอง ${fmt(v)} ตำราสกิล และพลังมังกรเพิ่มอีก`); }}]}; }]},
+  bounty:{name:'ใบประกาศจับ', steps:[
+    q=>({title:'📜 ใบประกาศจับ (1/3)', icon:'📌', text:`ใบประกาศเก่าติดอยู่บนผนัง "ตามจับ <b>จอมโจรหน้ากากแดง</b> ข้อหาขโมยคลังเสบียงของกองยาม ค่าหัว ${fmt(Math.round(base2(S.floor)*6))} ทอง" ลงชื่อ หัวหน้ากองยาม`, choices:[
+      {label:'ฉีกใบประกาศเก็บไว้ ออกตามล่า', fn:()=>qNext('รับงานล่าค่าหัว รอยเท้าของจอมโจรมุ่งไปชั้นข้างหน้า')},
+      {label:'ไม่ใช่เรื่องของเรา', alt:true, fn:()=>qEnd('คุณเดินผ่านใบประกาศไป')}]}),
+    q=>{ const F=S.floor, m=makeMon(F); m.name='จอมโจรหน้ากากแดง'; m.icon='🥷'; m.hp*=2.2; m.maxhp=m.hp; m.atk*=1.25;
+      return {title:'📜 ใบประกาศจับ (2/3)', icon:'🥷', text:'พบจอมโจรหน้ากากแดงนั่งพันแผลอยู่หลังเสา ข้างตัวมีกระสอบเสบียง "ข้าไม่ได้ขโมยไปขาย ข้าเอาไปแจกชาวบ้านที่กองยามรีดไถจนอด หัวหน้ากองยามต่างหากที่โกงคลัง ข้ามีสมุดบัญชีของมันเป็นหลักฐาน"', choices:[
+        {label:'⚔️ จับตัวส่งกองยาม', sub:'ต้องสู้ · รับค่าหัวเต็ม', fn:()=>{ S.q.next=S.floor+5; fight([m], ()=>{ S.q.flag='cap'; S.q.step++; S.q.next=S.floor+6+Math.floor(rng()*7); return 'จับจอมโจรมัดไว้ได้ เขามองคุณด้วยสายตาผิดหวัง'; }); }},
+        {label:'🤝 เชื่อเขา แล้วปล่อยไป', sub:'ไม่ได้ค่าหัว', fn:()=>{ q.flag='free'; healMates(0.2); qNext('จอมโจรแบ่งเสบียงให้ทีม (เพื่อนฟื้น HP 20%) "ข้าจะไม่ลืมบุญคุณนี้"'); }},
+        {label:'💰 ปล่อยก็ได้ แต่ต้องจ่าย', sub:`ได้ทอง ${fmt(Math.round(base2(F)*4))} ทันที`, fn:()=>{ q.flag='extort'; const v=gainGold(base2(F)*4); qNext(`รีดทองมาได้ ${fmt(v)} จอมโจรกัดฟันจ่ายแล้วหายไปในเงามืด`); }}]}; },
+    q=>{ const F=S.floor;
+      if (q.flag==='cap') return {title:'📜 ใบประกาศจับ (3/3)', icon:'💂', text:'หัวหน้ากองยามรับตัวจอมโจรไปพร้อมรอยยิ้มกว้าง "ทำได้ดีมาก นี่ค่าหัว" คุณเหลือบเห็นสมุดบัญชีเล่มหนึ่งถูกโยนเข้ากองไฟ', choices:[
+        {label:'รับค่าหัวแล้วไป', fn:()=>{ const v=gainGold(base2(F)*6); qEnd(`ได้ค่าหัว ${fmt(v)} ทอง ชาวบ้านแถวนั้นมองคุณอย่างเย็นชา`); }},
+        {label:'ถามเรื่องสมุดบัญชี', sub:'หัวหน้ายามอาจไม่พอใจ', fn:()=>{ const g=rqMon(F,'หัวหน้ากองยามขี้โกง','💂',2.8,1.3); S.q=null; S.qCool=S.floor+15; S.qDone=(S.qDone||[]).concat('bounty'); fight([g], ()=>{ const v=gainGold(base2(F)*8); const o=pick(trainOptions(F,3)); applyTrain(o); return `หัวหน้ายามชักดาบปิดปาก แต่คุณเอาชนะได้! ปล่อยจอมโจร ยึดคลังที่ถูกโกงคืนมา ได้ทอง ${fmt(v)} และ ${o.label}`; }); }}]};
+      if (q.flag==='free') return {title:'📜 ใบประกาศจับ (3/3)', icon:'🥷', text:'จอมโจรหน้ากากแดงโผล่มาจากเงามืด "หลักฐานครบแล้ว คืนนี้ข้าจะเปิดโปงหัวหน้ากองยาม แต่ลูกน้องมันเฝ้าคลังอยู่ ช่วยข้าอีกแรงได้ไหม"', choices:[
+        {label:'⚔️ บุกคลังไปด้วยกัน', sub:'สู้ยาม 2 คน · รางวัลใหญ่', fn:()=>{ const g=[rqMon(F,'ยามเฝ้าคลัง','💂',1.7,1.15),rqMon(F,'ยามเฝ้าคลัง','💂',1.7,1.15)]; S.q=null; S.qCool=S.floor+15; S.qDone=(S.qDone||[]).concat('bounty'); fight(g, ()=>{ runeGain(1); gainBook(1); S.offer=makeItem(F,null,Math.min(3,rollRarity(F,1)+1)); return 'เปิดโปงหัวหน้ากองยามสำเร็จ! ชาวบ้านโห่ร้องยินดี จอมโจรมอบรูน ตำราสกิล และของล้ำค่าจากคลังให้'; }); }},
+        {label:'ให้เขาไปเอง', alt:true, fn:()=>{ const v=gainGold(base2(F)*2); qEnd(`จอมโจรพยักหน้า ทิ้งถุงทอง ${fmt(v)} ไว้เป็นคำขอบคุณแล้วจากไป`); }}]};
+      return {title:'📜 ใบประกาศจับ (3/3)', icon:'🥷', text:'ลูกสมุนของจอมโจรหน้ากากแดงสองคนดักรออยู่ "แกรีดไถลูกพี่ตอนเจ็บ วันนี้ต้องคืนพร้อมดอก!"', choices:[
+        {label:'⚔️ สู้!', fn:()=>{ const g=[rqMon(F,'สมุนหน้ากากแดง','🥷',1.6,1.2),rqMon(F,'สมุนหน้ากากแดง','🥷',1.6,1.2)]; S.q=null; S.qCool=S.floor+15; S.qDone=(S.qDone||[]).concat('bounty'); fight(g, ()=>{ const v=gainGold(base2(F)*2); return `ไล่พวกสมุนไปได้ เก็บทองที่ทำตกไว้ ${fmt(v)}`; }); }},
+        {label:'คืนทองให้', sub:`เสีย ${fmt(Math.min(S.gold,Math.round(base2(F)*5)))} ทอง`, alt:true, fn:()=>{ S.gold-=Math.min(S.gold,Math.round(base2(F)*5)); qEnd('พวกสมุนรับทองแล้วถ่มน้ำลายใส่พื้นก่อนจากไป','bad'); }}]}; }]},
+  mapper:{name:'นักทำแผนที่', steps:[
+    q=>({title:'📜 นักทำแผนที่ (1/3)', icon:'🗺️', text:'หญิงสาวแบกม้วนกระดาษเต็มหลังกำลังวัดผนังอย่างขะมักเขม้น "ข้ากำลังทำแผนที่หอคอยชั้นนี้ แต่มอนสเตอร์ชุมเหลือเกิน ช่วยคุ้มกันข้าสำรวจสักพักได้ไหม"', choices:[
+      {label:'🛡️ คุ้มกันให้ฟรี', sub:'เสีย HP 10%', fn:()=>{ S.hp=Math.max(1,S.hp-stats().maxhp*0.1); q.flag='guide'; qNext('คุณเดินนำหน้าฝ่ามอนสเตอร์ให้ นักทำแผนที่จดทุกอย่างลงกระดาษ'); }},
+      {label:'💰 คิดค่าคุ้มกัน', sub:`ได้ทอง ${fmt(Math.round(base2(S.floor)*2))} · เสีย HP 10%`, fn:()=>{ S.hp=Math.max(1,S.hp-stats().maxhp*0.1); q.flag='paid'; const v=gainGold(base2(S.floor)*2); qNext(`รับค่าจ้าง ${fmt(v)} ทอง แล้วคุ้มกันนางสำรวจจนเสร็จ`); }},
+      {label:'ไม่ว่าง', alt:true, fn:()=>qEnd('นักทำแผนที่ถอนหายใจแล้วก้มหน้าวัดผนังต่อ')}]}),
+    q=>{ const F=S.floor, D=['ซ้าย','กลาง','ขวา'], rooms=shuffle([['gold','ฝุ่นจับหนาเต็มพื้น ไม่มีรอยเท้าเลยสักรอย บานประตูมีตราคลังหลวงเก่า'],['den','พื้นมีรอยขีดข่วนเป็นทาง มีขนสัตว์ติดขอบประตู ได้ยินเสียงหายใจแผ่ว ๆ'],['trap','พื้นหน้าประตูสะอาดเรียบผิดปกติ ผนังสองข้างมีรูเล็ก ๆ เรียงเป็นแถว']]);
+      return {title:'📜 นักทำแผนที่ (2/3)', icon:'🚪', text:`นักทำแผนที่กางแผนที่ให้ดู "ข้างหน้ามีห้องปิดตายสามห้อง ข้าจดสิ่งที่เห็นหน้าประตูไว้ ท่านว่าห้องไหนน่าเข้าที่สุด"\n${rooms.map((r,i)=>`• ห้อง${D[i]}: ${r[1]}`).join('\n')}`, choices: rooms.map((r,i)=>({label:`เข้าห้อง${D[i]}`, fn:()=>{
+        if (r[0]==='gold'){ q.room='gold'; const v=gainGold(base2(F)*5); qNext(`ห้อง${D[i]}คือคลังเก่าที่ไม่มีใครเข้ามานาน! ได้ทอง ${fmt(v)}`); }
+        else if (r[0]==='trap'){ q.room='trap'; S.hp=Math.max(1,S.hp-stats().maxhp*0.18); qNext(`ห้อง${D[i]}เป็นห้องกับดัก! ลูกดอกพุ่งออกจากรูผนัง HP -18%`,'bad'); }
+        else { const m=rqMon(F,'สัตว์ร้ายเฝ้ารัง','🐺',2,1.2); S.q.next=S.floor+5; fight([m], ()=>{ S.q.room='den'; S.q.step++; S.q.next=S.floor+6+Math.floor(rng()*7); const v=gainGold(base2(F)*2); return `ห้อง${D[i]}เป็นรังสัตว์ร้าย! ปราบได้แล้วเจอทองในรัง ${fmt(v)}`; }); } }}))}; },
+    q=>{ const F=S.floor, paid=q.flag==='paid';
+      return {title:'📜 นักทำแผนที่ (3/3)', icon:'🗺️', text:paid?'นักทำแผนที่ม้วนแผนที่ฉบับสมบูรณ์เก็บใส่กระบอก "ค่าจ้างก็จ่ายไปแล้วนะ แต่ข้าคัดลอกแผนที่ไว้ให้ท่านแผ่นหนึ่ง เลือกเอา"':'นักทำแผนที่ยื่นแผนที่สองแผ่นให้ด้วยรอยยิ้ม "ท่านช่วยข้าโดยไม่คิดอะไรเลย ข้าคัดลอกมาให้ทั้งสองแบบ เลือกไปได้เลยหนึ่งแผ่น และรับของแถมนี่ไปด้วย"', choices:[
+        {label:'🧭 แผนที่ทางลัด', sub:'รูน +1 ขั้น · ทีมฟื้น HP 30%', fn:()=>{ runeGain(1); heal(0.3); healMates(0.3); if (!paid) gainBook(1); qEnd(`เดินตามทางลัด ได้รูนเพิ่ม 1 ขั้น ทีมฟื้น HP 30%${paid?'':' และตำราสกิลเป็นของแถม'}`); }},
+        {label:'🏋️ แผนที่ลานฝึกลับ', sub:'ค่าสถานะถาวร 2 อย่าง', fn:()=>{ const a=trainOptions(F,paid?2:3); applyTrain(a[0]); applyTrain(a[1]); if (!paid) gainBook(1); qEnd(`พบลานฝึกลับ ได้ ${a[0].label}, ${a[1].label}${paid?'':' และตำราสกิลเป็นของแถม'}`); }}]}; }]},
 };
 // เส้นทางแห่งโชคชะตา: เส้นเรื่องของตัวพิเศษ/ตัวลับ (ชนะบอสรอบนั้นแล้วได้ตัวถาวร)
-function destinyPick(){ const m=loadMeta(), ids=Object.keys(ALLCHARS).filter(id=>ALLCHARS[id].tier!=='n' && (!S.char || id!==S.char.id) && CHAR_LORE[id]);
-  const un=ids.filter(id=>!(m.chars&&m.chars[id])); const pool=un.length?un:ids; return pool[Math.floor(rng()*pool.length)]; }
+const DEST_RATE = 0.7, DEST_HID_NEED = 3, DEST_HID_PCT = 20;   /* โอกาสเจอเควสโชคชะตาต่อชั้น · อาชีพลับโผล่ได้เมื่อมีวีรชนพิเศษครบ 3 ตัว และมีโอกาส 20% */
+function destinyPick(){ if (S.destHero && ALLCHARS[S.destHero]) return S.destHero;
+  const m=loadMeta(), own=id=>!!(m.chars&&m.chars[id]), ok=id=>(!S.char || id!==S.char.id) && CHAR_LORE[id];
+  const sp=Object.keys(ALLCHARS).filter(id=>ALLCHARS[id].tier==='sp' && ok(id)), hid=Object.keys(ALLCHARS).filter(id=>ALLCHARS[id].tier==='hid' && ok(id));
+  const spOwn=Object.keys(ALLCHARS).filter(id=>ALLCHARS[id].tier==='sp' && own(id)).length;
+  const base = (hid.length && spOwn>=DEST_HID_NEED && chance(DEST_HID_PCT)) || !sp.length ? hid : sp;
+  const un=base.filter(id=>!own(id)), pool=un.length?un:base; return S.destHero=pool[Math.floor(rng()*pool.length)]; }
 function destinyStep(q){ const id=q.hero, a=ALLCHARS[id], L=CHAR_LORE[id], nm=a.c.name, F=S.floor, T=`📜 เส้นทางแห่งโชคชะตา (${q.step+1}/5)`;
   const others = k => shuffle(Object.keys(CHAR_LORE).filter(x=>x!==id && x!=='villager')).slice(0,k);
   switch(q.step){
@@ -2707,11 +2766,11 @@ function destinyStep(q){ const id=q.hero, a=ALLCHARS[id], L=CHAR_LORE[id], nm=a.
       {label:'เอื้อมมือแตะเศษความทรงจำ', fn:()=>{ q.ok=true; qNext('ความทรงจำไหลเข้ามาในหัว... เสียงหนึ่งกระซิบว่า "ตามหาข้า"'); }},
       {label:'เดินผ่านไป', alt:true, fn:()=>{ S.q=null; S.qCool=S.floor+20; done('เศษความทรงจำค่อยๆ จางหายไป'); }}]};
     case 1: { const opts=shuffle([L.trait, ...others(2).map(x=>CHAR_LORE[x].trait)]);
-      return {title:T, icon:'💭', text:`ภาพความทรงจำปรากฏ: "${L.story.split(' ').slice(0,2).join(' ')}..."\nวีรชนผู้นี้มีนิสัยแบบไหน?`, choices: opts.map(t=>({label:t, fn:()=>{ if (t!==L.trait){ S.q=null; S.qCool=S.floor+20; return done('ภาพความทรงจำแตกสลาย... ดูเหมือนจะเลือกผิด','bad'); } qNext('ความทรงจำชัดขึ้น เงานั้นยิ้มให้คุณ'); }}))}; }
+      return {title:T, icon:'💭', text:`ภาพความทรงจำปรากฏ: "${L.story.split(' ').slice(0,2).join(' ')}..."\nวีรชนผู้นี้มีนิสัยแบบไหน?`, choices: opts.map(t=>({label:t, fn:()=>{ if (t!==L.trait){ S.qDone=(S.qDone||[]).concat('destiny'); S.q=null; S.qCool=S.floor+15; return done('ภาพความทรงจำแตกสลาย... เลือกผิด วีรชนผู้นี้จะไม่ปรากฏอีกในรอบนี้','bad'); } qNext('ความทรงจำชัดขึ้น เงานั้นยิ้มให้คุณ'); }}))}; }
     case 2: { const [rid,rt]=L.rel[0], rn=x=>x==='villager'?'ชาวบ้าน':ALLCHARS[x].c.name.split(' ')[0];
       const opts=shuffle([rid, ...others(2).filter(x=>x!==rid).slice(0,2)]);
-      return {title:T, icon:'💞', text:`ในความทรงจำมีใครบางคนที่วีรชนผู้นี้เรียกว่า "${rt}"\nคนนั้นคือใคร?`, choices: opts.map(x=>({label:rn(x), fn:()=>{ if (x!==rid){ S.q=null; S.qCool=S.floor+20; return done('ความทรงจำเลือนหาย... ไม่ใช่คนนั้น','bad'); } qNext(`ใช่แล้ว! เงาของวีรชนพยักหน้า "ไปพบข้าที่ชั้นข้างหน้า"`); }}))}; }
-    case 3: { const m=makeMon(F); m.name=`เงาแห่ง${nm.split(' ')[0]}`; m.icon=charArt(a.c); m.hp*=3; m.maxhp=m.hp; m.atk*=1.35; m.el=a.c.el;
+      return {title:T, icon:'💞', text:`ในความทรงจำมีใครบางคนที่วีรชนผู้นี้เรียกว่า "${rt}"\nคนนั้นคือใคร?`, choices: opts.map(x=>({label:rn(x), fn:()=>{ if (x!==rid){ S.qDone=(S.qDone||[]).concat('destiny'); S.q=null; S.qCool=S.floor+15; return done('ความทรงจำเลือนหาย... ไม่ใช่คนนั้น วีรชนผู้นี้จะไม่ปรากฏอีกในรอบนี้','bad'); } qNext(`ใช่แล้ว! เงาของวีรชนพยักหน้า "ไปพบข้าที่ชั้นข้างหน้า"`); }}))}; }
+    case 3: { const m=makeMon(F); m.name=`เงาแห่ง${nm.split(' ')[0]}`; m.icon=charArt(a.c); m.hp*=(a.tier==='hid'?4.5:3); m.maxhp=m.hp; m.atk*=(a.tier==='hid'?1.6:1.35); m.el=a.c.el;
       return {title:T, icon:'⚔️', text:`เงาของวีรชนขวางทาง "พิสูจน์ว่าเจ้าคู่ควรกับพลังของข้า!"`, choices:[
         {label:'รับคำท้า!', fn:()=>fight([m], ()=>{ S.q.step=4; S.q.next=S.floor+1; addExp(monExp(F)*2); return 'เอาชนะเงาแห่งความทรงจำได้! วีรชนกำลังรออยู่ชั้นถัดไป'; })},
         {label:'ยังไม่พร้อม', alt:true, fn:()=>{ q.next=S.floor+4; done('ถอยออกมาตั้งหลัก เงายังรออยู่'); }}]}; }
@@ -2729,28 +2788,63 @@ function questEvent(){ const q=S.q, fnq = q.id==='destiny' ? null : (QUESTS[q.id
   e.type='quest'; return e; }
 function maybeQuest(){ if (S.q || (S.qCool||0)>S.floor || S.floor<12 || S.daily) return false;
   const done=S.qDone||[];
-  if (S.char && !done.includes('destiny') && chance(4)){ S.q={id:'destiny',step:0,hero:destinyPick(),next:S.floor}; return true; }
-  const R=routeOf(), pool=Object.keys(QUESTS).filter(k=>!done.includes(k) && (!R || R.q.includes(k))); if (pool.length && chance(5)){ S.q={id:pick(pool),step:0,next:S.floor}; return true; }
+  if (S.char && !done.includes('destiny') && chance(DEST_RATE)){ S.q={id:'destiny',step:0,hero:destinyPick(),next:S.floor}; return true; }
+  const R=routeOf(), pool=Object.keys(QUESTS).filter(k=>!done.includes(k)); if (pool.length && chance(5)){ S.q={id:weighted(pool.map(k=>[k, R&&R.q.includes(k)?3:1])),step:0,next:S.floor}; return true; }
   return false; }
 /* ---------- 🧭 เส้นทางการเดินทาง: แต่ละรอบสุ่ม 1 ใน 5 เส้นทาง (ไม่ซ้ำรอบก่อน) เปลี่ยนสัดส่วนเหตุการณ์ เควส และเหตุการณ์เฉพาะเส้นทาง ---------- */
 const ROUTES = {
-  caravan:{name:'เส้นทางคาราวาน', icon:'🐫', desc:'เส้นทางการค้า พ่อค้าเยอะ ทองไหลมาเทมา', w:{mStat:1.8,mSkill:1.6,mPotion:1.8,mEquip:1.8,gold:1.5,monster:0.85,bad:0.8}, gold:1.15, q:['cups','alchemist','child','fish'], ev:['caravan','auction']},
-  sacred:{name:'เส้นทางศักดิ์สิทธิ์', icon:'⛪', desc:'ศาลเจ้าและพรศักดิ์สิทธิ์ เหตุร้ายน้อยลง พักฟื้นบ่อย', w:{rest:1.6,rune:1.3,altar:3,bad:0.6,badMon:0.7,stone:1.3}, q:['shrine','sphinx','knight','egg'], ev:['fountain','priest']},
-  cursed:{name:'เส้นทางต้องสาป', icon:'💀', desc:'อันตรายรอบด้าน แต่ทอง +30% และ EXP +20%', w:{bad:1.7,badMon:2,chest:1.5,rest:0.7}, gold:1.3, exp:1.2, q:['knight','alchemist','sphinx','cups'], ev:['spirit','cursedChest']},
-  wild:{name:'เส้นทางป่าลึก', icon:'🌿', desc:'สัตว์ใจดี สมุนไพรวิเศษ และที่พักผ่อนตามธรรมชาติ', w:{goodMon:2.2,rest:1.5,gold:0.9,training:1.2}, q:['egg','fish','child','shrine'], ev:['herb','beast']},
-  frost:{name:'เส้นทางน้ำแข็ง', icon:'❄️', desc:'ดินแดนหิมะ หีบสมบัติซ่อนใต้น้ำแข็ง การฝึกในความหนาว', w:{chest:1.5,training:1.25,rest:0.8,goodMon:1.2}, q:['fish','sphinx','egg','child'], ev:['iceLake','frozenHero']},
-  arcane:{name:'เส้นทางเวทมนตร์', icon:'🔮', desc:'พลังเวทไหลวน หินสกิล รูน และร้านตำราเยอะ', w:{stone:1.7,mSkill:1.5,rune:1.4,monster:0.9}, q:['alchemist','sphinx','shrine','cups'], ev:['magicDoor','genie']},
-  warrior:{name:'เส้นทางนักรบ', icon:'⚔️', desc:'การต่อสู้และการฝึกฝนเข้มข้น EXP +15%', w:{monster:1.25,training:1.6,stone:1.2,mEquip:1.3,rest:0.8}, exp:1.15, q:['knight','shrine','fish','sphinx'], ev:['arena','swordStone']},
+  caravan:{name:'เส้นทางคาราวาน', icon:'🐫', desc:'เส้นทางการค้า พ่อค้าเยอะ ทองไหลมาเทมา', w:{mStat:1.8,mSkill:1.6,mPotion:1.8,mEquip:1.8,gold:1.5,monster:0.85,bad:0.8}, gold:1.15, q:['cups','alchemist','child','fish','bounty'], ev:['caravan','auction','toll']},
+  sacred:{name:'เส้นทางศักดิ์สิทธิ์', icon:'⛪', desc:'ศาลเจ้าและพรศักดิ์สิทธิ์ เหตุร้ายน้อยลง พักฟื้นบ่อย', w:{rest:1.6,rune:1.3,altar:3,bad:0.6,badMon:0.7,stone:1.3}, q:['shrine','sphinx','knight','egg','mapper'], ev:['fountain','priest','pilgrim']},
+  cursed:{name:'เส้นทางต้องสาป', icon:'💀', desc:'อันตรายรอบด้าน แต่ทอง +30% และ EXP +20%', w:{bad:1.7,badMon:2,chest:1.5,rest:0.7}, gold:1.3, exp:1.2, q:['knight','alchemist','sphinx','cups','bounty'], ev:['spirit','cursedChest','grave']},
+  wild:{name:'เส้นทางป่าลึก', icon:'🌿', desc:'สัตว์ใจดี สมุนไพรวิเศษ และที่พักผ่อนตามธรรมชาติ', w:{goodMon:2.2,rest:1.5,gold:0.9,training:1.2}, q:['egg','fish','child','shrine','mapper'], ev:['herb','beast','fruit']},
+  frost:{name:'เส้นทางน้ำแข็ง', icon:'❄️', desc:'ดินแดนหิมะ หีบสมบัติซ่อนใต้น้ำแข็ง การฝึกในความหนาว', w:{chest:1.5,training:1.25,rest:0.8,goodMon:1.2}, q:['fish','sphinx','egg','child','mapper'], ev:['iceLake','frozenHero','avalanche']},
+  arcane:{name:'เส้นทางเวทมนตร์', icon:'🔮', desc:'พลังเวทไหลวน หินสกิล รูน และร้านตำราเยอะ', w:{stone:1.7,mSkill:1.5,rune:1.4,monster:0.9}, q:['alchemist','sphinx','shrine','cups','mapper'], ev:['magicDoor','genie','mirror']},
+  warrior:{name:'เส้นทางนักรบ', icon:'⚔️', desc:'การต่อสู้และการฝึกฝนเข้มข้น EXP +15%', w:{monster:1.25,training:1.6,stone:1.2,mEquip:1.3,rest:0.8}, exp:1.15, q:['knight','shrine','fish','sphinx','bounty'], ev:['arena','swordStone','master']},
 };
 const RT_EV_W = 6;   // น้ำหนักเหตุการณ์เฉพาะเส้นทาง (เทียบกับเหตุการณ์อื่นรวม ~103)
-function routePick(){ let last=''; try{ last=localStorage.getItem('dq_lastRoute')||''; }catch(e){}
-  const ks=Object.keys(ROUTES).filter(k=>k!==last), k=ks[Math.floor(rng()*ks.length)]; try{ localStorage.setItem('dq_lastRoute',k); }catch(e){} return k; }
+function routePick(){ let hist=[]; try{ hist=(localStorage.getItem('dq_lastRoute')||'').split(',').filter(k=>ROUTES[k]); }catch(e){}   /* ไม่ซ้ำ 4 รอบล่าสุด */
+  hist=hist.slice(-4); const ks=Object.keys(ROUTES).filter(k=>!hist.includes(k)), k=ks[Math.floor(rng()*ks.length)]; try{ localStorage.setItem('dq_lastRoute',hist.concat(k).slice(-4).join(',')); }catch(e){} return k; }
+const RT_EV_CAP = 3;   /* เหตุการณ์ประจำสายแต่ละแบบ เจอได้ไม่เกิน 3 ครั้งต่อรอบ และไม่ซ้ำกับครั้งก่อนหน้า */
+function rtAvail(){ const R=routeOf(); if (!R) return []; const n=S.rtN||{}; const a=R.ev.filter(k=>(n[k]||0)<RT_EV_CAP), b=a.filter(k=>k!==S.rtLast); return b.length?b:a; }
 const routeOf = () => ROUTES[S&&S.route] || null;
 function routeIntroEv(){ const R=routeOf(); if (!R) return null;
   return {type:'routeIntro', title:`🧭 ${R.name}`, icon:R.icon, text:`การเดินทางรอบนี้พาคุณสู่ <b>${R.name}</b>\n${R.desc}\n👑 เควสหลัก: <b>${(MAINQ[S.route]||{}).name||'-'}</b> (5 ตอน ผ่านครบได้รางวัลพิเศษ)\n\n<small class="gs">แต่ละรอบสุ่มเส้นทางใหม่ เหตุการณ์ เควส และสิ่งที่พบระหว่างทางจะไม่เหมือนกัน</small>`, choices:[{label:'ออกเดินทาง! ▶', wide:true, fn:()=>done(`${R.icon} เริ่มต้น${R.name}`,'good')}]}; }
-function routeEvent(F){ const R=routeOf(), k=pick(R.ev), ev=(title,icon,text,choices)=>({type:'route',title,icon,text,choices}), b2=base2(F);
+function routeEvent(F){ const R=routeOf(), av=rtAvail(), k=pick(av.length?av:R.ev), ev=(title,icon,text,choices)=>({type:'route',title,icon,text,choices}), b2=base2(F);
   const giveItem=(r,msg,slot)=>{ S.ev=offerEvent(makeItem(F,slot||null,Math.min(3,r)), msg); };
+  S.rtN=S.rtN||{}; S.rtN[k]=(S.rtN[k]||0)+1; S.rtLast=k;
   switch(k){
+    case 'toll': { const c=Math.round(b2*2), g=[rqMon(F,'ยามด่านเถื่อน','💂',1.5,1.1),rqMon(F,'ยามด่านเถื่อน','💂',1.5,1.1)];
+      return ev('ด่านเก็บค่าผ่านทาง','🚧','ชายฉกรรจ์สองคนตั้งไม้กั้นขวางเส้นทางการค้า "ทางนี้มีเจ้าของ จ่ายค่าผ่านทางมา แล้วจะได้พักที่เพิงของเราด้วย"',[
+        {label:'💰 จ่ายค่าผ่านทาง', sub:`${fmt(c)} ทอง · ได้พัก ทีมฟื้น HP 30%`, disabled:S.gold<c, fn:()=>{ S.gold-=c; heal(0.3); healMates(0.3); done('จ่ายแล้วได้นั่งพักดื่มชาร้อน ทีมฟื้น HP 30%','good'); }},
+        {label:'⚔️ ด่านเถื่อนชัด ๆ รื้อทิ้ง!', sub:'สู้ 2 คน · ยึดเงินค่าผ่านทางที่เก็บไว้', fn:()=>fight(g, ()=>{ addExp(monExp(F)*2); const v=gainGold(b2*5); return `รื้อด่านเถื่อนสำเร็จ ยึดทองที่พวกมันรีดไถไว้ ${fmt(v)} พ่อค้าที่ติดอยู่ปรบมือให้`; })},
+        {label:'🗣️ ขู่ว่าจะแจ้งกองคาราวาน', sub:'ยิ่งเลเวลสูงยิ่งน่าเกรงขาม', fn:()=>{ if (S.lv>=F*0.9+5){ const v=gainGold(b2*2); done(`พวกมันเห็นท่าทางของคุณแล้วหน้าซีด รีบเปิดทางพร้อมยื่นทอง ${fmt(v)} ให้เป็นค่าปิดปาก`,'good'); } else { S.hp=Math.max(1,S.hp-stats().maxhp*0.1); done('พวกมันหัวเราะเยาะแล้วผลักคุณล้ม HP -10% (เลเวลยังน้อยไป ขู่ไม่ขึ้น)','bad'); } }}]); }
+    case 'pilgrim': { const c=Math.round(b2*2);
+      return ev('ขบวนผู้แสวงบุญ','🕯️','ผู้แสวงบุญสิบกว่าคนถือเทียนเดินเรียงแถวขึ้นหอคอย คนนำขบวนหันมาไหว้ "ทางข้างหน้ามืดนัก ท่านผู้กล้าพอจะเมตตาได้ไหม"',[
+        {label:'🛡️ เดินคุ้มกันขบวน', sub:'เสีย HP 10% · รูน +1 ขั้น · DEF +3%', fn:()=>{ S.hp=Math.max(1,S.hp-stats().maxhp*0.1); runeGain(1); S.mods.def+=3; done('คุณเดินนำหน้ารับการโจมตีแทนขบวน ผู้แสวงบุญสวดอวยพรให้ ได้รูน 1 ขั้น ทีม DEF +3% ตลอดรอบ','good'); }},
+        {label:'🪙 ถวายทองร่วมบุญ', sub:`${fmt(c)} ทอง · ทีมฟื้น HP เต็ม ล้างพิษ`, disabled:S.gold<c, fn:()=>{ S.gold-=c; heal(1); healMates(1); S.poison=0; done('เสียงสวดก้องกังวาน แสงเทียนอุ่นโอบรอบทีม ฟื้น HP เต็มและล้างพิษ','good'); }},
+        {label:'🙏 ขอพรแล้วแยกทาง', sub:'ทีมฟื้น HP 12%', alt:true, fn:()=>{ heal(0.12); healMates(0.12); done('ผู้แสวงบุญพรมน้ำมนต์ให้ ทีมฟื้น HP 12%'); }}]); }
+    case 'grave': return ev('สุสานนักผจญภัย','🪦','ป้ายหลุมศพเรียงรายในห้องเย็นเยียบ หลุมหนึ่งดินยังใหม่ มีด้ามดาบโผล่พ้นดิน อีกหลุมมีดอกไม้แห้งวางอยู่กับสมุดบันทึกเก่า',[
+        {label:'⛏️ ขุดหลุมที่มีด้ามดาบ', sub:'ได้อุปกรณ์ระดับสูงขึ้น · โดนคำสาปทองลด 8 ชั้น', fn:()=>{ S.goldCurse=Math.max(S.goldCurse,8); giveItem(rollRarity(F,1)+1,'⛏️ ขุดได้อุปกรณ์ของผู้ล่วงลับ (วิญญาณสาปให้ทองลด 8 ชั้น)'); }},
+        {label:'📖 อ่านสมุดบันทึกแล้วไหว้ศพ', sub:'เรียนรู้จากผู้กล้ารุ่นก่อน', fn:()=>{ const o=pick(trainOptions(F,1.8)); applyTrain(o); addExp(monExp(F)*1.5); done(`บันทึกเล่าวิธีเอาตัวรอดในหอคอย ได้ ${o.label} และ EXP`,'good'); }},
+        {label:'เดินผ่านอย่างเงียบ ๆ', alt:true, fn:()=>done('คุณก้มหัวให้ผู้ล่วงลับแล้วเดินต่อ')}]);
+    case 'fruit': return ev('ต้นผลไม้สามสี','🌳','ต้นไม้โบราณออกผลสามสีบนกิ่งเดียวกัน สัตว์ป่ามากินกันเป็นประจำ แต่พอเด็ดผลหนึ่ง ผลที่เหลือก็เหี่ยวทันที',[
+        {label:'🔴 ผลสีแดง', sub:'ทีม ATK/MATK +4% ตลอดรอบ', fn:()=>{ S.mods.atk+=4; done('รสเผ็ดร้อนแล่นไปทั่วร่าง ทีม ATK/MATK +4% ตลอดรอบ','good'); }},
+        {label:'🔵 ผลสีฟ้า', sub:'ทีมฟื้น HP 60% · ล้างพิษ', fn:()=>{ heal(0.6); healMates(0.6); S.poison=0; done('หวานเย็นชื่นใจ ทีมฟื้น HP 60% และล้างพิษ','good'); }},
+        {label:'🟡 ผลสีทอง', sub:'เอาไปขาย ได้ทองก้อนโต', fn:()=>{ const v=gainGold(b2*4); done(`เก็บผลสีทองไปขายพ่อค้า ได้ ${fmt(v)} ทอง`,'good'); }}]);
+    case 'avalanche': return ev('หิมะถล่ม!','🏔️','เสียงครืนดังมาจากด้านบน กำแพงหิมะกำลังไหลลงมาตามทางเดิน ข้างทางมีโขดหินใหญ่กับโพรงน้ำแข็งแคบ ๆ',[
+        {label:'🏃 วิ่งฝ่าไปข้างหน้า', sub:'เสีย HP 8% แน่นอน · ได้ EXP', fn:()=>{ S.hp=Math.max(1,S.hp-stats().maxhp*0.08); addExp(monExp(F)*2); done('วิ่งสุดแรงจนพ้นแนวหิมะ เหนื่อยหอบแต่ร่างกายแกร่งขึ้น HP -8% ได้ EXP','good'); }},
+        {label:'🪨 หลบหลังโขดหิน', sub:`DEF สูงยิ่งปลอดภัย (ตอนนี้รอด ${Math.max(35,Math.min(90,Math.round(40+stats().def/(8+F*0.9)*25)))}%)`, fn:()=>{ const pc=Math.max(35,Math.min(90,Math.round(40+stats().def/(8+F*0.9)*25))); if (chance(pc)){ const v=gainGold(b2*3); done(`โขดหินรับแรงถล่มไว้ได้ พอหิมะสงบก็เจอหีบที่ไหลลงมาด้วย ได้ทอง ${fmt(v)}`,'good'); } else { S.hp=Math.max(1,S.hp-stats().maxhp*0.2); done('หิมะทะลักข้ามโขดหินลงมาทับ HP -20%','bad'); } }},
+        {label:'🧊 มุดเข้าโพรงน้ำแข็ง', sub:'ปลอดภัย แต่เพื่อนหนาวสั่น', fn:()=>{ S.party.forEach(m=>{ if(!m.ko) m.hp=Math.max(1,m.hp*0.85); }); heal(0.1); done('รอดจากหิมะถล่มโดยไม่บาดเจ็บ คุณได้พักหายใจ HP +10% แต่เพื่อนร่วมทีมหนาวจน HP ลด 15%'); }}]);
+    case 'mirror': { const m=makeMon(F); m.name='เงาสะท้อนของตัวเอง'; m.icon='🪞'; m.hp*=2.4; m.maxhp=m.hp; m.atk*=1.3;
+      return ev('กระจกเงาสะท้อนตน','🪞','กระจกบานสูงตั้งอยู่กลางห้อง เงาในกระจกขยับช้ากว่าคุณครึ่งจังหวะ แล้วมันก็ยิ้มทั้งที่คุณไม่ได้ยิ้ม',[
+        {label:'⚔️ ท้าสู้กับเงาตัวเอง', sub:'มอนแกร่ง · ชนะได้ค่าสถานะถาวร 2 อย่าง', fn:()=>fight([m], ()=>{ const a=trainOptions(F,2); applyTrain(a[0]); applyTrain(a[1]); return `เอาชนะเงาของตัวเองได้! ได้ ${a[0].label}, ${a[1].label}`; })},
+        {label:'🤝 แลกเปลี่ยนกับเงา', sub:'คริ +4% แต่ DEF -4% ตลอดรอบ', fn:()=>{ S.mods.cri+=4; S.mods.def-=4; done('เงายื่นมือทะลุกระจกมาจับมือคุณ รู้สึกเฉียบคมขึ้นแต่ตัวเบาโหวง คริ +4% DEF -4% ตลอดรอบ'); }},
+        {label:'คลุมผ้าปิดกระจก', alt:true, fn:()=>done('คุณเอาผ้าคลุมกระจกไว้ เสียงเคาะเบา ๆ ดังตามหลังมา')}]); }
+    case 'master': { const c=Math.round(b2*3), m=makeMon(F); m.name='ครูดาบเฒ่า'; m.icon='🧓'; m.hp*=2; m.maxhp=m.hp; m.atk*=1.4;
+      return ev('ครูดาบเฒ่า','🧓','ชายชรานั่งลับดาบอยู่ข้างกองไฟ รอยแผลเป็นเต็มแขน "ข้าสอนคนมาทั้งชีวิต เจ้าอยากเรียนแบบไหน จ่ายค่าครู หรือเอาตัวเข้าแลก"',[
+        {label:'💰 จ่ายค่าครู', sub:`${fmt(c)} ทอง · เลือกวิชาได้เอง`, disabled:S.gold<c, fn:()=>{ S.gold-=c; S.ev={type:'route', title:'ครูดาบเฒ่า', icon:'🧓', text:'"เลือกมาหนึ่งวิชา ข้าจะสอนจนเจ้าทำได้"', choices: trainOptions(F,2.5).map(o=>({label:o.label, sub:'วิชาของครูดาบ', fn:()=>{ applyTrain(o); done(`ฝึกกับครูดาบจนเชี่ยวชาญ ได้ ${o.label}`,'good'); }}))}; }},
+        {label:'⚔️ ขอประลองจริง', sub:'ครูเฒ่าฝีมือจัด · ชนะได้วิชาและตำราสกิล', fn:()=>fight([m], ()=>{ const o=pick(trainOptions(F,3)); applyTrain(o); gainBook(1); return `ครูดาบหัวเราะชอบใจ "ฝีมือดี!" ถ่ายทอดเคล็ดลับให้ ได้ ${o.label} และตำราสกิล`; })},
+        {label:'🔥 นั่งฟังเรื่องเล่าข้างกองไฟ', sub:'ได้ EXP · ทีมฟื้น HP 10%', alt:true, fn:()=>{ addExp(monExp(F)*2); heal(0.1); healMates(0.1); done('เรื่องเล่าสมรภูมิเก่าทำให้เข้าใจการต่อสู้มากขึ้น ได้ EXP ทีมฟื้น HP 10%'); }}]); }
     case 'caravan': { const p1=Math.round(b2*4), p2=Math.round(b2*3);
       return ev('กองคาราวานพเนจร','🐫','ขบวนอูฐบรรทุกสินค้าแวะพักกลางหอคอย พ่อค้าเรียกให้เข้ามาดูของแปลก ๆ',[
         {label:'📦 ซื้อหีบปริศนา', sub:`${fmt(p1)} ทอง · อุปกรณ์ระดับสูงขึ้น`, disabled:S.gold<p1, fn:()=>{ S.gold-=p1; giveItem(rollRarity(F,1),'📦 เปิดหีบปริศนา'); }},
@@ -2829,7 +2923,7 @@ const MAINQ = {
     F=>rqEv(1,'ระฆังที่เงียบงัน','🔔','นักบวชเฒ่าเล่าว่า "ระฆังศักดิ์สิทธิ์ถูกขโมยชิ้นส่วนไป 3 ชิ้น หากรวมครบ แสงจะกลับคืนสู่หอคอย"',[{label:'ช่วยตามหา', fn:()=>rqAdv('รับพรจากนักบวช ออกตามหาชิ้นส่วนระฆัง')}]),
     F=>rqEv(2,'ชิ้นที่ 1: บททดสอบใจ','🕯️','เทียนสองเล่มลอยอยู่ "เลือกช่วยคนแปลกหน้าที่บาดเจ็บ หรือรีบเก็บชิ้นส่วนก่อนมันหายไป?"',[{label:'🩹 ช่วยคนบาดเจ็บก่อน', fn:()=>{ healMates(0.3); rqAdv('จิตใจงดงามของคุณทำให้ชิ้นส่วนลอยมาหาเอง! ได้ชิ้นที่ 1'); }},{label:'🏃 รีบเก็บชิ้นส่วน', fn:()=>{ S.hp=Math.max(1,S.hp-stats().maxhp*0.15); rqAdv('ได้ชิ้นที่ 1 แต่ใจหนักอึ้ง HP -15%','bad'); }}]),
     F=>rqEv(3,'ชิ้นที่ 2: ผู้พิทักษ์ศาล','🗿','หุ่นหินโบราณขยับตัว "พิสูจน์ความแข็งแกร่งของเจ้า!"',[{label:'⚔️ รับการทดสอบ', fn:()=>rqFight([rqMon(F,'หุ่นผู้พิทักษ์ศาล','🗿',2.8,1.15,'light')], ()=>'หุ่นหินคุกเข่า มอบชิ้นที่ 2 ให้')}]),
-    F=>rqEv(4,'ชิ้นที่ 3: ปริศนาแห่งแสง','✨', (()=>{ const R=RIDDLES[Math.floor(rng()*RIDDLES.length)]; S.rq.r=R; return `เสียงก้องจากเพดาน "ตอบให้ถูก แล้วชิ้นสุดท้ายจะเป็นของเจ้า"\n\n❓ <b>${R[0]}</b>`; })(), shuffle([S.rq.r[1], ...shuffle(RIDDLES.filter(x=>x[1]!==S.rq.r[1]).map(x=>x[1])).slice(0,2)]).map(o=>({label:o, fn:()=>{ if (o===S.rq.r[1]) rqAdv('ถูกต้อง! ชิ้นที่ 3 ส่องแสงลงมาในมือ'); else { S.hp=Math.max(1,S.hp-stats().maxhp*0.2); rqAdv(`ผิด (คำตอบ: ${S.rq.r[1]}) แสงลงโทษ HP -20% แต่ชิ้นส่วนยังตกลงมา`,'bad'); } }}))),
+    F=>rqEv(4,'ชิ้นที่ 3: ปริศนาแห่งแสง','✨', (()=>{ const R=RIDDLES[Math.floor(rng()*RIDDLES.length)]; S.rq.r=R; return `เสียงก้องจากเพดาน "ตอบให้ถูก แล้วชิ้นสุดท้ายจะเป็นของเจ้า"\n\n❓ <b>${R[0]}</b>`; })(), shuffle([S.rq.r[1], S.rq.r[2], S.rq.r[3]]).map(o=>({label:o, fn:()=>{ if (o===S.rq.r[1]) rqAdv('ถูกต้อง! ชิ้นที่ 3 ส่องแสงลงมาในมือ'); else { S.hp=Math.max(1,S.hp-stats().maxhp*0.2); rqAdv(`ผิด (คำตอบ: ${S.rq.r[1]}) แสงลงโทษ HP -20% แต่ชิ้นส่วนยังตกลงมา`,'bad'); } }}))),
     F=>rqEv(5,'เทวดาตกสวรรค์','😇','ขณะรวมระฆัง เทวดาปีกดำโผล่มา "แสงนั่นต้องเป็นของข้า!"',[{label:'⚔️ ปกป้องระฆัง!', fn:()=>rqFight([rqMon(F,'เทวดาตกสวรรค์','😈',4.2,1.4,'dark')], ()=>rqFinal(F))}]),
   ], reward:F=>{ heal(1); healMates(1); runeGain(2); S.mods.def+=10; return 'ระฆังดังกังวาน! ทีมฟื้นเต็ม รูน +2 ขั้น ทีม DEF +10% ตลอดรอบ และเกราะตำนาน!'; }},
   cursed:{name:'มงกุฎต้องสาป', slot:'weapon', steps:[
@@ -2879,7 +2973,7 @@ function rollEvent(){
   for (let i=0;i<10;i++){
     { const R=routeOf(), tot=CONFIG.events.reduce((a,x)=>a+x[1],0), bw=(CONFIG.events.find(x=>x[0]==='boss')||[0,0])[1];
       if (chance(100*bw/tot)) e='boss';   // บอส: โอกาสเท่าเดิมทุกชั้น ไม่ขึ้นกับเส้นทาง
-      else e = weighted(CONFIG.events.filter(x=>x[0]!=='boss').map(([k,w])=>[k, w*((R&&R.w[k])||1)]).concat(R&&S.floor>=5&&!S.daily?[['route',RT_EV_W]]:[])); }
+      else e = weighted(CONFIG.events.filter(x=>x[0]!=='boss').map(([k,w])=>[k, w*((R&&R.w[k])||1)]).concat(R&&S.floor>=5&&!S.daily&&rtAvail().length?[['route',RT_EV_W]]:[])); }
     if (e==='boss' && (S.lv < CONFIG.bossMinLevel || !(S.char || S.villagerPath))) e='monster';
     if (e==='monster' && S.villagerPath && S.cls==='villager' && S.floor>10 && chance(100*CONFIG.orbRate/33)) e='orb';
     if ((e==='bad'||e==='badMon') && S.badStreak>=2) continue;
@@ -2907,6 +3001,14 @@ function applyTrain(o){
   S.train[o.k] += v; if (o.k==='hp') S.hp += v; S.trainCount[TRAIN_GROUP[o.k]]++;
   return v; }
 
+const EV_FLAVOR = {
+  'ลานฝึกฝนเก่า':[['หุ่นฟางซ้อมรบ','หุ่นฟางเก่าตั้งเรียงราย มีรอยดาบของผู้กล้ารุ่นก่อนเต็มไปหมด เลือกฝึก 1 อย่าง (เพื่อนได้โบนัส 40%)'],['เวทีประลองร้าง','เวทีหินร้างยังมีอาวุธซ้อมวางอยู่ครบ เลือกฝึก 1 อย่าง (เพื่อนได้โบนัส 40%)'],['บันทึกของครูฝึก','สมุดบันทึกท่าฝึกของครูฝึกนิรนามวางอยู่บนแท่นหิน เลือกฝึกตาม 1 อย่าง (เพื่อนได้โบนัส 40%)']],
+  'ถุงทองตกหล่น':[['กระเป๋านักผจญภัยนิรนาม','กระเป๋าเก่าถูกทิ้งไว้ข้างกองไฟที่มอดแล้ว ข้างในยังมีทองเหลืออยู่'],['เหรียญในซอกหิน','แสงวาววับลอดออกมาจากซอกหิน มีเหรียญทองซุกอยู่'],['ของขอบคุณจากชาวบ้าน','ชาวบ้านที่หนีมอนสเตอร์มาได้ฝากถุงทองไว้ขอบคุณผู้กล้า']],
+  'น้ำพุศักดิ์สิทธิ์':[['น้ำพุใต้แสงจันทร์','แสงจันทร์ลอดช่องหินตกลงบนน้ำพุใส บรรยากาศสงบจนลืมความเหนื่อย'],['น้ำพุกลางซากวิหาร','กลางซากวิหารเก่ายังมีน้ำพุไหลรินไม่ขาดสาย น้ำเย็นชื่นใจ']],
+  'หีบสมบัติ 3 ใบ':[['ห้องเก็บของโจร','ห้องลับของโจรมีหีบวางทิ้งไว้ 3 ใบ เลือกเปิดได้ 1 ใบ ยิ่งใหญ่ยิ่งเสี่ยง'],['หีบใต้ซากหินถล่ม','ใต้กองหินถล่มมีหีบ 3 ใบโผล่ออกมา เลือกเปิดได้ 1 ใบ ยิ่งใหญ่ยิ่งเสี่ยง']],
+  'หินสกิลเรืองแสง':[['ศิลาจารึกวิชา','แผ่นศิลาสลักวิชาโบราณเปล่งแสงเมื่อคุณเดินเข้าใกล้ เลือกรับ 1 อย่าง'],['ผลึกความทรงจำนักรบ','ผลึกใสเก็บความทรงจำของนักรบรุ่นก่อนไว้ข้างใน เลือกรับ 1 อย่าง']],
+};
+function evFlavor(e){ const L=e&&EV_FLAVOR[e.title]; if (!L) return e; const i=Math.floor(rng()*(L.length+1)); if (i<L.length){ e.title=L[i][0]; e.text=L[i][1]; } return e; }
 function buildEvent(type){
   const F = S.floor;
   const ev = (title, icon, text, choices) => ({type,title,icon,text,choices});
@@ -3128,7 +3230,7 @@ function step(){
   const type = rollEvent();
   if (type.startsWith('m') && type!=='monster') S.sinceMerchant=0;
   S.badStreak = (type==='bad'||type==='badMon') ? S.badStreak+1 : 0;
-  S.ev = buildEvent(type); S.result=null; S.phase='event'; runSaveNow();
+  S.ev = evFlavor(buildEvent(type)); S.result=null; S.phase='event'; runSaveNow();
 }
 function done(text, cls=''){ S.result={text,cls}; addLog(text,cls); S.phase='walk'; S.ev=null; }
 function checkDead(cause){ if (S.hp<=0){ S.hp=0; endRun(false, cause); } }
@@ -3623,7 +3725,7 @@ function normMeta(m){
   if (!m.idle) m.idle={st:1,sub:1,best:0,farm:false,gold:0,chestT:Date.now(),alt:{},hero:{}};
   if (!m.idle.hero2) m.idle.hero2={}; if (!m.eq) m.eq=eqDefault(); if (!m.skin) m.skin={}; if (!m.skins) m.skins={}; if (m.skinSh==null) m.skinSh=0; if (m.sktix==null) m.sktix=10; SKIN_EQ=m.skin;
   if (m.reroll){ m.medals+=20; m.reroll=false; }   // หินสุ่มวีรชนแบบเก่า (ซื้อล่วงหน้า) → คืนเหรียญตรา
-  if (!m.relics) m.relics=[]; { const seen=new Set(), worn=new Set(); m.relics.forEach((r,i)=>{ if (!r.uid||seen.has(r.uid)) r.uid=(r.uid||'r')+'_'+i; seen.add(r.uid); if (r.on){ if (worn.has(r.on)) r.on=null; else worn.add(r.on); } }); } if (m.rc==null) m.rc=30; if (m.ro==null) m.ro=5; if (m.rtix==null) m.rtix=5; if (m.rsh==null) m.rsh=0; if (m.rpity==null) m.rpity=0; if (m.gsh==null) m.gsh=0;   /* gsh = เศษวีรชนสีทอง (v3.97) ใช้แทนเศษของวีรชนตัวไหนก็ได้ตอนอัปดาว */
+  if (!m.relics) m.relics=[]; { const seen=new Set(), worn=new Set(); m.relics.forEach((r,i)=>{ if (!r.uid||seen.has(r.uid)) r.uid=(r.uid||'r')+'_'+i; seen.add(r.uid); if (r.on){ if (worn.has(r.on)) r.on=null; else worn.add(r.on); } }); } if (m.rc==null) m.rc=30; if (m.ro==null) m.ro=5; if (m.rtix==null) m.rtix=5; if (m.rsh==null) m.rsh=0; if (m.rpity==null) m.rpity=0; if (m.gsh==null) m.gsh=0;   /* gsh = เศษวีรชนสีทอง (v3.98) ใช้แทนเศษของวีรชนตัวไหนก็ได้ตอนอัปดาว */
   IDLE_CLS.forEach(c=>{ if (!m.idle.alt[c]) m.idle.alt[c]={atk:0,hp:0,spd:0,cnt:0}; });
   if (!m.idle.v2){ if ((m.idle.best||0)>0) IDLE_CLS.forEach(c=>{ if (m.idle.best>=IDLE_UNLOCK[c] && !m.idle.hero[c]) m.idle.hero[c]='_c1'; }); m.idle.v2=1; }
   return m;
@@ -3751,13 +3853,13 @@ function gemAdd(m,n){ m.gem=(m.gem||0)+Math.max(0,Math.round(n)); return n; }
 const GSHOP_POOL = [
   {k:'en50',n:'สายฟ้า ×50',ic:'⚡',ui:'enpot',p:30},{k:'arena',n:'สิทธิ์ประลอง +1',ic:'⚔️',p:20},{k:'shard',n:'เศษวีรชนสุ่ม ×10',ic:'🧩',p:40},
   {k:'ticket',n:'ตั๋วอัญเชิญ ×1',ic:'🎟️',p:25},{k:'sktix',n:'ตั๋วสกิน ×1',ic:'🎀',p:35},{k:'sktix2',n:'ตั๋วสกิน ×1',ic:'🎀',p:35},{k:'rtix',n:'ตั๋วเรลิก ×1',ic:'🏺',p:40},
-  {k:'rsh',n:'หินตีบวกเรลิก ×20',ic:'✴️',p:20},{k:'ro',n:'หินพยากรณ์ ×2',ic:'🔮',p:30},{k:'medals',n:'เหรียญตรา ×3000',ic:'🎖️',p:25},{k:'eqtix',n:'ตั๋วตีเหล็ก ×10',ic:'⚒️',p:15}];
+  {k:'rsh',n:'หินตีบวกเรลิก ×20',ic:'✴️',p:20},{k:'ro',n:'หินพยากรณ์ ×2',ic:'🔮',p:30},{k:'medals',n:'เหรียญตรา ×500',ic:'🎖️',p:25},{k:'eqtix',n:'ตั๋วตีเหล็ก ×10',ic:'⚒️',p:15}];
 function gshopStock(m){ const G=gemDay(m), r=seedRng('gshop-'+G.d+'-'+(m.name||'')+'-'+(G.rr||0)), pool=GSHOP_POOL.slice(), out=[];
   while (out.length<6 && pool.length){ const i=Math.floor(r()*pool.length), it=pool.splice(i,1)[0]; if (it.k==='sktix2' && out.some(x=>x.k==='sktix')) { out.push(it); continue; } if (it.k==='sktix' && out.some(x=>x.k==='sktix2')){ out.push(it); continue; } out.push(it); }
   const nd=1+(r()<0.5?1:0); for (let j=0;j<nd;j++){ const i=Math.floor(r()*out.length); out[i]=Object.assign({},out[i],{off:10*(1+Math.floor(r()*5))}); }
   return out.map(x=>Object.assign({},x,{price:Math.round(x.p*(1-(x.off||0)/100))})); }
 const GSHOP_RR = n => 20+10*n;
-/* ===== v3.97 ภารกิจรายวัน/รายสัปดาห์ + สมุดสะสม (ส่วนข้อมูล) ===== */
+/* ===== v3.98 ภารกิจรายวัน/รายสัปดาห์ + สมุดสะสม (ส่วนข้อมูล) ===== */
 const MIS = [
   {id:'login', k:'login', need:1, pts:10, n:'เข้าเกม', ic:'📅', art:'ui_weekly'},
   {id:'chest', k:'chest', need:1, pts:10, n:'รับหีบออฟไลน์', ic:'🎁', art:'ui_chest', go:['ichest','']},
@@ -3859,7 +3961,7 @@ if (typeof document !== 'undefined') (function(){
       <span class="chip">🪙 <b>${fmt(S.gold)}</b></span>
       <span class="chip"><span class="rune-dot" style="background:${r.color}"></span>${S.rune.lv?`${r.pct}% · ${S.rune.timer} ชั้น`:'ไม่มีรูน'}</span>
       ${S.books?`<span class="chip book" data-act="tab" data-t="skills">📘 <b>${S.books}</b></span>`:''}
-      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.97</span>'}</div>`;
+      ${S.phase!=='title'&&!S.over?`<span class="tbr"><button class="tbtn" data-act="rhelp" title="วิธีเล่น">❓</button><button class="tbtn" data-act="rset" title="ตั้งค่าเสียง">${uiIco('settings','⚙️')}</button><button class="tbtn quit" data-act="rquit" ${battleView?'disabled':''}>ออกหอคอย</button></span>`:'<span class="proto">v3.98</span>'}</div>`;
   }
   let runSet=false, runQuit=false, runHelp=false;
   function runPop(){
@@ -4125,7 +4227,7 @@ if (typeof document !== 'undefined') (function(){
     if (on && !shown){ el.innerHTML=tkInner(); el.classList.remove('tkhide'); }
     else if (!on && shown){ el.classList.add('tkhide'); setTimeout(()=>{ if (el.classList.contains('tkhide')) el.innerHTML=''; },450); } },1000);
   /* ---------- 🔔 แจ้งเตือนเกมมีอัปเดต ---------- */
-  const GAME_VER='v3.97'; let updSkip='', updT=0;
+  const GAME_VER='v3.98'; let updSkip='', updT=0;
   function updCheck(){ if (location.protocol==='file:' || document.getElementById('updpop')) return; if (Date.now()-updT<60000) return; updT=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if (!j||!j.v||j.v===GAME_VER||j.v===updSkip) return; updShow(j); }).catch(()=>{}); }
   function updShow(j){ const inRun=S&&S.phase&&S.phase!=='title'&&!S.over&&!hub, d=document.createElement('div'); d.id='updpop';
@@ -4223,7 +4325,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="pbtns"><button class="choice" data-act="guideopen"><span>📚 ข้อมูลเกม</span><small>วิธีเล่นเริ่มต้น · บันทึกสถานะ · ทรัพยากร · เวลารีเซ็ต · อุปกรณ์ · ธาตุ · อาชีพ</small></button><button class="choice alt" data-act="tutreset"><span>📖 ดูวิธีเล่นอีกครั้ง</span><small>สอนเล่นทุกหน้าใหม่ตั้งแต่ต้น</small></button></div>
       ${typeof window.cloudHtml==='function'?window.cloudHtml():''}${window.__dqCloud&&window.__dqCloud.auth?'':saveHtml()}
       ${devHtml(m)}
-      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.97<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
+      <div class="pop-f" data-act="vertap">${window.__dqCloud&&window.__dqCloud.auth?'ข้อมูลเซฟอยู่ในบัญชีของคุณ':'ข้อมูลเซฟอยู่ในเบราว์เซอร์เครื่องนี้'} · v3.98<br>แตะนอกกรอบเพื่อปิด</div></div></div>`;
   }
   function saveHtml(){
     const msg = saveMsg ? `<div class="svmsg">${saveMsg}</div>` : '';
@@ -4848,7 +4950,7 @@ if (typeof document !== 'undefined') (function(){
       <div class="sumbox"><h3>📊 อัตราออกตู้สกิน</h3>${SKIN_RATE.map(([k,n,p])=>`<div class="sumr"><span>${k==='sh'?`เศษสกิน x${n}`:`สกิน${SKIN_T[k].name} (สุ่มจากทุกวีรชน)`}</span><b>${p}%</b></div>`).join('')}
         <div class="sumr"><span>ได้สกินซ้ำ</span><b style="font-weight:500">คืนเศษ ${SKIN_T.n.refund}/${SKIN_T.r.refund}/${SKIN_T.l.refund}</b></div>
         <div class="sumr"><span>ได้ตั๋วสกินจาก</span><b style="font-weight:500;text-align:right">ชนะบอสเฝ้าเมือง ครั้งละ 2 ใบ</b></div></div>`; }
-  /* ร้านแลกสกิน (v3.97): เลือกอาชีพ → ตารางวีรชนของอาชีพนั้น (ไม่มีแถบเลื่อนข้าง จึงไม่เด้งกลับตัวแรก) → สกิน 3 ชุด */
+  /* ร้านแลกสกิน (v3.98): เลือกอาชีพ → ตารางวีรชนของอาชีพนั้น (ไม่มีแถบเลื่อนข้าง จึงไม่เด้งกลับตัวแรก) → สกิน 3 ชุด */
   let skCls=null;
   const SK_CLS=['tank','warrior','mage','support','archer','assassin'];
   function skinShopHtml(m){ if (!skSel||!ALLCHARS[skSel]) skSel = SKIN_IDS.find(id=>m.chars[id]) || SKIN_IDS[0];
@@ -5838,7 +5940,7 @@ if (typeof document !== 'undefined') (function(){
     {id:'shard',ic:'🧩',n:'เศษวีรชนสุ่ม ×10',d:'สุ่มจากวีรชนที่มีอยู่',p:120,lim:5,give:m=>{ const ids=Object.keys(m.chars).filter(id=>ALLCHARS[id]); const id=ids[(Math.random()*ids.length)|0]; if (id){ m.shards[id]=(m.shards[id]||0)+10; return `ได้เศษ ${ALLCHARS[id].c.name.split(' ')[0]} ×10`; } }},
     {id:'dust',ic:'✨',n:'ผงดาว ×50',p:80,lim:10,give:m=>{ m.dust+=50; }},
     {id:'cloth',ic:'🧵',n:'เศษผ้าสกิน ×40',p:150,lim:5,give:m=>{ m.skinSh=(m.skinSh||0)+40; }},
-    {id:'medal',ic:'🎖️',n:'เหรียญตรา ×500',p:60,lim:10,give:m=>{ m.medals+=500; }},
+    {id:'medal',ic:'🎖️',n:'เหรียญตรา ×200',p:60,lim:5,give:m=>{ m.medals+=200; }},
     {id:'en',ic:'⚡',n:'พลังงานหอคอยร้อยชั้น +30',p:100,lim:3,give:m=>{ const S0=htState(m); S0.en=(S0.en||0)+30; }},
     {id:'gsh',ic:uiIco('gsh','🌟'),n:'เศษวีรชนสีทอง ×1',d:'ใช้แทนเศษวีรชนตัวไหนก็ได้',p:150,lim:5,give:m=>{ m.gsh=(m.gsh||0)+1; }},
     {id:'sktix',ic:'🎀',n:'ตั๋วสกิน ×1',p:120,lim:3,give:m=>{ m.sktix=(m.sktix||0)+1; }},
@@ -5903,7 +6005,7 @@ if (typeof document !== 'undefined') (function(){
     if (act==='arngo'){ hubMsg=''; arStart(+b.dataset.i); return true; }
     if (act==='arnskip'){ arSkip(); return true; }
     return false; }
-  /* ===== v3.97 หน้าภารกิจ (รายวัน / รายสัปดาห์ / ล็อกอิน 7 วัน) + สมุดสะสม ===== */
+  /* ===== v3.98 หน้าภารกิจ (รายวัน / รายสัปดาห์ / ล็อกอิน 7 วัน) + สมุดสะสม ===== */
   let msTab='day', bkTab='hero', bkPop=null;
   const xGold = m => { try{ return Math.max(5000, Math.round(idleRate(m)*120)); }catch(e){ return 5000; } };   /* ทองเมือง = รายได้หีบ 2 ชั่วโมง */
   /* ให้รางวัลแบบรวม: คืนข้อความสรุป */
@@ -6149,7 +6251,7 @@ if (typeof document !== 'undefined') (function(){
       ['orb',uiIco('orb','🔮'),'ลูกแก้วลึกลับ',m.orbs||0,`พบในหอคอยไร้สิ้นสุด สะสมครบ ${CONFIG.orbNeed} ลูกจะเกิดเรื่องพิเศษ…`,'',''],
       ['prep',uiIco('prep','🎒'),'ถุงเสบียง',m.prep?1:0,m.prep?`ข้างในมี ${m.prep.gold?'ทอง '+fmt(m.prep.gold):RUNE[m.prep.rune].name} ใช้ตอนเริ่มรอบถัดไป`:'ซื้อได้ที่หน้าเตรียมตัวก่อนเข้าหอคอย','adv:prep','หน้าเตรียมตัว'],
     ]; }
-  /* กระเป๋าแท็บไอเทม (v3.97): จัดเป็นหมวด ซ่อนของที่มี 0 และซ่อนหมวดที่ว่าง */
+  /* กระเป๋าแท็บไอเทม (v3.98): จัดเป็นหมวด ซ่อนของที่มี 0 และซ่อนหมวดที่ว่าง */
   const BAG_GROUPS=[['💰 เงิน',['gem','medal','gold','dust','arcoin','scale']],['🎟️ ตั๋ว',['ticket','sktix','rtix','eqtix']],['⭐ วีรชนและสกิน',['gsh','skinsh']],['🏺 เรลิก',['rsh','rc','ro']],['🐾 วิญญาณ',['egg2','egg1','egg0','ess']],['🎒 อื่นๆ',['energy','orb','prep']]];
   function bagItemTab(m){ const L=bagItems(m).filter(x=>x[3]>0), it=L.find(x=>x[0]===bagItem), by={}; L.forEach(x=>by[x[0]]=x);
     const used=new Set(), cell=([k,ic,n,c])=>`<button class="bitem ${bagItem===k?'sel':''}" data-act="bagitem" data-k="${k}"><span class="bic">${ic}</span><b>${fmt(c)}</b><small>${n}</small></button>`;
@@ -6468,7 +6570,7 @@ if (typeof document !== 'undefined') (function(){
       else if (x.k==='rtix'){ m.rtix=(m.rtix||0)+1; msg='🏺 ตั๋วเรลิก +1'; }
       else if (x.k==='rsh'){ m.rsh=(m.rsh||0)+20; msg='✴️ หินตีบวกเรลิก +20'; }
       else if (x.k==='ro'){ m.ro=(m.ro||0)+2; msg='🔮 หินพยากรณ์ +2'; }
-      else if (x.k==='medals'){ m.medals=(m.medals||0)+3000; msg='🎖️ เหรียญตรา +3,000'; }
+      else if (x.k==='medals'){ m.medals=(m.medals||0)+500; msg='🎖️ เหรียญตรา +500'; }
       else if (x.k==='eqtix'){ m.eq.tix=(m.eq.tix||0)+10; msg='⚒️ ตั๋วตีเหล็ก +10'; }
       storeMeta(m); hubMsg=`ซื้อแล้ว: ${msg}`; SND.sfx('coin'); render(); return true; }
     if (act==='shbuy'){ const m1=loadMeta(), i=+b.dataset.i, x=shardStock()[i], d=dayKey(); if (!m1.shopBuy||m1.shopBuy.d!==d) m1.shopBuy={d,i:[]};
@@ -6939,7 +7041,7 @@ if (typeof document !== 'undefined') (function(){
   async function userReq(path,opt){ if (!await fresh()) throw new Error('หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่');
     try{ return await req(path,opt,true); }catch(e){ if (e.status===401){ auth.expires_at=0; if (await fresh()) return await req(path,opt,true); } throw e; } }
   const pull=async()=>{ const r=await userReq(`/rest/v1/saves?select=data,updated_at&user_id=eq.${auth.user.id}`,{method:'GET'}); return r&&r[0]||null; };
-  /* กันเซฟทับกัน (v3.97): ก่อนส่งเซฟ เช็กว่าเซฟบนบัญชีถูกเครื่องอื่นเขียนหลังจากที่เครื่องนี้ซิงก์ครั้งล่าสุดหรือไม่ */
+  /* กันเซฟทับกัน (v3.98): ก่อนส่งเซฟ เช็กว่าเซฟบนบัญชีถูกเครื่องอื่นเขียนหลังจากที่เครื่องนี้ซิงก์ครั้งล่าสุดหรือไม่ */
   const K_TRY='dq_cloud_try'; let stale=false, chkAt=0;
   const tsOf=k=>Date.parse(get(k)||0)||0;
   const mineTs=ct=>{ const near=k=>{ const v=tsOf(k); return v>0&&Math.abs(ct-v)<=1000; }; return near(K_TS)||near(K_TRY); };
