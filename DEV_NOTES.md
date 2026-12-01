@@ -350,3 +350,8 @@
 
 ## v3.113 (1 ธ.ค.) — ซื้อเศษวีรชนด้วยผงดาวทีละ 10 (ผู้เล่นขอ)
 - หน้าวีรชน (`charPop`) เพิ่มปุ่ม "ซื้อเศษ 10 ชิ้น" ข้างปุ่ม 1 ชิ้น · act `dustshard` รับ `data-n="10"` วน `dustBuyShard` 10 รอบ ราคา = `DUST_BUY[tier]×10` (ธรรมดา 50 · พิเศษ 100 · ลับ 150) ไม่มีส่วนลด จึงไม่กระทบสมดุล
+
+## v3.114 (1 ธ.ค.) — ของขวัญวันทดสอบวันที่ 6 + ฉากเปิดกล่องเรลิก
+- MAIL `gift_d6_0112` (ts 1 ธ.ค. 05:00): `rw:{rlbox:[4,1], tickets:20, sktix:10}`
+- กดรับจดหมายที่มี `rlbox` → ฉากเปิดกล่องแบบเดียวกับเปิดไข่ (`rlBoxNew`/`rlBoxOpen`, `rlBoxPopHtml`, act `rlboxok`/`rlboxsee`, ใช้ CSS ชุด `.egg*` + `.rlbxst`) · มีผลกับของขวัญวันที่ 4 สำหรับคนที่ยังไม่ได้รับด้วย
+- ทำตารางสมดุลเกม (Sheets https://claude.ai/artifact/K5dWAdHxttwKNbWayiXab8) และรายการงานสู่ CBT/OBT (https://claude.ai/artifact/RxmJnvJaEdBHrmADepnBnb)
