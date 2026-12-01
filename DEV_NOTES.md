@@ -355,3 +355,8 @@
 - MAIL `gift_d6_0112` (ts 1 ธ.ค. 05:00): `rw:{rlbox:[4,1], tickets:20, sktix:10}`
 - กดรับจดหมายที่มี `rlbox` → ฉากเปิดกล่องแบบเดียวกับเปิดไข่ (`rlBoxNew`/`rlBoxOpen`, `rlBoxPopHtml`, act `rlboxok`/`rlboxsee`, ใช้ CSS ชุด `.egg*` + `.rlbxst`) · มีผลกับของขวัญวันที่ 4 สำหรับคนที่ยังไม่ได้รับด้วย
 - ทำตารางสมดุลเกม (Sheets https://claude.ai/artifact/K5dWAdHxttwKNbWayiXab8) และรายการงานสู่ CBT/OBT (https://claude.ai/artifact/RxmJnvJaEdBHrmADepnBnb)
+
+## v3.115 (1 ธ.ค.) — แก้ฉากเปิดกล่องเรลิกค้าง
+- สาเหตุ: ตัวกระจาย action ส่งให้ `mailAct` เฉพาะ act ที่ขึ้นต้นด้วย `mail` → `rlboxok`/`rlboxsee` ไม่ถูกเรียก · แก้เป็น `/^(mail|rlbox)/`
+- `.eggflash,.eggrays{pointer-events:none}` → แตะพื้นหลังปิดได้ทั้งฉากเปิดกล่องและฉากเปิดไข่
+- บทเรียน: ทดสอบปุ่มใหม่ด้วยการคลิกจริง (`pg.click`) และตรวจผลหลังคลิกทุกครั้ง
