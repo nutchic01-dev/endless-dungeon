@@ -1,0 +1,97 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex">
+<title>ศึกประตูมิติ · ตัวอย่างการเคลื่อนไหว</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0d0820;color:#fff;font-family:system-ui,'Noto Sans Thai',sans-serif;overflow:hidden;touch-action:manipulation}
+#top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:14px;background:#160e33}
+#top b{color:#ffd34d}#wrap{position:relative;width:100%}canvas{display:block;width:100%}
+#bar{padding:8px 10px;background:#160e33}.en{height:14px;border-radius:8px;background:#2a1f55;overflow:hidden;position:relative}.en i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#7ad7ff,#c59bff)}.en span{position:absolute;inset:0;text-align:center;font-size:11px;line-height:14px;font-weight:700}
+#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.card{position:relative;border-radius:12px;border:2px solid #6b54c9;background:linear-gradient(180deg,#3a2c80,#1d1447);padding:4px 2px 3px;text-align:center;color:#fff;font:inherit}
+.card img{height:52px;max-width:100%;object-fit:contain;display:block;margin:0 auto}.card b{font-size:11px;display:block}.card small{font-size:11px;color:#9fe7ff;font-weight:700}
+.card.off{filter:grayscale(.9) brightness(.6)}.card .cd{position:absolute;inset:0;border-radius:10px;background:rgba(0,0,0,.6);transform-origin:bottom;transform:scaleY(0)}
+#opt{display:flex;gap:8px;margin-top:8px}#opt button{flex:1;padding:8px;border-radius:10px;border:0;background:#ffb81f;color:#3a1d00;font:inherit;font-weight:700;font-size:13px}#opt button.alt{background:#3b2d7a;color:#fff}
+#note{font-size:12px;color:#cfc4ff;padding:6px 12px 0;line-height:1.5}
+#end{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,4,20,.72);font-size:26px;font-weight:800;text-align:center;color:#ffd34d;text-shadow:0 2px 0 #000}
+</style></head><body>
+<div id="top"><div>🌀 <b>ศึกประตูมิติ</b> · ตัวอย่าง</div><div id="tm">0:00</div></div>
+<div id="wrap"><canvas id="cv"></canvas><div id="end"></div></div>
+<div id="bar"><div class="en"><i id="eni"></i><span id="ent">พลังศรัทธา 0/10</span></div><div id="cards"></div>
+<div id="opt"><button id="spd">⏩ ความเร็ว x1</button><button class="alt" id="anim">การเดิน: แบบเด้ง</button><button class="alt" id="rst">เริ่มใหม่</button></div></div>
+<div id="note">แตะการ์ดเพื่อส่งวีรชนออกจากประตูฝั่งซ้าย ทหารจะออกเองเป็นระยะ · หน้านี้เป็นตัวอย่างให้ดูท่าเดินและการต่อสู้ ยังไม่ใช่ตัวเกมจริง</div>
+<script>
+const A='../art/', cv=document.getElementById('cv'), x=cv.getContext('2d'); let W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+const IMG={}, img=s=>{ if(!IMG[s]){ const i=new Image(); i.src=A+s; IMG[s]=i; } return IMG[s]; };
+/* h=ความสูง (สัดส่วนของ H) · spd=ความเร็วเดิน · rng=ระยะโจมตี (0=ประชิด) · bob=ความถี่การเด้ง */
+const HERO=[{n:'ลีโอ',s:'char_leo.webp',cost:3,hp:520,atk:46,rng:0,spd:.060,h:.25,cd:4,col:'#ffcf5a'},
+ {n:'ไททัน',s:'char_titan.webp',cost:4,hp:1100,atk:28,rng:0,spd:.042,h:.28,cd:6,col:'#9fd0ff'},
+ {n:'อาร์เทมิส',s:'char_artemis.webp',cost:3,hp:300,atk:40,rng:.30,spd:.055,h:.23,cd:4,col:'#b6ff8a',shot:'arrow'},
+ {n:'เซเลสต์',s:'char_celeste.webp',cost:5,hp:280,atk:75,rng:.34,spd:.048,h:.24,cd:7,col:'#ffe9a0',shot:'orb'},
+ {n:'เบลซ',s:'char_blaze.webp',cost:4,hp:420,atk:62,rng:0,spd:.070,h:.25,cd:5,col:'#ff8a4a'}];
+const SOL=[{n:'ทหารดาบ',s:'idle_soldier_warrior.webp',hp:200,atk:18,rng:0,spd:.055,h:.17},{n:'ทหารธนู',s:'idle_soldier_archer.webp',hp:130,atk:16,rng:.26,spd:.052,h:.17,shot:'arrow'},{n:'ทหารโล่',s:'idle_soldier_tank.webp',hp:340,atk:10,rng:0,spd:.045,h:.18}];
+const MON=[{n:'ก็อบลิน',s:'mon_goblin.webp',hp:170,atk:16,rng:0,spd:.055,h:.16},{n:'หมาป่า',s:'mon_frostwolf.webp',hp:140,atk:20,rng:0,spd:.085,h:.16},{n:'โกเลม',s:'mon_golem.webp',hp:620,atk:30,rng:0,spd:.032,h:.25},{n:'อิมพ์',s:'mon_imp.webp',hp:120,atk:18,rng:.26,spd:.050,h:.15,shot:'orb',fly:1},{n:'อัศวินสาป',s:'mon_cursedknight.webp',hp:420,atk:34,rng:0,spd:.045,h:.22}];
+const BOSS={n:'มัจจุราชแห่งห้วงเหว',s:'nb_abyss.webp',hp:3200,atk:70,rng:0,spd:.022,h:.42,boss:1};
+[...HERO,...SOL,...MON,BOSS].forEach(u=>img(u.s)); const BG=img('bg_abyss.jpg');
+let U=[],P=[],FX=[],en=0,t=0,spd=1,style=0,gate,over=null,cds=[0,0,0,0,0],solT=1.5,monT=2.5,wave=0,bossOut=false,shake=0;
+const LX=.10, RX=.90, GY=.80;   /* ตำแหน่งประตูซ้าย/ขวา และแนวพื้น (สัดส่วน) */
+function reset(){ U=[];P=[];FX=[];en=4;t=0;gate={L:3000,R:4500,mx:4500};over=null;cds=[0,0,0,0,0];solT=1.5;monT=2.5;wave=0;bossOut=false;document.getElementById('end').style.display='none'; }
+function spawn(d,side){ U.push({d,side,x:side>0?LX+.02:RX-.02,lane:Math.random(),hp:d.hp,mx:d.hp,ph:Math.random()*6.28,atkT:0,lunge:0,hit:0,dead:0,walk:1,born:.35}); }
+function size(){ W=cv.clientWidth; H=Math.round(Math.min(window.innerHeight*0.52,W*0.82)); cv.style.height=H+'px'; cv.width=W*DPR; cv.height=H*DPR; x.setTransform(DPR,0,0,DPR,0,0); }
+window.addEventListener('resize',size);
+const cards=document.getElementById('cards');
+cards.innerHTML=HERO.map((h,i)=>`<button class="card" data-i="${i}"><img src="${A+h.s}" alt=""><b>${h.n}</b><small>✦ ${h.cost}</small><div class="cd"></div></button>`).join('');
+cards.addEventListener('click',e=>{ const b=e.target.closest('.card'); if(!b||over) return; const i=+b.dataset.i,h=HERO[i]; if(en<h.cost||cds[i]>0) return; en-=h.cost; cds[i]=h.cd; spawn(h,1); FX.push({k:'ring',x:LX+.02,y:GY,t:0,col:h.col}); });
+document.getElementById('spd').onclick=e=>{ spd=spd>=3?1:spd+1; e.target.textContent='⏩ ความเร็ว x'+spd; };
+document.getElementById('anim').onclick=e=>{ style=(style+1)%3; e.target.textContent='การเดิน: '+['แบบเด้ง','แบบโยกตัว','ไม่ขยับ (เทียบ)'][style]; };
+document.getElementById('rst').onclick=reset;
+function dmg(a,b,v){ b.hp-=v; b.hit=.14; FX.push({k:'n',x:b.x,y:GY-b.d.h*.9-(b.d.fly?.1:0),t:0,txt:Math.round(v),col:b.side>0?'#ff8a7a':'#fff'}); if(b.hp<=0&&!b.dead){ b.dead=.001; if(b.d.boss) shake=.5; } }
+function step(dt){ t+=dt; en=Math.min(10,en+dt*0.9); cds=cds.map(c=>Math.max(0,c-dt));
+  solT-=dt; if(solT<=0){ solT=3.2; spawn(SOL[(Math.random()*SOL.length)|0],1); }
+  monT-=dt; if(monT<=0){ wave++; monT=Math.max(1.6,3.4-t*0.012); const n=1+(wave%4===0?1:0); for(let i=0;i<n;i++) spawn(MON[Math.min(MON.length-1,(Math.random()*Math.min(MON.length,2+wave/4))|0)],-1); }
+  if(!bossOut&&t>35){ bossOut=true; spawn(BOSS,-1); FX.push({k:'warn',t:0}); }
+  for(const u of U){ if(u.born>0) u.born-=dt; if(u.hit>0) u.hit-=dt; if(u.lunge>0) u.lunge-=dt; if(u.dead){ u.dead+=dt; continue; }
+    const foes=U.filter(o=>o.side!==u.side&&!o.dead); let tg=null,bd=9; for(const o of foes){ const d=(o.x-u.x)*u.side; if(d>-0.02&&d<bd){ bd=d; tg=o; } }
+    const reach=(u.d.rng||0.045)+(u.d.boss?.03:0), gx=u.side>0?RX:LX, gd=(gx-u.x)*u.side;
+    const inR=tg&&bd<=reach, atGate=!inR&&gd<=Math.max(reach,.05);
+    u.walk=!(inR||atGate); if(u.walk){ u.x+=u.side*u.d.spd*dt; u.ph+=dt*(7+u.d.spd*60); }
+    else { u.atkT-=dt; if(u.atkT<=0){ u.atkT=u.d.boss?1.6:1.0+Math.random()*.2; u.lunge=.22;
+        if(u.d.rng){ P.push({x:u.x+u.side*.02,y:GY-u.d.h*.55-(u.d.fly?.1:0),tx:inR?tg:null,gx,side:u.side,v:u.d.atk,k:u.d.shot,src:u}); }
+        else if(inR){ dmg(u,tg,u.d.atk); if(u.d.boss) for(const o of foes) if(o!==tg&&Math.abs(o.x-tg.x)<.08) dmg(u,o,u.d.atk*.6); FX.push({k:'slash',x:tg.x,y:GY-tg.d.h*.5,t:0,side:u.side}); }
+        else { gate[u.side>0?'R':'L']-=u.d.atk; FX.push({k:'slash',x:gx,y:GY-.18,t:0,side:u.side}); shake=Math.max(shake,.12); } } } }
+  for(const p of P){ const tx=p.tx&&!p.tx.dead?p.tx.x:(p.tx?p.x+p.side*.01:p.gx); p.x+=p.side*.55*dt; if((tx-p.x)*p.side<=0){ p.hitd=1; if(p.tx&&!p.tx.dead) dmg(p.src,p.tx,p.v); else if(!p.tx){ gate[p.side>0?'R':'L']-=p.v; } } }
+  P=P.filter(p=>!p.hitd&&p.x>0&&p.x<1); U=U.filter(u=>!(u.dead>.7)); FX.forEach(f=>f.t+=dt); FX=FX.filter(f=>f.t<(f.k==='warn'?2:.7)); if(shake>0) shake-=dt;
+  if(gate.R<=0&&!over){ over='🏆 ทำลายประตูศัตรูสำเร็จ!'; } if(gate.L<=0&&!over){ over='💀 ประตูฝั่งเราแตก'; }
+  if(over){ const e=document.getElementById('end'); e.textContent=over+'\nแตะ "เริ่มใหม่" เพื่อดูอีกครั้ง'; e.style.whiteSpace='pre-line'; e.style.display='flex'; } }
+function portal(px,col,hp){ const cx=px*W, cy=GY*H-H*.19, rw=H*.085, rh=H*.2, pul=1+.04*Math.sin(t*3);
+  x.save(); const g=x.createRadialGradient(cx,cy,2,cx,cy,rh*1.5); g.addColorStop(0,col+'cc'); g.addColorStop(1,col+'00'); x.fillStyle=g; x.beginPath(); x.ellipse(cx,cy,rw*2.1,rh*1.45,0,0,6.28); x.fill();
+  x.lineWidth=H*.016; x.strokeStyle='#2a2140'; x.beginPath(); x.ellipse(cx,cy,rw*1.12,rh*1.06,0,0,6.28); x.stroke(); x.lineWidth=H*.008; x.strokeStyle=col; x.beginPath(); x.ellipse(cx,cy,rw*pul,rh*pul,0,0,6.28); x.stroke();
+  for(let i=0;i<3;i++){ x.strokeStyle=col+'88'; x.lineWidth=2; x.beginPath(); x.ellipse(cx,cy,rw*(.75-i*.2),rh*(.75-i*.2),t*(1+i*.5),.4,4.6); x.stroke(); }
+  const bw=H*.2; x.fillStyle='rgba(0,0,0,.6)'; x.fillRect(cx-bw/2,cy-rh*1.3,bw,6); x.fillStyle=col; x.fillRect(cx-bw/2,cy-rh*1.3,bw*Math.max(0,hp/(px<.5?3000:4500)),6); x.restore(); }
+function drawUnit(u){ const d=u.d, im=img(d.s), hh=d.h*H, gy=GY*H+(u.lane-.5)*H*.09, fly=d.fly?hh*.55+Math.sin(t*3+u.ph)*4:0; let px=u.x*W;
+  const s=Math.sin(u.ph), c=Math.abs(Math.cos(u.ph)); let bob=0,tilt=0,sx=1,sy=1;
+  if(u.walk&&!u.dead){ if(style===0){ bob=c*hh*.07; sy=1+(c-.5)*.05; sx=1-(c-.5)*.04; tilt=.05*u.side; } else if(style===1){ bob=c*hh*.03; tilt=s*.09+.04*u.side; } }
+  else if(!u.dead){ sy=1+.015*Math.sin(t*2.4+u.ph); }
+  if(u.lunge>0){ const k=Math.sin((1-u.lunge/.22)*Math.PI); px+=u.side*k*hh*(d.rng?-.06:.22); tilt+=u.side*k*(d.rng?-.08:.16); }
+  if(u.hit>0) px-=u.side*hh*.05*(u.hit/.14);
+  let al=1; if(u.dead){ const k=Math.min(1,u.dead/.6); tilt=-u.side*k*1.3; al=1-k; bob=-k*hh*.05; } if(u.born>0){ al*=1-u.born/.35; sx*=.6+.4*(1-u.born/.35); sy*=.6+.4*(1-u.born/.35); }
+  const shK=1-Math.min(.5,(bob+fly)/(hh*.5)); x.globalAlpha=.35*al; x.fillStyle='#000'; x.beginPath(); x.ellipse(u.x*W,gy+2,hh*.3*shK,hh*.07*shK,0,0,6.28); x.fill(); x.globalAlpha=al;
+  if(im.complete&&im.naturalWidth){ const ww=hh*im.naturalWidth/im.naturalHeight; x.save(); x.translate(px,gy-bob-fly); x.rotate(tilt); x.scale(sx,sy); if(u.hit>0) x.filter='brightness(2.3)'; x.drawImage(im,-ww/2,-hh,ww,hh); x.restore(); }
+  x.globalAlpha=1; if(!u.dead){ const bw=d.boss?70:30; x.fillStyle='rgba(0,0,0,.55)'; x.fillRect(u.x*W-bw/2,gy-hh-fly-9,bw,4); x.fillStyle=u.side>0?'#5be37a':(d.boss?'#ff5a5a':'#ff9a5a'); x.fillRect(u.x*W-bw/2,gy-hh-fly-9,bw*Math.max(0,u.hp/u.mx),4);
+    if(d.boss){ x.font='bold 11px sans-serif'; x.textAlign='center'; x.lineWidth=3; x.strokeStyle='#000'; x.strokeText(d.n,u.x*W,gy-hh-14); x.fillStyle='#ffb0a0'; x.fillText(d.n,u.x*W,gy-hh-14); } } }
+function draw(){ x.save(); if(shake>0) x.translate((Math.random()-.5)*8*shake*4,(Math.random()-.5)*5*shake*4);
+  if(BG.complete&&BG.naturalWidth){ const r=Math.max(W/BG.naturalWidth,H/BG.naturalHeight), bw=BG.naturalWidth*r, bh=BG.naturalHeight*r; x.drawImage(BG,(W-bw)/2,H-bh,bw,bh); } else { x.fillStyle='#1a1233'; x.fillRect(0,0,W,H); }
+  x.fillStyle='rgba(10,5,25,.35)'; x.fillRect(0,0,W,H); const g=x.createLinearGradient(0,GY*H-H*.1,0,H); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.5)'); x.fillStyle=g; x.fillRect(0,GY*H-H*.1,W,H);
+  portal(LX,'#5ad7ff',gate.L); portal(RX,'#ff5a8a',gate.R);
+  U.slice().sort((a,b)=>a.lane-b.lane).forEach(drawUnit);
+  for(const p of P){ const px=p.x*W, py=p.y*H; if(p.k==='arrow'){ x.strokeStyle='#fff2c0'; x.lineWidth=2; x.beginPath(); x.moveTo(px-p.side*12,py); x.lineTo(px,py); x.stroke(); } else { x.fillStyle=p.side>0?'#ffe9a0':'#d07bff'; x.beginPath(); x.arc(px,py,5,0,6.28); x.fill(); x.globalAlpha=.4; x.beginPath(); x.arc(px-p.side*8,py,3.5,0,6.28); x.fill(); x.globalAlpha=1; } }
+  for(const f of FX){ const k=f.t/.7; if(f.k==='n'){ x.font='bold 13px sans-serif'; x.textAlign='center'; x.globalAlpha=1-k; x.lineWidth=3; x.strokeStyle='rgba(0,0,0,.7)'; x.strokeText(f.txt,f.x*W,f.y*H-k*26); x.fillStyle=f.col; x.fillText(f.txt,f.x*W,f.y*H-k*26); x.globalAlpha=1; }
+    else if(f.k==='slash'){ x.globalAlpha=1-k*1.6>0?1-k*1.6:0; x.strokeStyle='#fff'; x.lineWidth=3; x.beginPath(); x.arc(f.x*W,f.y*H,16+k*18,-1+f.side*.3,1+f.side*.3); x.stroke(); x.globalAlpha=1; }
+    else if(f.k==='ring'){ x.globalAlpha=1-k; x.strokeStyle=f.col; x.lineWidth=3; x.beginPath(); x.ellipse(f.x*W,f.y*H,10+k*40,(10+k*40)*.3,0,0,6.28); x.stroke(); x.globalAlpha=1; }
+    else if(f.k==='warn'){ x.globalAlpha=.5+.5*Math.sin(f.t*12); x.font='bold 20px sans-serif'; x.textAlign='center'; x.fillStyle='#ff5a5a'; x.fillText('⚠️ บอสกำลังมา!',W/2,H*.2); x.globalAlpha=1; } }
+  x.restore(); }
+let last=performance.now();
+function loop(now){ let dt=Math.min(.05,(now-last)/1000); last=now; if(!over) for(let i=0;i<spd;i++) step(dt); draw();
+  document.getElementById('eni').style.width=(en*10)+'%'; document.getElementById('ent').textContent=`พลังศรัทธา ${Math.floor(en)}/10`; document.getElementById('tm').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  [...cards.children].forEach((b,i)=>{ b.classList.toggle('off',en<HERO[i].cost||cds[i]>0); b.lastChild.style.transform=`scaleY(${cds[i]/HERO[i].cd})`; }); requestAnimationFrame(loop); }
+size(); reset(); requestAnimationFrame(loop);
+window.__g={get U(){return U},get gate(){return gate},step,spawn,HERO};
+</script></body></html>
