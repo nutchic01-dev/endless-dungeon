@@ -1,0 +1,265 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ผู้กล้าล่าสมบัติ (ต้นแบบ)</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0e0920;color:#fff;font-family:system-ui,'Noto Sans Thai','Leelawadee UI',sans-serif;overflow:hidden;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}#app{display:flex;flex-direction:column;height:100%;max-width:520px;margin:0 auto;background:#150d30}
+#top{display:flex;gap:6px;padding:6px 8px;background:#1d1344;font-size:12.5px;font-weight:700;align-items:center;flex-wrap:wrap}
+#top span{background:rgba(0,0,0,.35);border-radius:10px;padding:3px 8px;display:flex;align-items:center;gap:4px}#top img{height:16px}#top b{color:#ffd34d;margin-right:auto;font-size:13px}
+#main{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
+#nav{display:grid;grid-template-columns:repeat(4,1fr);background:#1d1344;border-top:2px solid #4b3a9a}
+#nav button{border:0;background:none;padding:8px 2px 9px;font-size:12px;font-weight:700;color:#b9aee6;position:relative}#nav button.on{color:#ffd34d;background:rgba(255,211,77,.1)}#nav i{font-style:normal;font-size:20px;display:block}
+#nav em{position:absolute;top:4px;right:22%;background:#ff4d6d;color:#fff;border-radius:9px;font-style:normal;font-size:10px;padding:0 5px}
+canvas{display:block;width:100%}
+.box{margin:8px;padding:9px 10px;border-radius:14px;background:#221650;border:1.5px solid #46358f}
+.row{display:flex;gap:6px;align-items:center}.row>*{flex:1}.sp{justify-content:space-between}
+.btn{border:0;border-radius:11px;padding:9px 6px;background:linear-gradient(180deg,#ffd666,#f0a51e);color:#3a1f00;font-weight:800;font-size:13.5px;box-shadow:0 3px 0 #9a5a00}
+.btn.alt{background:linear-gradient(180deg,#4a3aa0,#33277a);color:#fff;box-shadow:0 3px 0 #1c1450}.btn.sm{padding:6px 6px;font-size:12px}.btn:disabled{filter:grayscale(.8) brightness(.6)}
+.btn.red{background:linear-gradient(180deg,#ff7a7a,#d43c3c);color:#fff;box-shadow:0 3px 0 #7a1414}
+h3{margin:0 0 6px;font-size:14.5px;color:#ffd34d}small,.gs{color:#b9aee6;font-size:11.5px}
+.log{font-size:12px;line-height:1.5;max-height:112px;overflow:hidden}.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r0{color:#d6d6d6}.r1{color:#7be07b}.r2{color:#6fb6ff}.r3{color:#c88bff}.r4{color:#ffb13d}.r5{color:#ff5a7a}
+.b0{border-color:#8a8a8a!important}.b1{border-color:#55c555!important}.b2{border-color:#4a9dff!important}.b3{border-color:#b266ff!important}.b4{border-color:#ffa41f!important;box-shadow:0 0 8px rgba(255,164,31,.5)}.b5{border-color:#ff4d6d!important;box-shadow:0 0 10px rgba(255,77,109,.7)}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hc{border-radius:12px;border:2px solid #46358f;background:#2a1c63;padding:4px 2px;text-align:center;position:relative}.hc.on{border-color:#ffd34d;background:#3b2a85}
+.hc img{height:74px;max-width:100%;object-fit:contain;display:block;margin:0 auto}.hc b{font-size:11.5px;display:block}.hc small{font-size:10px}.hc u{position:absolute;top:2px;left:4px;text-decoration:none;font-size:13px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}.slot{aspect-ratio:1/1;border-radius:11px;border:2px dashed #5a48b0;background:#1a113f;position:relative;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}
+.slot img{width:84%;height:84%;object-fit:contain}.slot small{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:9.5px;color:#cfc4ff}.slot.f{border-style:solid}.slot b{position:absolute;top:1px;right:3px;font-size:10px;color:#ffe08a}.slot.sp5{border-color:#ffb13d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:12px}.stats div{background:rgba(0,0,0,.28);border-radius:8px;padding:4px 6px}.stats b{color:#ffe08a}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.it{aspect-ratio:1/1;border-radius:10px;border:2px solid #555;background:#1a113f;position:relative;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.it img{width:80%;height:80%;object-fit:contain}.it b{position:absolute;top:0;right:3px;font-size:10px;color:#ffe08a;text-shadow:0 1px 2px #000}.it small{position:absolute;bottom:0;left:2px;font-size:9px;color:#fff;text-shadow:0 1px 2px #000}.it u{position:absolute;top:0;left:2px;font-size:10px;text-decoration:none}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.chip{border:1.5px solid #5a48b0;background:#1a113f;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700}.chip.on{background:#ffd34d;color:#3a1f00;border-color:#fff3c0}
+#pop{position:fixed;inset:0;background:rgba(6,3,18,.78);display:none;align-items:flex-end;justify-content:center;z-index:20}#pop.on{display:flex}
+#popin{width:100%;max-width:520px;max-height:86vh;overflow-y:auto;background:#221650;border-radius:18px 18px 0 0;border:2px solid #6b54c9;border-bottom:0;padding:12px 12px 16px}
+.ihead{display:flex;gap:10px;align-items:center;margin-bottom:8px}.ihead .it{width:66px;flex:0 0 66px}.ihead b{font-size:15px}.sub{font-size:12.5px;line-height:1.6}.sub em{font-style:normal;font-size:.85em}.mx{color:#ffc93c;font-weight:700}.mn{color:#c98f8f}
+.cmp{font-size:12px;background:rgba(0,0,0,.3);border-radius:10px;padding:6px 8px;margin:6px 0}.up{color:#6fe38a}.dn{color:#ff8a8a}
+.stg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:6px}.stg button{border:1.5px solid #46358f;background:#1a113f;border-radius:7px;font-size:11px;padding:5px 0;font-weight:700}.stg .ok{background:#2f5a3a;border-color:#58c06f}.stg .cur{border-color:#ffd34d;background:#5a4a10}.stg .lk{opacity:.35}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.toast{position:fixed;left:50%;top:14%;transform:translateX(-50%);background:#ffd34d;color:#3a1f00;font-weight:800;padding:8px 16px;border-radius:14px;z-index:40;font-size:13.5px;box-shadow:0 4px 14px #000;pointer-events:none;max-width:90%;text-align:center}
+.gres{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.gres div{text-align:center;font-size:10.5px}.gres img{height:56px;max-width:100%;object-fit:contain;display:block;margin:0 auto}
+.tag{display:inline-block;border-radius:8px;padding:0 6px;font-size:10.5px;font-weight:800;background:#000;margin-left:4px}
+</style></head><body><div id="app"><div id="top"></div><div id="main"></div><div id="nav"></div></div><div id="pop"><div id="popin"></div></div>
+<script>
+const HEROES=[["leo", "ลีโอ", "light", "tank", "n", "char_leo.webp"], ["coral", "คอรัล", "water", "tank", "n", "char_coral.webp"], ["gason", "กาซอน", "earth", "tank", "n", "char_gason.webp"], ["brenda", "เบรนด้า", "fire", "tank", "n", "char_brenda.webp"], ["titan", "ไททัน", "light", "tank", "sp", "char_titan.webp"], ["fern", "เฟิร์น", "wood", "tank", "n", "char_fern.webp"], ["morgan", "มอร์แกน", "dark", "tank", "sp", "char_morgan.webp"], ["marine", "มารีน", "water", "warrior", "n", "char_marine.webp"], ["blaze", "เบลซ", "fire", "warrior", "n", "char_blaze.webp"], ["raiden", "ไรเดน", "wood", "warrior", "n", "char_raiden.webp"], ["mira", "มิรา", "earth", "warrior", "n", "char_mira.webp"], ["athena", "อาธีน่า", "light", "warrior", "sp", "char_athena.webp"], ["ken", "เคน", "dark", "warrior", "n", "char_ken.webp"], ["rashid", "ราชิด", "fire", "warrior", "sp", "char_rashid.webp"], ["elena", "เอลีน่า", "light", "mage", "n", "char_elena.webp"], ["ivy", "ไอวี่", "wood", "mage", "n", "char_ivy.webp"], ["luna", "ลูน่า", "dark", "mage", "n", "char_luna.webp"], ["ignis", "อิกนิส", "fire", "mage", "n", "char_ignis.webp"], ["celeste", "เซเลสเต", "water", "mage", "sp", "char_celeste.webp"], ["thor", "ทอร์", "earth", "mage", "n", "char_thor.webp"], ["sylvan", "ซิลวาน", "wood", "mage", "sp", "char_sylvan.webp"], ["panpan", "ปันปัน", "earth", "support", "n", "char_panpan.webp"], ["nyx", "นิกซ์", "dark", "support", "n", "char_nyx.webp"], ["serena", "เซเรน่า", "water", "support", "n", "char_serena.webp"], ["toby", "โทบี้", "wood", "support", "n", "char_toby.webp"], ["lumina", "ลูมิน่า", "light", "support", "sp", "char_lumina.webp"], ["ember", "เอมเบอร์", "fire", "support", "n", "char_ember.webp"], ["gaia", "ไกอา", "earth", "support", "sp", "char_gaia.webp"], ["seris", "เซริส", "light", "archer", "n", "char_seris.webp"], ["ash", "แอช", "fire", "archer", "n", "char_ash.webp"], ["finn", "ฟินน์", "wood", "archer", "n", "char_finn.webp"], ["raven", "เรเวน", "dark", "archer", "n", "char_raven.webp"], ["artemis", "อาร์เทมิส", "dark", "archer", "sp", "char_artemis.webp"], ["rock", "ร็อค", "earth", "archer", "n", "char_rock.webp"], ["nerea", "เนเรีย", "water", "archer", "sp", "char_nerea.webp"], ["scorp", "สกอร์ป", "earth", "assassin", "n", "char_scorp.webp"], ["sol", "ซอล", "light", "assassin", "n", "char_sol.webp"], ["yami", "ยามิ", "dark", "assassin", "n", "char_yami.webp"], ["kira", "คิระ", "water", "assassin", "n", "char_kira.webp"], ["shada", "ชาดา", "dark", "assassin", "sp", "char_shada.webp"], ["wesp", "เวสป์", "wood", "assassin", "n", "char_wesp.webp"], ["kurenai", "คุเรไน", "fire", "assassin", "sp", "char_kurenai.webp"], ["nameless", "จอมดาบไร้นาม", "light", "warrior", "hid", "char_nameless.webp"], ["sage", "นักปราชญ์แห่งหมู่บ้าน", "water", "mage", "hid", "char_sage.webp"], ["giant", "ยักษ์ใจดี", "earth", "tank", "hid", "char_giant.webp"], ["knight", "อัศวินพเนจร", "light", "warrior", "hid", "char_knight.webp"], ["gambler", "นักพนันผู้โชคดี", "dark", "archer", "hid", "char_gambler.webp"], ["smith", "ช่างตีเหล็กตำนาน", "fire", "warrior", "hid", "char_smith.webp"]];
+const WORLDS=[{"k": "forest", "n": "ป่าเวทมนตร์", "bg": "bg_forest.jpg", "mons": [["สไลม์", "mon_puddle.webp", "water"], ["เห็ดพิษ", "mon_shroom.webp", "wood"], ["หมาป่า", "mon_leafwolf.webp", "wood"], ["ก็อบลิน", "mon_goblin.webp", "earth"]], "mini": ["ราชาเห็ดยักษ์", "wood", "mb_forest.webp"], "boss": ["พฤกษาจอมพิโรธ", "wood", "bs_forest.webp"]}, {"k": "crystal", "n": "ถ้ำคริสตัล", "bg": "bg_cave.jpg", "mons": [["ค้างคาวคริสตัล", "mon_crystalbat.webp", "dark"], ["แมงมุมยักษ์", "mon_rockspider.webp", "earth"], ["โกเลมหิน", "mon_golem.webp", "earth"], ["งูผลึก", "mon_crystalsnake.webp", "water"]], "mini": ["ราชินีแมงมุมผลึก", "earth", "mb_crystal.webp"], "boss": ["โกเลมคริสตัลโบราณ", "earth", "bs_crystal.webp"]}, {"k": "sky", "n": "เกาะลอยฟ้า", "bg": "bg_sky.jpg", "mons": [["ภูตเมฆฟู", "mon_cloudsprite.webp", "water"], ["นกอัสนี", "mon_thunderbird.webp", "wood"], ["เทวดูตไขลาน", "mon_clockangel.webp", "light"], ["กริฟฟอนน้อย", "mon_griffin.webp", "light"]], "mini": ["กริฟฟอนจ่าฝูง", "light", "mb_sky.webp"], "boss": ["พญาวิหคอัสนี", "wood", "bs_sky.webp"]}, {"k": "sea", "n": "วิหารใต้สมุทร", "bg": "bg_sea.webp", "mons": [["ปูเกราะปะการัง", "mon_coralcrab.webp", "earth"], ["แมงกะพรุนเรืองแสง", "mon_jelly.webp", "water"], ["ทหารฉลาม", "mon_sharkguard.webp", "water"], ["นางเงือกเงามืด", "mon_darkmermaid.webp", "dark"]], "mini": ["เต่ายักษ์ปะการัง", "water", "mb_sea.webp"], "boss": ["คราเคนแห่งห้วงสมุทร", "water", "bs_sea.webp"]}, {"k": "desert", "n": "สุสานทะเลทราย", "bg": "bg_desert.webp", "mons": [["มัมมี่น้อย", "mon_mummy.webp", "dark"], ["ด้วงสคารับทอง", "mon_scarab.webp", "earth"], ["หนอนทราย", "mon_sandworm.webp", "earth"], ["จิ้งจอกเพลิงทราย", "mon_firefox.webp", "fire"]], "mini": ["ผู้พิทักษ์อานูบิส", "dark", "mb_desert.webp"], "boss": ["ฟาโรห์ผู้ไม่ตาย", "earth", "bs_desert.webp"]}, {"k": "castle", "n": "ปราสาทร้าง", "bg": "bg_castle.jpg", "mons": [["อัศวินโครงกระดูก", "mon_skelknight.webp", "dark"], ["ผีเสื้อราตรี", "mon_moonmoth.webp", "light"], ["หุ่นเกราะ", "mon_armor.webp", "earth"], ["หนูยักษ์", "mon_rat.webp", "dark"]], "mini": ["อัศวินดำไร้หัว", "dark", "mb_castle.webp"], "boss": ["เจ้าปราสาทแวมไพร์", "dark", "bs_castle.webp"]}, {"k": "ice", "n": "ปราสาทน้ำแข็ง", "bg": "bg_ice.jpg", "mons": [["เยติตัวจิ๋ว", "mon_yeti.webp", "earth"], ["อัศวินน้ำแข็ง", "mon_iceknight.webp", "water"], ["หมาป่าหิมะจันทร์", "mon_frostwolf.webp", "dark"], ["ดวงไฟเยือกแข็ง", "mon_icewisp.webp", "water"]], "mini": ["เยติจ่าฝูง", "earth", "mb_ice.webp"], "boss": ["ราชินีหิมะนิรันดร์", "water", "bs_ice.webp"]}, {"k": "lava", "n": "เมืองลาวา", "bg": "bg_lava.jpg", "mons": [["ซาลาแมนเดอร์", "mon_salamander.webp", "fire"], ["ปีศาจไฟ", "mon_imp.webp", "fire"], ["มังกรน้อย", "mon_babydragon.webp", "fire"], ["แมงป่องเพลิง", "mon_scorpion.webp", "earth"]], "mini": ["ยักษ์หินลาวา", "fire", "mb_lava.webp"], "boss": ["มังกรเพลิงโบราณ", "fire", "bs_lava.webp"]}, {"k": "heaven", "n": "วิหารเทพล่มสลาย", "bg": "bg_heaven.webp", "mons": [["ทหารเทวะศิลา", "mon_holystatue.webp", "light"], ["เทวดาน้อยหลงผิด", "mon_lostangel.webp", "light"], ["สิงโตทองศักดิ์สิทธิ์", "mon_goldlion.webp", "fire"], ["ภูตแสงคลั่ง", "mon_madwisp.webp", "light"]], "mini": ["อัศวินเทวะผู้หลงผิด", "light", "mb_heaven.webp"], "boss": ["เทวทูตทรยศ", "light", "bs_heaven.webp"]}, {"k": "abyss", "n": "ห้วงเหว", "bg": "bg_abyss.jpg", "mons": [["เงามืด", "mon_faceless.webp", "dark"], ["ตาปีศาจ", "mon_eye.webp", "dark"], ["วิญญาณหลงทาง", "mon_lantern.webp", "light"], ["หนวดห้วงลึก", "mon_tentacle.webp", "water"]], "mini": ["ตาปีศาจยักษ์", "dark", "mb_abyss.webp"], "boss": ["ราชาปีศาจแห่งห้วงลึก", "dark", "bs_abyss.webp"]}];
+const RELICN={"leo": "แผงคอสิงห์ทองคำ", "marine": "เปลือกหอยคลื่นคราม", "elena": "พิณจันทร์เสี้ยว", "panpan": "ลูกน้ำเต้ายาวิเศษ", "seris": "ขนนกขาวนิรันดร์", "scorp": "เหล็กในแมงป่องทอง", "villager": "ข้าวปั้นของแม่", "gason": "ตะเกียงคนงานเหมือง", "brenda": "ระฆังทองแดงจิ๋ว", "titan": "มงกุฎเหล็กของราชา", "coral": "เปลือกหอยสังข์", "raiden": "เขี้ยวเสือสายฟ้า", "mira": "กำไลข้อเท้านักระบำ", "athena": "ขนนกวาลคิรี", "blaze": "เกล็ดมังกรเพลิง", "luna": "นาฬิกาทรายจันทรา", "ignis": "สมุดเวทไหม้ไฟ", "celeste": "เกล็ดหิมะคริสตัล", "ivy": "เมล็ดพันธุ์เรืองแสง", "serena": "ขวดน้ำศักดิ์สิทธิ์", "toby": "พิณหูกระต่าย", "nyx": "จี้ปีกค้างคาว", "lumina": "โหลขนมดาวน้อย", "finn": "ขนนกคู่ใจ", "raven": "สร้อยกระสุนเงิน", "ash": "สร้อยเขี้ยวหมาป่า", "artemis": "ลูกศรแสงดาว", "yami": "คัมภีร์นินจา", "kira": "หน้ากากจิ้งจอก", "shada": "เข็มกลัดใยแมงมุม", "sol": "เหรียญตราสุริยะ", "nameless": "หมวกฟางเก่า", "sage": "แว่นเลนส์เดียว", "giant": "ตุ๊กตาหมีปะผ้า", "knight": "เหรียญอัศวินที่ปะติด", "gambler": "ลูกเต๋าทองคำ", "smith": "ค้อนจิ๋วลุงบรอนซ์", "fern": "ลูกโอ๊กใบไม้เรืองแสง", "morgan": "เข็มทิศทองต้องสาป", "ken": "กระบังดาบจันทร์แตก", "rashid": "เครื่องรางด้วงทองทับทิม", "thor": "ลูกแก้วจีโอดอเมทิสต์", "sylvan": "เมล็ดต้นไม้โลก", "ember": "โคมไฟศักดิ์สิทธิ์จิ๋ว", "gaia": "หินหัวใจพสุธา", "rock": "เขี้ยวหมาป่าศิลา", "nerea": "ไข่มุกในเปลือกหอย", "wesp": "อำพันขังแตน", "kurenai": "ปิ่นปักผมทับทิมเพลิง"};
+/* ===== ผู้กล้าล่าสมบัติ · ต้นแบบเฟส 1 ===== ทีม 4 ตัว · 5 ช่อง (อาวุธ หมวก เกราะ เครื่องประดับ + เรลิก) · ฟาร์มด่าน 10 โลก × 10 ด่าน */
+const A='../art/', SAVE_KEY='hl_save_v1', VER='ต้นแบบ 0.1';
+const ELN={earth:'ดิน',water:'น้ำ',wood:'ไม้',fire:'ไฟ',light:'แสง',dark:'มืด'}, ELI={earth:'🟤',water:'💧',wood:'🌿',fire:'🔥',light:'☀️',dark:'🌑'}, BEATS={water:'fire',fire:'wood',wood:'earth',earth:'water',light:'dark',dark:'light'};
+const CLSN={tank:'แทงค์',warrior:'นักรบ',mage:'นักเวท',support:'ซัพพอต',archer:'นักธนู',assassin:'นักฆ่า'};
+const CLS={ tank:{hp:900,atk:38,def:32,iv:1.35,front:1}, warrior:{hp:680,atk:62,def:20,iv:1.1,front:1}, mage:{hp:430,atk:80,def:8,iv:1.5}, support:{hp:500,atk:44,def:12,iv:1.3}, archer:{hp:450,atk:72,def:10,iv:0.95}, assassin:{hp:470,atk:78,def:9,iv:0.85,cri:20} };
+const TIERM={n:1,sp:1.12,hid:1.2}, TIERN={n:'ทั่วไป',sp:'พิเศษ',hid:'ลับ'};
+const HMAP=Object.fromEntries(HEROES.map(h=>[h[0],{id:h[0],n:h[1],el:h[2],cls:h[3],tier:h[4],src:h[5]}]));
+const RAR=['ธรรมดา','ดี','หายาก','มหากาพย์','ตำนาน','เทพ'], RARM=[1,1.45,2.1,3,4.3,6], RARSUB=[0,1,2,3,4,4], RARSELL=[1,3,8,20,60,200];
+const SLOTS=['weapon','helm','armor','acc','relic'], SLOTN={weapon:'อาวุธ',helm:'หมวก',armor:'เกราะ',acc:'เครื่องประดับ',relic:'เรลิก'};
+const SETS={blood:['โลหิต','ดูดเลือด 8%'],brave:['ผู้กล้า','โจมตี +10%'],eternal:['นิรันดร์','เลือด +12%'],fortress:['ป้อมปราการ','ป้องกัน +25%'],healer:['ผู้เยียวยา','เลือด +8% โจมตี +5%'],hunter:['นักล่า','คริติคอล +10%'],phoenix:['ฟีนิกซ์','โจมตี +6% เลือด +6%'],pierce:['ทะลวงเกราะ','ดาเมจคริ +25%'],sage:['ปราชญ์','ท่าไม้ตายชาร์จเร็ว +20%']};
+const ACCS={cloak:'ผ้าคลุมนักเดินทาง',collector:'กระเป๋านักสะสม',compass:'เข็มทิศโบราณ',feather:'ขนนกสายลม',hammer:'ค้อนจิ๋วนำโชค',luck:'เหรียญนำโชค',purse:'ถุงทอง',ring:'แหวนพลัง',tome:'ตำราเวท',ward:'ยันต์คุ้มภัย'};
+const SUBS={atkP:['โจมตี',8,'%'],hpP:['เลือด',8,'%'],defP:['ป้องกัน',10,'%'],cri:['คริติคอล',6,'%'],cdmg:['ดาเมจคริ',12,'%'],spd:['ความเร็ว',5,'%']};
+const GROW=1.085, scale=i=>Math.pow(GROW,i-1);
+const CFG={hp:300,atk:26,wh:1.3,wa:1.18,bossHp:12,bossAtk:2.4};   /* ความยากศัตรู: ค่าพื้นฐาน + ตัวคูณต่อโลก (ทำให้ต้องฟาร์มของดีขึ้นเมื่อข้ามโลก) */
+const idxOf=(w,s)=>(w-1)*10+s, wOf=i=>Math.floor((i-1)/10)+1, sOf=i=>(i-1)%10+1, MAXIDX=100;
+const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[(Math.random()*a.length)|0], fmt=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'k':String(Math.round(n));
+let S=null, uidN=1;
+function newSave(){ return {v:1,gold:0,gem:100,tix:5,rtix:1,stone:0, heroes:{}, team:[null,null,null,null], bag:[], best:0, idx:1, auto:true, spd:1, autosell:-1, uid:1, t:Date.now(), sig:{}, kills:0}; }
+function addHero(id){ if (!S.heroes[id]){ S.heroes[id]={lv:1,exp:0,star:1,sh:0,eq:{}}; return true; } S.heroes[id].sh+=10; return false; }
+function load(){ try{ S=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); }catch(e){ S=null; }
+  if (!S||S.v!==1){ S=newSave(); ['leo','artemis','celeste','mira'].forEach(id=>{ if (HMAP[id]) addHero(id); }); const ids=Object.keys(S.heroes); while (ids.length<4){ const h=pick(HEROES)[0]; if (!S.heroes[h]){ addHero(h); ids.push(h); } } S.team=ids.slice(0,4); arrange(); }
+  uidN=S.uid||1; }
+function save(){ S.uid=uidN; S.t=Date.now(); try{ localStorage.setItem(SAVE_KEY,JSON.stringify(S)); }catch(e){} }
+function arrange(){ const T=S.team.filter(Boolean), fr=T.filter(id=>CLS[HMAP[id].cls].front), bk=T.filter(id=>!CLS[HMAP[id].cls].front), o=fr.concat(bk); S.team=[0,1,2,3].map(i=>o[i]||null); }
+/* ---------- ของ ---------- */
+function mainOf(slot,ilv,r,plus){ const k=scale(ilv)*RARM[r]*(1+0.08*(plus||0)); if (slot==='weapon') return {atk:Math.round(30*k)}; if (slot==='helm') return {hp:Math.round(300*k)}; if (slot==='armor') return {def:Math.round(16*k),hp:Math.round(120*k)}; if (slot==='acc') return {atk:Math.round(10*k),hp:Math.round(80*k)}; return {atk:Math.round(14*k),hp:Math.round(140*k)}; }
+function rollSubs(r,n){ const keys=Object.keys(SUBS), out=[]; for (let i=0;i<n&&keys.length;i++){ const k=keys.splice((Math.random()*keys.length)|0,1)[0], mx=SUBS[k][1]*(0.5+r*0.25); out.push({k,v:+(mx*rnd(0.4,1)).toFixed(1),mx:+mx.toFixed(1)}); } return out; }
+function rollRar(w){ let t=Math.random()*w.reduce((a,b)=>a+b,0); for (let i=0;i<w.length;i++){ t-=w[i]; if (t<=0) return i; } return 0; }
+function makeItem(slot,ilv,r,opt){ opt=opt||{}; const it={u:uidN++,slot,ilv,r,plus:0,subs:rollSubs(r,RARSUB[r])};
+  if (slot==='weapon'){ it.cls=opt.cls||pick(Object.keys(CLS)); it.img=`eq_${it.cls}_w.webp`; it.n=`อาวุธ${CLSN[it.cls]}`; }
+  else if (slot==='helm'||slot==='armor'){ it.set=opt.set||pick(Object.keys(SETS)); it.img=`eq_${it.set}_${slot}.webp`; it.n=`${slot==='helm'?'หมวก':'เกราะ'}${SETS[it.set][0]}`; }
+  else if (slot==='acc'){ it.a=opt.a||pick(Object.keys(ACCS)); it.img=`acc_${it.a}.webp`; it.n=opt.n||ACCS[it.a]; if (opt.sig) it.sig=opt.sig; }
+  else { it.h=opt.h||pick(Object.keys(RELICN)); it.img=`relic_${it.h}.webp`; it.n=RELICN[it.h]; }
+  return it; }
+const subQ=s=>{ const q=s.v/s.mx; return q>=0.99?'mx':q<=0.41?'mn':''; };
+const subTxt=s=>{ const q=subQ(s); return `<span class="${q}">${SUBS[s.k][0]} +${s.v}${SUBS[s.k][2]}${q?` <em>(${q==='mx'?'max':'min'})</em>`:''}</span>`; };
+const mainTxt=it=>{ const m=mainOf(it.slot,it.ilv,it.r,it.plus); return Object.keys(m).map(k=>`${({atk:'โจมตี',hp:'เลือด',def:'ป้องกัน'})[k]} +${fmt(m[k])}`).join(' · '); };
+function itemScore(it,hid){ const m=mainOf(it.slot,it.ilv,it.r,it.plus); let s=(m.atk||0)*3+(m.hp||0)*0.35+(m.def||0)*2.2; const pct=it.subs.reduce((a,x)=>a+x.v*(x.k==='cdmg'?0.5:1),0); s*=1+pct/100; if (it.slot==='relic'&&hid&&it.h===hid) s*=1.35; return s; }
+const canEquip=(it,hid)=>!(it.slot==='weapon'&&it.cls!==HMAP[hid].cls);
+const sellVal=it=>Math.round(RARSELL[it.r]*8*Math.pow(scale(it.ilv),0.55)*(1+it.plus*0.3));
+const upCost=it=>({stone:(it.plus+1)*(1+it.r), gold:Math.round(40*(it.plus+1)*Math.pow(scale(it.ilv),0.55)*(1+it.r*0.5))});
+const itOf=u=>S.bag.find(x=>x.u===u);
+function wearer(u){ for (const id in S.heroes){ const e=S.heroes[id].eq; for (const s of SLOTS) if (e[s]===u) return id; } return null; }
+function equip(hid,u){ const it=itOf(u); if (!it||!canEquip(it,hid)) return false; const w=wearer(u); if (w) delete S.heroes[w].eq[it.slot]; S.heroes[hid].eq[it.slot]=u; return true; }
+function autoEquip(hid){ let n=0; SLOTS.forEach(slot=>{ const cur=itOf(S.heroes[hid].eq[slot]), cs=cur?itemScore(cur,hid):0; let best=null,bs=cs;
+    S.bag.forEach(it=>{ if (it.slot!==slot||!canEquip(it,hid)) return; const w=wearer(it.u); if (w&&w!==hid) return; const sc=itemScore(it,hid); if (sc>bs*1.0001){ bs=sc; best=it; } });
+    if (best&&(!cur||best.u!==cur.u)){ equip(hid,best.u); n++; } }); return n; }
+/* ---------- ค่าพลังวีรชน ---------- */
+const lvCap=()=>Math.min(120,10+Math.floor(S.best*1.1)), expNeed=lv=>Math.round(40*Math.pow(1.16,lv-1));
+function heroStats(id){ const H=HMAP[id], h=S.heroes[id], c=CLS[H.cls], m=TIERM[H.tier]*(1+0.12*(h.star-1))*Math.pow(1.03,h.lv-1);
+  const st={hp:c.hp*m,atk:c.atk*m,def:c.def*m,cri:5+(c.cri||0),cdmg:150,iv:c.iv,ult:1,ls:0}, P={atkP:0,hpP:0,defP:0,spd:0}, sets={};
+  SLOTS.forEach(slot=>{ const it=itOf(h.eq[slot]); if (!it) return; const mm=mainOf(slot,it.ilv,it.r,it.plus); st.atk+=mm.atk||0; st.hp+=mm.hp||0; st.def+=mm.def||0; if (it.set) sets[it.set]=(sets[it.set]||0)+1;
+    it.subs.forEach(s=>{ if (s.k==='cri') st.cri+=s.v; else if (s.k==='cdmg') st.cdmg+=s.v; else P[s.k]+=s.v; });
+    if (slot==='relic'&&it.h===id){ P.atkP+=8+it.r*3; P.hpP+=8+it.r*3; st.ult+=0.1+it.r*0.04; st.own=1; } });
+  Object.keys(sets).forEach(k=>{ if (sets[k]<2) return; st.set=k; if (k==='blood') st.ls+=0.08; if (k==='brave') P.atkP+=10; if (k==='eternal') P.hpP+=12; if (k==='fortress') P.defP+=25; if (k==='healer'){ P.hpP+=8; P.atkP+=5; } if (k==='hunter') st.cri+=10; if (k==='phoenix'){ P.atkP+=6; P.hpP+=6; } if (k==='pierce') st.cdmg+=25; if (k==='sage') st.ult+=0.2; });
+  st.atk*=1+P.atkP/100; st.hp*=1+P.hpP/100; st.def*=1+P.defP/100; st.iv/=1+P.spd/100; st.cri=Math.min(80,st.cri);
+  st.pw=Math.round(st.atk*(1+st.cri/100*(st.cdmg/100-1))/st.iv*4+st.hp*0.4+st.def*3); return st; }
+const teamPw=()=>S.team.filter(Boolean).reduce((a,id)=>a+heroStats(id).pw,0);
+/* ---------- ศัตรูและด่าน ---------- */
+function stageWaves(idx){ const W=WORLDS[wOf(idx)-1], s=sOf(idx), k=scale(idx), wm=wOf(idx)-1, hp=CFG.hp*k*Math.pow(CFG.wh,wm), atk=CFG.atk*k*Math.pow(CFG.wa,wm), def=6*k;
+  const mob=(i,m)=>{ const x=W.mons[(idx+i)%W.mons.length]; return {n:x[0],src:x[1],el:x[2],hp:hp*m,atk:atk*Math.pow(m,0.5),def,iv:1.4,kind:0}; };
+  const big=(d,hm,am,kind)=>({n:d[0],el:d[1],src:d[2],hp:hp*hm,atk:atk*am,def:def*1.3,iv:1.7,kind});
+  const w1=[mob(0,1),mob(1,1),mob(2,1)], w2=[mob(1,1.1),mob(2,1.1),mob(3,1.1),mob(0,1.1)];
+  const w3 = s===10 ? [mob(0,1.2),big(W.boss,CFG.bossHp,CFG.bossAtk,2),mob(2,1.2)] : s===5 ? [mob(0,1.2),big(W.mini,5,1.7,1),mob(1,1.2)] : [mob(0,1.2),mob(1,1.2),mob(2,1.2),mob(3,1.2),mob(1,1.2)];
+  return [w1,w2,w3]; }
+const DROP_W=[[62,27,8.5,2.2,0.28,0.02],[20,40,26,11,2.7,0.3],[0,30,36,24,9,1]];   /* มอนสเตอร์ / มินิบอส / บอส */
+function rollDrop(idx,kind){ const out=[], W=WORLDS[wOf(idx)-1]; const one=()=>{ const r=rollRar(DROP_W[kind]), slot=pick(['weapon','helm','armor','acc']); const o={}; if (slot==='weapon'&&Math.random()<0.6){ const T=S.team.filter(Boolean); if (T.length) o.cls=HMAP[pick(T)].cls; } return makeItem(slot,idx,r,o); };
+  if (kind===0){ if (Math.random()<0.13) out.push(one()); } else { out.push(one()); if (kind===2){ out.push(one()); if (Math.random()<0.08) out.push(makeItem('acc',idx,4,{a:'ward',n:`ตราแห่ง${W.boss[0]}`,sig:W.k})); if (Math.random()<0.06) out.push({rtix:1}); } }
+  if (Math.random()<(kind?0.9:0.1)) out.push({stone:kind===2?6:kind===1?3:1}); return out; }
+/* ---------- ระบบต่อสู้อัตโนมัติ ---------- */
+let B=null, LOG=[], HEADLESS=false;
+const log=(h)=>{ LOG.unshift(h); if (LOG.length>7) LOG.pop(); };
+function mkHero(id,i){ const st=heroStats(id), H=HMAP[id]; return {side:1,id,n:H.n,src:H.src,el:H.el,cls:H.cls,hp:st.hp,mx:st.hp,atk:st.atk,def:st.def,cri:st.cri,cdmg:st.cdmg,iv:st.iv,ultK:st.ult,ls:st.ls,t:rnd(0.2,0.9),ult:0,slot:i,ph:Math.random()*6,lunge:0,hit:0,dead:0,sh:0}; }
+function mkEnemy(e,i,n){ return Object.assign({side:-1,mx:e.hp,cri:5,cdmg:150,t:rnd(0.5,1.4),ult:0,slot:i,cnt:n,ph:Math.random()*6,lunge:0,hit:0,dead:0,sh:0,ultK:1,ls:0},e); }
+function startStage(idx){ idx=Math.max(1,Math.min(MAXIDX,idx)); S.idx=idx; const W=stageWaves(idx); B={idx,W,wi:0,H:S.team.filter(Boolean).map((id,i)=>mkHero(id,i)),E:[],t:0,fx:[],over:0,drops:[],gold:0,exp:0,wait:0}; nextWave(true); }
+function nextWave(first){ if (!first) B.wi++; B.E=B.W[B.wi].map((e,i,a)=>mkEnemy(e,i,a.length)); B.fx.push({k:'txt',t:0,txt:`ระลอก ${B.wi+1}/3`}); }
+const alive=a=>a.filter(u=>u.hp>0);
+function elMul(a,d){ return BEATS[a]===d?1.3:BEATS[d]===a?0.77:1; }
+function hitU(a,d,mul,forceCrit){ if (d.hp<=0) return 0; const crit=forceCrit||Math.random()*100<a.cri; let v=a.atk*mul*(100/(100+d.def/Math.max(1,scale(B.idx))*1))*elMul(a.el,d.el)*(crit?a.cdmg/100:1)*rnd(0.92,1.08); if (d.sh>0) v*=0.5;
+  v=Math.max(1,Math.round(v)); d.hp-=v; d.hit=0.15; if (a.ls) a.hp=Math.min(a.mx,a.hp+v*a.ls); if (!HEADLESS) B.fx.push({k:'n',u:d,t:0,txt:fmt(v),crit}); if (d.hp<=0){ d.hp=0; d.dead=0.001; if (d.side<0) onKill(d); } return v; }
+function healU(u,v){ if (u.hp<=0) return; u.hp=Math.min(u.mx,u.hp+v); if (!HEADLESS) B.fx.push({k:'n',u,t:0,txt:'+'+fmt(v),heal:1}); }
+function target(a,foes){ const L=alive(foes); if (!L.length) return null; if (a.cls==='assassin') return L.reduce((m,u)=>u.hp<m.hp?u:m,L[0]); const tn=L.find(u=>u.taunt>0); if (tn) return tn; if (a.side<0){ const fr=L.filter(u=>CLS[u.cls].front); return pick(fr.length&&Math.random()<0.75?fr:L); } return L[0]; }
+function act(u,allies,foes){ const tg=target(u,foes); if (!tg) return; u.lunge=0.2;
+  if (u.side>0&&u.ult>=100){ u.ult=0; if (!HEADLESS) B.fx.push({k:'ult',u,t:0});
+    if (u.cls==='tank'){ u.sh=4; u.taunt=4; hitU(u,tg,1.5); } else if (u.cls==='warrior') hitU(u,tg,2.6);
+    else if (u.cls==='mage') alive(foes).forEach(e=>hitU(u,e,1.35)); else if (u.cls==='archer'){ for (let i=0;i<3;i++){ const L=alive(foes); if (L.length) hitU(u,pick(L),0.95); } }
+    else if (u.cls==='support') alive(allies).forEach(a=>healU(a,a.mx*0.18+u.atk*0.8)); else hitU(u,tg,3,true);
+    return; }
+  if (u.side<0&&u.kind===2&&u.ult>=100){ u.ult=0; if (!HEADLESS) B.fx.push({k:'ult',u,t:0}); alive(foes).forEach(e=>hitU(u,e,0.9)); return; }
+  hitU(u,tg,u.cls==='support'?0.7:1); if (u.cls==='support'){ const L=alive(allies), lo=L.reduce((m,a)=>a.hp/a.mx<m.hp/m.mx?a:m,L[0]); if (lo&&lo.hp<lo.mx) healU(lo,lo.mx*0.05+u.atk*0.35); }
+  u.ult=Math.min(100,u.ult+(u.side>0?24*u.ultK:14)); }
+function onKill(e){ const k=scale(B.idx), g=Math.round((e.kind===2?60:e.kind===1?30:6)*Math.pow(k,0.6)), x=Math.round((e.kind===2?40:e.kind===1?20:5)*Math.pow(k,0.75)); B.gold+=g; B.exp+=x; S.kills++; rollDrop(B.idx,e.kind).forEach(d=>B.drops.push(d)); }
+function sim(dt){ if (!B||B.over) return; B.t+=dt; const H=B.H, E=B.E;
+  [...H,...E].forEach(u=>{ if (u.lunge>0) u.lunge-=dt; if (u.hit>0) u.hit-=dt; if (u.sh>0) u.sh-=dt; if (u.taunt>0) u.taunt-=dt; if (u.dead) u.dead+=dt; u.ph+=dt*3; if (u.hp<=0) return; u.t-=dt; if (u.t<=0){ u.t+=u.iv; act(u,u.side>0?H:E,u.side>0?E:H); } });
+  B.fx.forEach(f=>f.t+=dt); B.fx=B.fx.filter(f=>f.t<(f.k==='txt'?1.2:0.8));
+  if (!alive(E).length){ if (B.wi<2){ B.wait+=dt; if (B.wait>(HEADLESS?0:0.6)){ B.wait=0; nextWave(); } } else finish(true); }
+  else if (!alive(H).length||B.t>90) finish(false); }
+function gainExp(x){ const T=S.team.filter(Boolean); T.forEach(id=>{ const h=S.heroes[id]; h.exp+=x; while (h.lv<lvCap()&&h.exp>=expNeed(h.lv)){ h.exp-=expNeed(h.lv); h.lv++; } if (h.lv>=lvCap()) h.exp=Math.min(h.exp,expNeed(h.lv)); }); }
+function addItem(it){ if (S.autosell>=0&&it.r<=S.autosell&&!it.sig){ S.gold+=sellVal(it); return 'sold'; } if (S.bag.length>=250){ S.gold+=sellVal(it); return 'full'; } S.bag.push(it); return 'ok'; }
+function finish(win){ B.over=win?1:2; const idx=B.idx;
+  if (win){ S.gold+=B.gold; gainExp(B.exp); let sold=0; B.drops.forEach(d=>{ if (d.stone){ S.stone+=d.stone; } else if (d.rtix){ S.rtix+=d.rtix; log(`<span class="r4">🏺 ได้ตั๋วเรลิก!</span>`); } else { const r=addItem(d); if (r==='ok'){ if (d.r>=2||d.sig) log(`<span class="r${d.r}">${d.sig?'⭐ ของประจำบอส: ':''}${d.n} (${RAR[d.r]})</span>`); if (d.sig) S.sig[d.sig]=(S.sig[d.sig]||0)+1; } else sold++; } });
+    if (idx>S.best){ S.best=idx; const s=sOf(idx); let t=`🎉 ผ่านด่าน ${wOf(idx)}-${s} ครั้งแรก: 💎 ${s===10?30:10}`; S.gem+=s===10?30:10; if (s%5===0){ S.tix+=1; t+=' · 🎟️ 1'; } if (s===10){ S.rtix+=1; t+=' · 🏺 1'; } log(`<span class="r4">${t}</span>`); if (!HEADLESS) toast(t); }
+    B.next = S.auto&&idx<MAXIDX ? idx+1 : idx; }
+  else { log(`<span class="r5">💀 แพ้ด่าน ${wOf(idx)}-${sOf(idx)} ${B.t>90?'(หมดเวลา)':''} ถอยไปฟาร์มด่านก่อนหน้า</span>`); S.auto=false; B.next=Math.max(1,idx-1); }
+  save(); B.endT=HEADLESS?0:(win?0.9:1.6); }
+/* ---------- วาดฉากต่อสู้ ---------- */
+const IMG={}; const img=s=>{ if (!IMG[s]){ const i=new Image(); i.src=A+s; IMG[s]=i; } return IMG[s]; };
+let cv=null,cx=null,CW=0,CH=0;
+function pos(u){ if (u.side>0){ const fr=u.slot<2, k=u.slot%2; return [CW*(fr?0.36:0.16)+k*CW*0.04, CH*(0.62+k*0.2+(fr?0:0.02))]; }
+  const n=u.cnt||1, i=u.slot; if (u.kind) return [CW*0.74,CH*0.74]; const col=i%2, row=Math.floor(i/2); return [CW*(0.62+col*0.17)+(n>3&&row===1?CW*0.04:0), CH*(0.56+row*0.14+col*0.05)]; }
+function draw(){ if (!cv||!B) return; const W=WORLDS[wOf(B.idx)-1], bg=img(W.bg); cx.clearRect(0,0,CW,CH);
+  if (bg.complete&&bg.naturalWidth){ const r=Math.max(CW/bg.naturalWidth,CH/bg.naturalHeight), bw=bg.naturalWidth*r, bh=bg.naturalHeight*r; cx.drawImage(bg,(CW-bw)/2,CH-bh,bw,bh); } else { cx.fillStyle='#241a4a'; cx.fillRect(0,0,CW,CH); }
+  cx.fillStyle='rgba(8,4,20,.28)'; cx.fillRect(0,0,CW,CH);
+  const U=[...B.H,...B.E].filter(u=>!(u.dead>0.7)).map(u=>({u,p:pos(u)})).sort((a,b)=>a.p[1]-b.p[1]);
+  U.forEach(({u,p})=>{ const im=img(u.src), hh=CH*(u.kind===2?0.5:u.kind===1?0.4:u.side>0?0.3:0.24); let [x,y]=p, tilt=0, al=1, sy=1+0.018*Math.sin(u.ph);
+    if (u.lunge>0){ const k=Math.sin((1-u.lunge/0.2)*Math.PI); x+=u.side*k*hh*0.22; tilt=u.side*k*0.12; } if (u.hit>0) x-=u.side*hh*0.05*(u.hit/0.15);
+    if (u.dead){ const k=Math.min(1,u.dead/0.6); tilt=-u.side*k*1.2; al=1-k; }
+    cx.globalAlpha=0.35*al; cx.fillStyle='#000'; cx.beginPath(); cx.ellipse(p[0],y+2,hh*0.3,hh*0.07,0,0,6.28); cx.fill(); cx.globalAlpha=al;
+    if (im.complete&&im.naturalWidth){ const ww=hh*im.naturalWidth/im.naturalHeight; cx.save(); cx.translate(x,y); cx.rotate(tilt); cx.scale(1,sy); if (u.hit>0) cx.filter='brightness(2.2)'; cx.drawImage(im,-ww/2,-hh,ww,hh); cx.restore(); }
+    if (u.sh>0){ cx.strokeStyle='rgba(120,220,255,.9)'; cx.lineWidth=3; cx.beginPath(); cx.ellipse(x,y-hh*0.5,hh*0.38,hh*0.55,0,0,6.28); cx.stroke(); }
+    cx.globalAlpha=1; if (u.hp>0){ const bw=u.kind?80:u.side>0?40:32, by=y-hh-8; cx.fillStyle='rgba(0,0,0,.6)'; cx.fillRect(x-bw/2,by,bw,5); cx.fillStyle=u.side>0?'#5be37a':u.kind?'#ff5a5a':'#ff9a5a'; cx.fillRect(x-bw/2,by,bw*u.hp/u.mx,5);
+      if (u.side>0||u.kind===2){ cx.fillStyle='rgba(0,0,0,.6)'; cx.fillRect(x-bw/2,by+6,bw,3); cx.fillStyle='#ffd34d'; cx.fillRect(x-bw/2,by+6,bw*u.ult/100,3); }
+      if (u.kind){ cx.font='bold 12px sans-serif'; cx.textAlign='center'; cx.lineWidth=3; cx.strokeStyle='#000'; cx.strokeText(u.n,x,by-5); cx.fillStyle=u.kind===2?'#ff9d8a':'#ffd9a0'; cx.fillText(u.n,x,by-5); } } });
+  B.fx.forEach(f=>{ const k=f.t/0.8; cx.textAlign='center'; if (f.k==='n'){ const p=pos(f.u), hh=CH*0.28; cx.globalAlpha=Math.max(0,1-k); cx.font=`bold ${f.crit?17:13}px sans-serif`; cx.lineWidth=3; cx.strokeStyle='rgba(0,0,0,.75)'; const y=p[1]-hh-12-k*24; cx.strokeText(f.txt,p[0],y); cx.fillStyle=f.heal?'#7dffa0':f.crit?'#ffd34d':f.u.side>0?'#ff8f80':'#fff'; cx.fillText(f.txt,p[0],y); cx.globalAlpha=1; }
+    else if (f.k==='ult'){ const p=pos(f.u); cx.globalAlpha=Math.max(0,1-k); cx.strokeStyle=f.u.side>0?'#ffe08a':'#ff7a9a'; cx.lineWidth=4; cx.beginPath(); cx.arc(p[0],p[1]-CH*0.14,18+k*46,0,6.28); cx.stroke(); cx.globalAlpha=1; }
+    else if (f.k==='txt'){ cx.globalAlpha=Math.max(0,1-f.t/1.2); cx.font='bold 18px sans-serif'; cx.lineWidth=4; cx.strokeStyle='#000'; cx.strokeText(f.txt,CW/2,CH*0.18); cx.fillStyle='#fff'; cx.fillText(f.txt,CW/2,CH*0.18); cx.globalAlpha=1; } });
+  if (B.over){ cx.fillStyle='rgba(8,4,20,.5)'; cx.fillRect(0,0,CW,CH); cx.font='bold 24px sans-serif'; cx.textAlign='center'; cx.lineWidth=5; cx.strokeStyle='#000'; const t=B.over===1?'🏆 ชนะ!':'💀 พ่ายแพ้'; cx.strokeText(t,CW/2,CH*0.5); cx.fillStyle=B.over===1?'#ffd34d':'#ff8a8a'; cx.fillText(t,CW/2,CH*0.5); } }
+function fitCv(){ cv=document.getElementById('cv'); if (!cv) return; const d=Math.min(2,window.devicePixelRatio||1); CW=cv.clientWidth; CH=Math.round(Math.min(window.innerHeight*0.4,CW*0.72)); cv.style.height=CH+'px'; cv.width=CW*d; cv.height=CH*d; cx=cv.getContext('2d'); cx.setTransform(d,0,0,d,0,0); }
+/* ---------- หน้าจอ ---------- */
+let tab='fight', selHero=null, bagF='all', popK=null, toastT=null;
+const $=id=>document.getElementById(id);
+function toast(t){ let e=document.querySelector('.toast'); if (!e){ e=document.createElement('div'); e.className='toast'; document.body.appendChild(e); } e.innerHTML=t; e.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>e.style.display='none',2200); }
+const itHtml=(it,extra)=>`<button class="it b${it.r}" data-a="item" data-u="${it.u}" ${extra||''}><img src="${A+it.img}" alt="">${it.plus?`<b>+${it.plus}</b>`:''}<small>${wOf(it.ilv)}-${sOf(it.ilv)}</small>${wearer(it.u)?'<u>✅</u>':''}</button>`;
+function topHtml(){ return `<span><img src="${A}ui_gold.webp">${fmt(S.gold)}</span><span><img src="${A}ui_gem.webp">${fmt(S.gem)}</span><span><img src="${A}ui_ticket.webp">${S.tix}</span><span><img src="${A}ui_relictix.webp">${S.rtix}</span><span>🔨 ${fmt(S.stone)}</span>`; }
+function navHtml(){ const up=S.team.filter(Boolean).some(id=>canStar(id)); return [['fight','⚔️','ต่อสู้'],['team','🦸','ทีม'],['bag','🎒','กระเป๋า'],['gacha','🔮','อัญเชิญ']].map(([k,i,n])=>`<button class="${tab===k?'on':''}" data-a="tab" data-k="${k}"><i>${i}</i>${n}${k==='bag'?`<em>${S.bag.length}</em>`:k==='team'&&up?'<em>!</em>':''}</button>`).join(''); }
+function fightHtml(){ const w=wOf(S.idx), s=sOf(S.idx), W=WORLDS[w-1];
+  return `<canvas id="cv"></canvas>
+  <div class="box"><div class="row sp"><h3 style="margin:0">โลก ${w} · ${W.n} · ด่าน ${w}-${s}${s===10?' 👑':s===5?' ⚔️':''}</h3><small style="flex:0 0 auto">💪 ${fmt(teamPw())}</small></div>
+    <div class="stg">${Array.from({length:10},(_,i)=>{ const ix=idxOf(w,i+1); return `<button class="${ix<=S.best?'ok':''} ${ix===S.idx?'cur':''} ${ix>S.best+1?'lk':''}" data-a="stage" data-i="${ix}">${i+1}</button>`; }).join('')}</div>
+    <div class="row" style="margin-top:8px"><button class="btn alt sm" data-a="world" data-d="-1" ${w>1?'':'disabled'}>◀ โลกก่อน</button><button class="btn alt sm" data-a="world" data-d="1" ${idxOf(w+1,1)<=S.best+1&&w<10?'':'disabled'}>โลกถัดไป ▶</button><button class="btn sm" data-a="gobest">ด่านสูงสุด</button></div>
+    <div class="row" style="margin-top:6px"><button class="btn alt sm" data-a="auto">${S.auto?'✅ ไปด่านต่อไปอัตโนมัติ':'🔁 ฟาร์มด่านนี้ซ้ำ'}</button><button class="btn alt sm" data-a="spd" style="flex:0 0 30%">⏩ x${S.spd}</button></div></div>
+  <div class="box"><h3>ของที่ได้ล่าสุด</h3><div class="log" id="log">${LOG.map(x=>`<div>${x}</div>`).join('')||'<small>ทีมจะสู้เองอัตโนมัติ ของที่ดรอปจะเข้ากระเป๋า</small>'}</div></div>`; }
+const starNeed=h=>20*h.star, canStar=id=>{ const h=S.heroes[id]; return h.star<5&&h.sh>=starNeed(h); };
+function teamHtml(){ if (!selHero||!S.team.includes(selHero)) selHero=S.team.find(Boolean); const id=selHero, H=HMAP[id], h=S.heroes[id], st=heroStats(id);
+  const setTxt=st.set?`<span class="tag r3">เซ็ต${SETS[st.set][0]}: ${SETS[st.set][1]}</span>`:'';
+  return `<div class="box"><h3>ทีม 4 ตัว <small>💪 รวม ${fmt(teamPw())}</small></h3><div class="team">${S.team.map((t,i)=>t?`<button class="hc ${t===id?'on':''}" data-a="selhero" data-k="${t}"><u>${ELI[HMAP[t].el]}</u><img src="${A+HMAP[t].src}" alt=""><b>${HMAP[t].n}</b><small>Lv.${S.heroes[t].lv} ${'★'.repeat(S.heroes[t].star)}</small></button>`:`<button class="hc" data-a="swap" data-i="${i}"><div style="height:74px;line-height:74px;font-size:28px">➕</div><b>ว่าง</b></button>`).join('')}</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" data-a="autoall">⚡ ใส่ของดีที่สุดทั้งทีม</button><button class="btn alt sm" data-a="swap" data-i="${S.team.indexOf(id)}">🔄 เปลี่ยนตัว ${H.n}</button></div></div>
+  <div class="box"><div class="row sp"><h3 style="margin:0">${ELI[H.el]} ${H.n} <small>${CLSN[H.cls]} · ${TIERN[H.tier]} · ธาตุ${ELN[H.el]}</small></h3><small style="flex:0 0 auto">💪 ${fmt(st.pw)}</small></div>
+    <small>Lv.${h.lv}/${lvCap()} · EXP ${fmt(h.exp)}/${fmt(expNeed(h.lv))} · ${'★'.repeat(h.star)}${'☆'.repeat(5-h.star)} · เศษ ${h.sh}/${h.star<5?starNeed(h):'สูงสุด'}</small>
+    <div class="slots">${SLOTS.map(sl=>{ const it=itOf(h.eq[sl]); return `<button class="slot ${it?'f b'+it.r:''} ${sl==='relic'?'sp5':''}" data-a="slot" data-k="${sl}">${it?`<img src="${A+it.img}" alt="">${it.plus?`<b>+${it.plus}</b>`:''}`:''}<small>${sl==='relic'?'⭐ ':''}${SLOTN[sl]}</small></button>`; }).join('')}</div>
+    <div class="stats"><div>โจมตี <b>${fmt(st.atk)}</b></div><div>เลือด <b>${fmt(st.hp)}</b></div><div>ป้องกัน <b>${fmt(st.def)}</b></div><div>คริ <b>${st.cri.toFixed(0)}%</b></div><div>ดาเมจคริ <b>${st.cdmg.toFixed(0)}%</b></div><div>ตีทุก <b>${st.iv.toFixed(2)} วิ</b></div></div>
+    <div style="margin-top:6px">${setTxt}${st.own?'<span class="tag r4">เรลิกประจำตัว: พลังพิเศษทำงาน</span>':''}</div>
+    <div class="row" style="margin-top:8px"><button class="btn alt sm" data-a="autoone">ใส่ของดีที่สุดให้ตัวนี้</button><button class="btn sm" data-a="star" ${canStar(id)?'':'disabled'}>⭐ อัปดาว (${h.sh}/${h.star<5?starNeed(h):'-'})</button></div></div>`; }
+function bagHtml(){ const L=S.bag.filter(it=>bagF==='all'||it.slot===bagF).sort((a,b)=>b.r-a.r||itemScore(b)-itemScore(a));
+  return `<div class="box"><div class="chips">${[['all','ทั้งหมด']].concat(SLOTS.map(s=>[s,SLOTN[s]])).map(([k,n])=>`<button class="chip ${bagF===k?'on':''}" data-a="bagf" data-k="${k}">${n}</button>`).join('')}</div>
+    <div class="row sp" style="margin-bottom:8px"><small>มี ${S.bag.length}/250 ชิ้น · แตะเพื่อดูรายละเอียด</small><button class="btn alt sm" data-a="sellpop" style="flex:0 0 42%">🧹 ขายของระดับต่ำ</button></div>
+    <div class="grid">${L.map(it=>itHtml(it)).join('')||'<small>ยังไม่มีของ ไปฟาร์มด่านก่อน</small>'}</div></div>
+  <div class="box"><h3>⭐ ของประจำบอส <small>ดรอป 8% จากบอสด่านที่ 10 ของแต่ละโลก</small></h3><div class="sub">${WORLDS.map((W,i)=>`${S.sig[W.k]?'✅':'⬜'} โลก ${i+1}: ตราแห่ง${W.boss[0]}${S.sig[W.k]?` ×${S.sig[W.k]}`:''}`).join('<br>')}</div></div>`; }
+function gachaHtml(){ return `<div class="box"><h3>🦸 อัญเชิญวีรชน</h3><div class="sub">ทั่วไป 85% · พิเศษ 13% · ลับ 2% · ได้ตัวซ้ำเปลี่ยนเป็นเศษ 10 ชิ้นไว้อัปดาว<br><small>มีวีรชน ${Object.keys(S.heroes).length}/${HEROES.length} ตัว</small></div>
+    <div class="row" style="margin-top:8px"><button class="btn" data-a="pull" data-n="1" ${S.tix>=1||S.gem>=100?'':'disabled'}>1 ครั้ง<br><small style="color:#3a1f00">${S.tix>=1?'🎟️ 1':'💎 100'}</small></button><button class="btn" data-a="pull" data-n="10" ${S.tix>=10||S.gem>=900?'':'disabled'}>10 ครั้ง<br><small style="color:#3a1f00">${S.tix>=10?'🎟️ 10':'💎 900'}</small></button></div></div>
+  <div class="box"><h3>🏺 ตู้สุ่มเรลิก <small>ของสำหรับช่องพิเศษ</small></h3><div class="sub">ธรรมดา 40% · ดี 30% · หายาก 18% · มหากาพย์ 9% · ตำนาน 2.7% · เทพ 0.3%<br>70% เป็นเรลิกของวีรชนที่คุณมี · ใส่ให้เจ้าของจะเปิดพลังพิเศษ<br><small>ระดับพลังของเรลิกเท่ากับด่านสูงสุดที่ผ่าน (${S.best?wOf(S.best)+'-'+sOf(S.best):'ยังไม่ผ่าน'})</small></div>
+    <div class="row" style="margin-top:8px"><button class="btn" data-a="rpull" data-n="1" ${S.rtix>=1||S.gem>=150?'':'disabled'}>1 ครั้ง<br><small style="color:#3a1f00">${S.rtix>=1?'🏺 1':'💎 150'}</small></button><button class="btn" data-a="rpull" data-n="10" ${S.rtix>=10||S.gem>=1350?'':'disabled'}>10 ครั้ง<br><small style="color:#3a1f00">${S.rtix>=10?'🏺 10':'💎 1,350'}</small></button></div></div>
+  <div class="box"><small>${VER} · ข้อมูลเก็บในเครื่องนี้เท่านั้น</small><div class="row" style="margin-top:6px"><button class="btn red sm" data-a="reset">ลบข้อมูลและเริ่มใหม่</button></div></div>`; }
+function render(){ $('top').innerHTML=topHtml(); $('nav').innerHTML=navHtml(); const sc=$('main').scrollTop;
+  $('main').innerHTML = tab==='fight'?fightHtml():tab==='team'?teamHtml():tab==='bag'?bagHtml():gachaHtml(); $('main').scrollTop=sc; if (tab==='fight') fitCv(); else cv=null; renderPop(); }
+/* ---------- ป๊อปอัป ---------- */
+function itemPop(u,forHero){ const it=itOf(u); if (!it){ popK=null; return ''; } const w=wearer(u), c=upCost(it), hid=forHero||selHero||S.team.find(Boolean), cur=itOf(S.heroes[hid].eq[it.slot]);
+  let cmp=''; if (canEquip(it,hid)&&(!cur||cur.u!==u)){ const a=heroStats(hid).pw, old=S.heroes[hid].eq[it.slot], ow=wearer(u); S.heroes[hid].eq[it.slot]=u; if (ow&&ow!==hid) delete S.heroes[ow].eq[it.slot]; const b=heroStats(hid).pw; if (old) S.heroes[hid].eq[it.slot]=old; else delete S.heroes[hid].eq[it.slot]; if (ow&&ow!==hid) S.heroes[ow].eq[it.slot]=u; cmp=`<div class="cmp">ถ้าใส่ให้ ${HMAP[hid].n}: พลัง ${fmt(a)} ➜ <b class="${b>=a?'up':'dn'}">${fmt(b)} (${b>=a?'+':''}${fmt(b-a)})</b></div>`; }
+  return `<div class="ihead"><div class="it b${it.r}"><img src="${A+it.img}" alt=""></div><div><b class="r${it.r}">${it.n}${it.plus?' +'+it.plus:''}</b><br><small>${RAR[it.r]} · ${SLOTN[it.slot]} · ระดับด่าน ${wOf(it.ilv)}-${sOf(it.ilv)}${it.cls?' · เฉพาะ'+CLSN[it.cls]:''}${it.h?' · ของ '+HMAP[it.h].n:''}</small></div></div>
+    <div class="sub"><b>${mainTxt(it)}</b>${it.subs.length?'<br>'+it.subs.map(subTxt).join('<br>'):''}${it.set?`<br><span class="r3">เซ็ต${SETS[it.set][0]} (หมวก+เกราะ): ${SETS[it.set][1]}</span>`:''}${it.slot==='relic'?`<br><span class="r4">ใส่ให้ ${HMAP[it.h].n}: โจมตีและเลือด +${8+it.r*3}% ท่าไม้ตายชาร์จเร็ว +${Math.round((0.1+it.r*0.04)*100)}%</span>`:''}${it.sig?'<br><span class="r4">⭐ ของประจำบอส</span>':''}</div>
+    ${w?`<div class="cmp">✅ ${HMAP[w].n} ใส่อยู่</div>`:''}${cmp}
+    <div class="row" style="margin-top:8px">${canEquip(it,hid)&&(!cur||cur.u!==u)?`<button class="btn" data-a="equip" data-u="${u}" data-h="${hid}">ใส่ให้ ${HMAP[hid].n}</button>`:''}${w?`<button class="btn alt" data-a="unequip" data-u="${u}">ถอดออก</button>`:''}</div>
+    <div class="row" style="margin-top:6px"><button class="btn alt" data-a="enh" data-u="${u}" ${it.plus<10&&S.stone>=c.stone&&S.gold>=c.gold?'':'disabled'}>🔨 ตีบวก ${it.plus<10?`+${it.plus+1}`:'สูงสุด'}<br><small>${it.plus<10?`หิน ${c.stone} · ทอง ${fmt(c.gold)}`:''}</small></button><button class="btn red" data-a="sell" data-u="${u}" ${w?'disabled':''}>ขาย<br><small style="color:#fff">ทอง ${fmt(sellVal(it))}</small></button></div>
+    <div class="row" style="margin-top:8px"><button class="btn alt" data-a="close">ปิด</button></div>`; }
+function slotPop(sl){ const id=selHero, L=S.bag.filter(it=>it.slot===sl&&canEquip(it,id)).sort((a,b)=>itemScore(b,id)-itemScore(a,id));
+  return `<h3>${SLOTN[sl]} ของ ${HMAP[id].n}</h3><small>เรียงจากดีที่สุด · แตะเพื่อดูและใส่</small><div class="grid" style="margin:8px 0">${L.map(it=>itHtml(it,`data-h="${id}"`)).join('')||'<small>ยังไม่มีของสำหรับช่องนี้</small>'}</div><button class="btn alt" data-a="close" style="width:100%">ปิด</button>`; }
+function swapPop(i){ const L=Object.keys(S.heroes).sort((a,b)=>heroStats(b).pw-heroStats(a).pw);
+  return `<h3>เลือกวีรชนลงช่อง ${i+1}</h3><div class="pick">${L.map(id=>`<button class="hc ${S.team.includes(id)?'on':''}" data-a="setteam" data-i="${i}" data-k="${id}"><u>${ELI[HMAP[id].el]}</u><img src="${A+HMAP[id].src}" alt=""><b>${HMAP[id].n}</b><small>${CLSN[HMAP[id].cls]} Lv.${S.heroes[id].lv}${S.team.includes(id)?' ✓':''}</small></button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-a="close">ปิด</button></div>`; }
+function sellPop(){ return `<h3>🧹 ขายของระดับต่ำ</h3><div class="sub">ขายของที่ไม่ได้ใส่ ตั้งแต่ระดับที่เลือกลงไป (ไม่ขายของประจำบอส)</div><div class="row" style="margin:8px 0">${[0,1,2,3].map(r=>`<button class="btn alt sm" data-a="sellall" data-r="${r}"><span class="r${r}">≤ ${RAR[r]}</span><br><small>${S.bag.filter(it=>it.r<=r&&!wearer(it.u)&&!it.sig).length} ชิ้น</small></button>`).join('')}</div>
+    <h3>ขายอัตโนมัติตอนดรอป</h3><div class="row">${[[-1,'ปิด'],[0,'ธรรมดา'],[1,'≤ ดี'],[2,'≤ หายาก']].map(([r,n])=>`<button class="chip ${S.autosell===r?'on':''}" data-a="autosell" data-r="${r}">${n}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn alt" data-a="close">ปิด</button></div>`; }
+function resPop(d){ return `<h3>${d.title}</h3><div class="gres">${d.L.map(x=>`<div><img src="${A+x.img}" alt=""><b class="r${x.r}">${x.n}</b><br><small>${x.s}</small></div>`).join('')}</div><button class="btn" data-a="close" style="width:100%">ตกลง</button>`; }
+function renderPop(){ const p=$('pop'); if (!popK){ p.className=''; return; } p.className='on'; const k=popK;
+  $('popin').innerHTML = k.t==='item'?itemPop(k.u,k.h):k.t==='slot'?slotPop(k.k):k.t==='swap'?swapPop(k.i):k.t==='sell'?sellPop():k.t==='res'?resPop(k):k.t==='msg'?`<h3>${k.h}</h3><div class="sub">${k.b}</div><button class="btn" data-a="close" style="width:100%;margin-top:10px">ตกลง</button>`:''; if (!popK) p.className=''; }
+/* ---------- กาชา ---------- */
+function pullHero(){ const r=Math.random(), tier=r<0.02?'hid':r<0.15?'sp':'n', id=pick(HEROES.filter(h=>h[4]===tier))[0], nw=addHero(id); return {img:HMAP[id].src,n:HMAP[id].n,r:tier==='hid'?4:tier==='sp'?3:1,s:nw?'ใหม่!':'ซ้ำ → เศษ 10'}; }
+function pullRelic(){ const r=rollRar([40,30,18,9,2.7,0.3]), own=Object.keys(S.heroes).filter(id=>RELICN[id]), h=own.length&&Math.random()<0.7?pick(own):pick(Object.keys(RELICN)), it=makeItem('relic',Math.max(1,S.best),r,{h}); S.bag.push(it); return {img:it.img,n:it.n,r,s:`${RAR[r]} · ${HMAP[h].n}`}; }
+/* ---------- ของตอนออฟไลน์ ---------- */
+function offline(){ const mins=Math.min(480,Math.floor((Date.now()-(S.t||Date.now()))/60000)); if (mins<5||!S.best) return; const idx=S.best, k=scale(idx), fights=Math.floor(mins/1.5), gold=Math.round(fights*70*Math.pow(k,0.6)), exp=Math.round(fights*45*Math.pow(k,0.75)); let n=0, st=0; const names=[];
+  for (let i=0;i<fights;i++){ if (Math.random()<0.5){ const it=makeItem(pick(['weapon','helm','armor','acc']),idx,rollRar(DROP_W[0]),{}); if (addItem(it)==='ok'){ n++; if (it.r>=3) names.push(`<span class="r${it.r}">${it.n}</span>`); } } if (Math.random()<0.4) st++; }
+  S.gold+=gold; S.stone+=st; gainExp(exp); popK={t:'msg',h:`💤 ของระหว่างที่ไม่อยู่ (${mins>=60?Math.floor(mins/60)+' ชม. ':''}${mins%60} นาที)`,b:`ทีมฟาร์มด่าน ${wOf(idx)}-${sOf(idx)} ให้ ${fights} รอบ<br>ทอง +${fmt(gold)} · หินตีบวก +${st} · อุปกรณ์ +${n} ชิ้น${names.length?'<br>ของดี: '+names.slice(0,6).join(', '):''}<br><small>เก็บสะสมได้สูงสุด 8 ชั่วโมง</small>`}; }
+/* ---------- การกด ---------- */
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if (!b){ if (e.target.id==='pop'){ popK=null; render(); } return; } const a=b.dataset.a, d=b.dataset;
+  if (a==='tab'){ tab=d.k; popK=null; }
+  else if (a==='stage'){ const i=+d.i; if (i<=S.best+1){ S.auto=false; startStage(i); } }
+  else if (a==='world'){ const w=wOf(S.idx)+ +d.d, i=Math.min(S.best+1,idxOf(w,1)); if (w>=1&&w<=10&&idxOf(w,1)<=S.best+1){ S.auto=false; startStage(i); } }
+  else if (a==='gobest'){ S.auto=true; startStage(Math.min(MAXIDX,S.best+1)); }
+  else if (a==='auto') S.auto=!S.auto; else if (a==='spd') S.spd=S.spd>=3?1:S.spd+1;
+  else if (a==='selhero') selHero=d.k; else if (a==='bagf') bagF=d.k;
+  else if (a==='item') popK={t:'item',u:+d.u,h:d.h||null}; else if (a==='slot'){ const it=itOf(S.heroes[selHero].eq[d.k]); popK=it&&!S.bag.some(x=>x.slot===d.k&&x.u!==it.u&&canEquip(x,selHero))?{t:'item',u:it.u,h:selHero}:{t:'slot',k:d.k}; }
+  else if (a==='swap') popK={t:'swap',i:+d.i}; else if (a==='sellpop') popK={t:'sell'}; else if (a==='close') popK=null;
+  else if (a==='setteam'){ const i=+d.i, id=d.k, j=S.team.indexOf(id); if (j>=0) S.team[j]=S.team[i]; S.team[i]=id; arrange(); selHero=id; popK=null; startStage(S.idx); }
+  else if (a==='equip'){ if (equip(d.h,+d.u)){ selHero=d.h; popK=null; toast('ใส่แล้ว'); } }
+  else if (a==='unequip'){ const it=itOf(+d.u), w=wearer(+d.u); if (w) delete S.heroes[w].eq[it.slot]; }
+  else if (a==='enh'){ const it=itOf(+d.u), c=upCost(it); if (it.plus<10&&S.stone>=c.stone&&S.gold>=c.gold){ S.stone-=c.stone; S.gold-=c.gold; it.plus++; toast(`🔨 ตีบวกสำเร็จ +${it.plus}`); } }
+  else if (a==='sell'){ const it=itOf(+d.u); if (it&&!wearer(it.u)){ S.gold+=sellVal(it); S.bag=S.bag.filter(x=>x.u!==it.u); popK=null; } }
+  else if (a==='sellall'){ const r=+d.r; let g=0,n=0; S.bag=S.bag.filter(it=>{ if (it.r<=r&&!wearer(it.u)&&!it.sig){ g+=sellVal(it); n++; return false; } return true; }); S.gold+=g; toast(`ขาย ${n} ชิ้น ได้ทอง ${fmt(g)}`); }
+  else if (a==='autosell') S.autosell=+d.r;
+  else if (a==='autoone'){ const n=autoEquip(selHero); toast(n?`เปลี่ยนของ ${n} ชิ้น`:'ใส่ของดีที่สุดอยู่แล้ว'); }
+  else if (a==='autoall'){ let n=0; S.team.filter(Boolean).forEach(id=>n+=autoEquip(id)); toast(n?`เปลี่ยนของ ${n} ชิ้นทั้งทีม`:'ทั้งทีมใส่ของดีที่สุดอยู่แล้ว'); }
+  else if (a==='star'){ const h=S.heroes[selHero]; if (canStar(selHero)){ h.sh-=starNeed(h); h.star++; toast(`⭐ ${HMAP[selHero].n} เป็น ${h.star} ดาว`); } }
+  else if (a==='pull'){ const n=+d.n; if (S.tix>=n) S.tix-=n; else if (S.gem>=(n===10?900:100)) S.gem-=n===10?900:100; else return; const L=[]; for (let i=0;i<n;i++) L.push(pullHero()); popK={t:'res',L,title:'ผลการอัญเชิญ'}; }
+  else if (a==='rpull'){ const n=+d.n; if (S.rtix>=n) S.rtix-=n; else if (S.gem>=(n===10?1350:150)) S.gem-=n===10?1350:150; else return; const L=[]; for (let i=0;i<n;i++) L.push(pullRelic()); popK={t:'res',L,title:'ได้เรลิก'}; }
+  else if (a==='reset'){ if (b.dataset.sure){ localStorage.removeItem(SAVE_KEY); location.reload(); return; } b.dataset.sure='1'; b.textContent='กดอีกครั้งเพื่อยืนยันการลบ'; return; }
+  save(); render(); });
+/* ---------- วนลูป ---------- */
+let last=performance.now(), uiT=0;
+function loop(now){ let dt=Math.min(0.1,(now-last)/1000); last=now; if (B){ const step=0.05; let acc=dt*S.spd; while (acc>0){ const s=Math.min(step,acc); if (!B.over) sim(s); else { B.endT-=s; if (B.endT<=0){ startStage(B.next); if (tab==='fight') render(); break; } } acc-=s; } }
+  if (tab==='fight'){ draw(); uiT+=dt; if (uiT>0.5){ uiT=0; const l=$('log'); if (l) l.innerHTML=LOG.map(x=>`<div>${x}</div>`).join('')||l.innerHTML; $('top').innerHTML=topHtml(); $('nav').innerHTML=navHtml(); } }
+  requestAnimationFrame(loop); }
+window.addEventListener('resize',()=>{ if (tab==='fight') fitCv(); });
+load(); offline(); startStage(Math.min(MAXIDX,Math.max(1,S.idx||1))); render(); requestAnimationFrame(loop); setInterval(save,15000);
+window.__g={CFG,itOf,upCost,canStar,starNeed,get S(){return S},get B(){return B},sim,startStage,autoEquip,heroStats,teamPw,set HEADLESS(v){HEADLESS=v},save,render,pullHero,pullRelic,makeItem};
+</script></body></html>
